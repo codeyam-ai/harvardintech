@@ -50,6 +50,9 @@ export interface SiteSettings {
   // The form shown in the pop-up every Donate link opens. Empty/absent = no
   // pop-up, and Donate links go to the Givebutter page.
   givebutterDonateWidgetId?: string;
+  // Small print under that form, inline and in the pop-up — the wording the
+  // fiscal sponsor (Do Good Foundation) requires wherever gifts are collected.
+  givebutterDonateNote?: string;
   // Raw HTML injected verbatim into every page's <head> / before </body>
   // (verification tags, pixels, chat widgets). Power-user escape hatch — the
   // snippet runs on every page, so only trusted markup belongs here.
@@ -173,6 +176,9 @@ export interface DonatePageCopy {
   /** The note after the closing ask; the hero's "(details)" link lands on it. */
   fiscalSponsorshipTitle?: string;
   fiscalSponsorshipBody?: string;
+  /** The fiscal sponsor's badge image under that note, and its link. */
+  fiscalSponsorshipBadge?: string;
+  fiscalSponsorshipBadgeHref?: string;
   /** Optional moving backdrop for the hero — a path to a video committed under
    *  `public/videos/`. Blank leaves the hero as `heroImage` renders it. When set,
    *  `heroImage` does not step aside: it becomes the video's poster and remains

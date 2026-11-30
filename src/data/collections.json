@@ -1359,6 +1359,20 @@
           "hint": "Who the fiscal sponsor is and how gifts are tax-deductible. To link a phrase, write it as [phrase](link) — for example [contact us](mailto:donations@harvardintech.com)."
         },
         {
+          "name": "fiscalSponsorshipBadge",
+          "label": "Fiscal sponsor badge",
+          "type": "image",
+          "optional": true,
+          "hint": "The fiscal sponsor's badge, shown centered under the text above. Today the \"Powered by Do Good\" badge from Do Good's Partner Toolkit. Blank shows no badge."
+        },
+        {
+          "name": "fiscalSponsorshipBadgeHref",
+          "label": "Fiscal sponsor badge link",
+          "type": "text",
+          "optional": true,
+          "hint": "Where the badge links, opening in a new tab. Do Good's Partner Toolkit requires https://dogoodnaas.com. Blank shows the badge without a link."
+        },
+        {
           "name": "ctaKicker",
           "label": "Closing kicker",
           "type": "text",
@@ -1831,6 +1845,13 @@
           "type": "text",
           "optional": true,
           "hint": "The id= value from your Givebutter donation form's embed code (Dashboard → your campaign → Sharing → Widgets → Form → Embed). Every Donate button that goes to Givebutter opens this form in a pop-up instead of leaving the site. Needs the Givebutter account ID above. Leave blank and Donate buttons go to the Givebutter page."
+        },
+        {
+          "name": "givebutterDonateNote",
+          "label": "Small print under the donation form",
+          "type": "textarea",
+          "optional": true,
+          "hint": "Shown in small type directly under the donation form, both on /donate and in the Donate pop-up. Our fiscal sponsor, Do Good Points Foundation, requires this wording wherever donations are collected, so change it only with their sign-off. Blank falls back to the saved wording."
         },
         {
           "name": "customHeadHtml",

@@ -371,6 +371,8 @@ describe('mergeDonateFrame', () => {
       'ctaTitle',
       'donorTiers',
       'donorsEmptyMessage',
+      'fiscalSponsorshipBadge',
+      'fiscalSponsorshipBadgeHref',
       'fiscalSponsorshipBody',
       'fiscalSponsorshipTitle',
       'heroCtaLabel',
@@ -661,6 +663,17 @@ describe('mergeIntegrations', () => {
     expect(
       mergeIntegrations(withForm, { givebutterDonateWidgetId: 'abc123' }).givebutterDonateWidgetId,
     ).toBe('abc123');
+  });
+
+  // The fiscal sponsor's required small print under the form: a cleared box
+  // keeps the committed wording, and an edited one replaces it.
+  it('keeps the committed small print under the form unless the editor rewrites it', () => {
+    const withNote = { ...SETTINGS, givebutterDonateNote: 'Donations are made to X.' };
+    expect(mergeIntegrations(withNote).givebutterDonateNote).toBe('Donations are made to X.');
+    expect(mergeIntegrations(withNote, { givebutterDonateNote: '  ' }).givebutterDonateNote).toBe(
+      'Donations are made to X.',
+    );
+    expect(mergeIntegrations(withNote, { givebutterDonateNote: 'Y.' }).givebutterDonateNote).toBe('Y.');
   });
 
   // With neither side set there is no pop-up, so the id must come back falsy.

@@ -41,7 +41,15 @@ const media = JSON.parse(readFileSync(MEDIA_PATH, 'utf-8')) as {
   assets: { filename: string }[];
 };
 
-const VALID_SOURCES = new Set(['own-event', 'stock-licensed', 'haa-permission', 'unknown']);
+// `partner-supplied`: a mark a partner gave us to display on their terms, e.g.
+// the fiscal sponsor's "Powered by Do Good" badge.
+const VALID_SOURCES = new Set([
+  'own-event',
+  'stock-licensed',
+  'haa-permission',
+  'partner-supplied',
+  'unknown',
+]);
 
 /** Content and data files a visitor's page is actually built from. */
 const CONTENT_ROOTS = ['src/content', 'src/data'];

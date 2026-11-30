@@ -109,6 +109,9 @@ export interface DonateFormConfig {
   frequency?: GivebutterFrequency;
   /** The Givebutter page every Donate link points at, trimmed. */
   donateUrl: string;
+  /** Small print drawn directly under the form (the fiscal sponsor's required
+   *  wording), trimmed; absent when blank. Not a requirement for a form. */
+  note?: string;
 }
 
 /**
@@ -126,11 +129,13 @@ export function donateFormConfig(opts: {
   accountId?: string;
   widgetId?: string;
   donateUrl?: string;
+  note?: string;
 }): DonateFormConfig | undefined {
   const widgetId = opts.widgetId?.trim();
   const donateUrl = opts.donateUrl?.trim();
   if (!widgetId || !donateUrl || !givebutterScriptSrc(opts.accountId)) return undefined;
-  return { widgetId, donateUrl, ...givebutterFormDefaults(donateUrl) };
+  const note = opts.note?.trim();
+  return { widgetId, donateUrl, ...givebutterFormDefaults(donateUrl), ...(note ? { note } : {}) };
 }
 
 /** The one-line eyebrow over the donation form, inline and in the pop-up. */

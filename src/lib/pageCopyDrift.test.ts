@@ -140,5 +140,6 @@ describe('page copy drift between the JSON fallback and the collection entry', (
     expect(settings.googleAnalyticsId).toBe(integrations.googleAnalyticsId);
     expect(settings.givebutterAccountId).toBe(integrations.givebutterAccountId);
     expect(settings.givebutterDonateWidgetId).toBe(integrations.givebutterDonateWidgetId);
+    expect(settings.givebutterDonateNote).toBe(integrations.givebutterDonateNote);
   });
 });

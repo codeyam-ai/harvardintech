@@ -213,6 +213,8 @@ export interface DonateFrameEntry {
   heroLearnMoreLabel?: string;
   fiscalSponsorshipTitle?: string;
   fiscalSponsorshipBody?: string;
+  fiscalSponsorshipBadge?: string;
+  fiscalSponsorshipBadgeHref?: string;
   heroVideo?: string;
   heroDonateWidgetId?: string;
   ctaKicker?: string;
@@ -271,6 +273,11 @@ export function mergeDonateFrame(
     heroLearnMoreLabel: preferText(entry.heroLearnMoreLabel, fallback.heroLearnMoreLabel),
     fiscalSponsorshipTitle: preferText(entry.fiscalSponsorshipTitle, fallback.fiscalSponsorshipTitle),
     fiscalSponsorshipBody: preferText(entry.fiscalSponsorshipBody, fallback.fiscalSponsorshipBody),
+    fiscalSponsorshipBadge: preferText(entry.fiscalSponsorshipBadge, fallback.fiscalSponsorshipBadge),
+    fiscalSponsorshipBadgeHref: preferText(
+      entry.fiscalSponsorshipBadgeHref,
+      fallback.fiscalSponsorshipBadgeHref,
+    ),
     // The one frame field whose fallback is expected to be `undefined`:
     // `donatePage.json` deliberately carries no `heroVideo`. Every other field
     // here falls back to the JSON when the CMS box is blank, which is right for
@@ -316,6 +323,7 @@ export interface SiteIntegrations {
   googleAnalyticsId?: string;
   givebutterAccountId?: string;
   givebutterDonateWidgetId?: string;
+  givebutterDonateNote?: string;
   customHeadHtml?: string;
   customBodyHtml?: string;
 }
@@ -337,6 +345,7 @@ export function mergeIntegrations(
     | 'googleAnalyticsId'
     | 'givebutterAccountId'
     | 'givebutterDonateWidgetId'
+    | 'givebutterDonateNote'
     | 'customHeadHtml'
     | 'customBodyHtml'
   >,
@@ -355,6 +364,9 @@ export function mergeIntegrations(
       entry?.givebutterDonateWidgetId,
       fallback.givebutterDonateWidgetId,
     ),
+    // Compliance wording the fiscal sponsor requires under the form: a cleared
+    // box must not silently drop it from every page that collects gifts.
+    givebutterDonateNote: preferText(entry?.givebutterDonateNote, fallback.givebutterDonateNote),
     customHeadHtml: preferText(entry?.customHeadHtml, fallback.customHeadHtml),
     customBodyHtml: preferText(entry?.customBodyHtml, fallback.customBodyHtml),
   };

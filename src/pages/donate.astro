@@ -91,7 +91,8 @@ const accomplishments = await loadAccomplishments();
 const pillars = await loadPillars();
 
 const frame = await loadDonateFrame(donatePage);
-const { givebutterAccountId, givebutterDonateWidgetId } = await loadIntegrations(settings);
+const { givebutterAccountId, givebutterDonateWidgetId, givebutterDonateNote } =
+  await loadIntegrations(settings);
 const donateUrl = await loadDonateUrl(donatePage.donateUrl);
 // The inline Givebutter form a narrative section can opt into (`donateForm`):
 // the same site-wide form the Donate pop-up shows, on the same $100 one-time
@@ -101,6 +102,7 @@ const donateForm = donateFormConfig({
   accountId: givebutterAccountId,
   widgetId: givebutterDonateWidgetId,
   donateUrl,
+  note: givebutterDonateNote,
 });
 // Warm Givebutter's connections in <head> only when the form is really drawn
 // in the page, so it starts loading with the page rather than after it.

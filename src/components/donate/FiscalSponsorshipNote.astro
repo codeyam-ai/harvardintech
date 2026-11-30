@@ -10,16 +10,30 @@
 //
 // The body may link a phrase with markdown (`[contact us](mailto:…)`), rendered
 // as text segments rather than HTML so the CMS field never accepts markup.
+//
+// The sponsor's badge ("Powered by Do Good") sits centred under the text,
+// linked to their site in a new tab — Do Good's Partner Toolkit requires both
+// the badge's link and its wording, so the alt text comes from the media
+// library ("Powered by Do Good") rather than being invented here.
 import { splitParagraphs } from '../../lib/campaignCopy';
+import { altFor } from '../../lib/media';
+import { withBase } from '../../lib/url';
 import InlineLinkText from './InlineLinkText.astro';
 
 interface Props {
   title?: string;
   body?: string;
+  /** Path of the sponsor's badge image; blank shows none. */
+  badge?: string;
+  /** Where the badge links (new tab); blank shows the badge unlinked. */
+  badgeHref?: string;
 }
-const { title, body } = Astro.props as Props;
+const { title, body, badge, badgeHref } = Astro.props as Props;
 
 const paragraphs = splitParagraphs(body);
+const badgeSrc = badge?.trim() ? withBase(badge.trim()) : undefined;
+const badgeAlt = badge?.trim() ? altFor(badge.trim(), 'Powered by Do Good') : '';
+const badgeLink = badgeHref?.trim() || undefined;
 ---
 
 {
@@ -32,6 +46,17 @@ const paragraphs = splitParagraphs(body);
             <InlineLinkText text={paragraph} />
           </p>
         ))}
+        {badgeSrc ? (
+          <div class="badge">
+            {badgeLink ? (
+              <a href={badgeLink} target="_blank" rel="noopener">
+                <img src={badgeSrc} alt={badgeAlt} width="600" height="200" loading="lazy" />
+              </a>
+            ) : (
+              <img src={badgeSrc} alt={badgeAlt} width="600" height="200" loading="lazy" />
+            )}
+          </div>
+        ) : null}
       </div>
     </section>
   ) : null
@@ -66,8 +91,24 @@ const paragraphs = splitParagraphs(body);
     color: var(--ink-2);
     margin: 0 0 12px;
   }
-  p:last-child {
+  p:last-of-type {
     margin-bottom: 0;
+  }
+  /* The badge file carries generous whitespace of its own (600x200 with the
+     mark in the middle), so the negative margin trims it visually rather than
+     stacking a second gap on top of it. */
+  .badge {
+    margin: 12px auto -12px;
+    width: 240px;
+    max-width: 100%;
+  }
+  .badge a {
+    display: block;
+  }
+  .badge img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   /* `:global` because the links are rendered by InlineLinkText, which scoped
      styles from this file do not reach. */

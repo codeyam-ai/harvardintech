@@ -154,6 +154,15 @@ describe('donateFormConfig', () => {
     ).toEqual({ widgetId: 'j2Ox12', donateUrl: LIVE, amount: '100', frequency: 'once' });
   });
 
+  // The small print rides along trimmed, and a blank one is left out.
+  it('carries the small print under the form when one is set', () => {
+    const base = { accountId: 'acct1', widgetId: 'j2Ox12', donateUrl: LIVE };
+    expect(donateFormConfig({ ...base, note: ' Donations are made to X. ' })?.note).toBe(
+      'Donations are made to X.',
+    );
+    expect(donateFormConfig({ ...base, note: '  ' })).not.toHaveProperty('note');
+  });
+
   // No account id means no script, so the form would be an empty box.
   it('returns nothing without a Givebutter account', () => {
     expect(donateFormConfig({ widgetId: 'j2Ox12', donateUrl: LIVE })).toBeUndefined();

@@ -31,11 +31,13 @@ import { loadDonateUrl } from '../lib/donatePageContent';
 import { DONATE_FORM_KICKER, donateFormConfig } from '../lib/givebutter';
 import DonateFormCard from './donate/DonateFormCard.astro';
 
-const { givebutterAccountId, givebutterDonateWidgetId } = await loadIntegrations(settings);
+const { givebutterAccountId, givebutterDonateWidgetId, givebutterDonateNote } =
+  await loadIntegrations(settings);
 const config = donateFormConfig({
   accountId: givebutterAccountId,
   widgetId: givebutterDonateWidgetId,
   donateUrl: await loadDonateUrl(donatePage.donateUrl),
+  note: givebutterDonateNote,
 });
 ---
 

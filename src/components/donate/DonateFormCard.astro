@@ -74,8 +74,28 @@ const { config, variant = 'card', lazy = false } = Astro.props as Props;
     <a href={config.donateUrl} rel="noopener">Donate on Givebutter</a>
   </p>
 </div>
+{/* The fiscal sponsor's required wording, directly under the form wherever it
+    appears (inline and in the pop-up). Site settings → "Small print under the
+    donation form". Outside the card so it reads as a note on the form, not
+    part of Givebutter's frame. */}
+{config.note ? <p class:list={['gb-note', `gb-note--${variant}`]}>{config.note}</p> : null}
 
 <style>
+  .gb-note {
+    max-width: 440px;
+    margin: 12px 0 0;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-3);
+  }
+  /* In the pop-up the note sits under the form inside the sheet's scroll,
+     with the same side inset as the form's own content. */
+  .gb-note--bare {
+    max-width: none;
+    margin: 10px 0 0;
+    padding: 0 4px 4px;
+  }
   .gb-form {
     position: relative;
     width: 100%;
@@ -227,6 +247,11 @@ const { config, variant = 'card', lazy = false } = Astro.props as Props;
     .gb-skeleton {
       padding: 32px 20px;
       border-radius: 0;
+    }
+    /* The pop-up runs the form edge to edge on a phone; the note takes the
+       page's usual 16px side gutter so it is not jammed against the glass. */
+    .gb-note--bare {
+      padding: 0 16px 20px;
     }
   }
 </style>

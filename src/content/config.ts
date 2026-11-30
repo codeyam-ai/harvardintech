@@ -732,6 +732,11 @@ const pageCopy = defineCollection({
     // link. The body may link a phrase with markdown, like `heroSubhead`.
     fiscalSponsorshipTitle: z.string().optional(),
     fiscalSponsorshipBody: z.string().optional(),
+    // The fiscal sponsor's "Powered by Do Good" badge under that note, and where
+    // it links (their Partner Toolkit requires the link to dogoodnaas.com).
+    // Blank image shows no badge.
+    fiscalSponsorshipBadge: z.string().optional(),
+    fiscalSponsorshipBadgeHref: z.string().optional(),
     // The hero's optional MOVING backdrop: a path like `/videos/momentum.mp4`
     // for a file committed under `public/videos/`. Blank leaves the hero exactly
     // as `heroImage` renders it today.
@@ -960,6 +965,9 @@ const siteIntegrations = defineCollection({
     // a pop-up instead of leaving the site. Needs the account id above; blank
     // means no pop-up, and Donate links go to the Givebutter page as before.
     givebutterDonateWidgetId: z.string().optional(),
+    // Small print drawn directly under that form, on /donate and in the
+    // pop-up: the fiscal sponsor's required "donations are made to…" wording.
+    givebutterDonateNote: z.string().optional(),
     // Raw HTML injected verbatim into every page. The snippet runs site-wide, so
     // only trusted markup belongs here — this is the power-user escape hatch the
     // narrow, template-owned analytics field deliberately is not.
