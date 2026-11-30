@@ -15,7 +15,7 @@ import { altFor } from '../../lib/media';
 import { resolveLayout } from '../../lib/momentumSections';
 import NarrativeCta from './NarrativeCta.astro';
 import DonateFormCard from './DonateFormCard.astro';
-import type { DonateFormConfig } from '../../lib/givebutter';
+import { donateFormKicker, type DonateFormConfig } from '../../lib/givebutter';
 
 interface Props {
   /** The Givebutter donation form to show beside the prose (the section's
@@ -24,6 +24,8 @@ interface Props {
    *  becomes copy on the left, form card on the right — the
    *  apexforyouth.org/donate pattern the owner asked for. */
   donateForm?: DonateFormConfig;
+  /** The one-line eyebrow above that form; blank uses the default line. */
+  donateFormKicker?: string;
   /** Renders a giving button under the prose. Blank renders none — the same
    *  opt-in `pillars` bands use, so only the bands that ask for one get one. */
   ctaLabel?: string;
@@ -54,7 +56,9 @@ const {
   email,
   campaignName,
   donateForm,
+  donateFormKicker: formKickerValue,
 } = Astro.props as Props;
+const formKicker = donateFormKicker(formKickerValue);
 
 // A two-column PHOTO layout with no photo would render a blank column, so an
 // absent image falls back to full-width prose regardless of what the editor
@@ -109,7 +113,13 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
     {
       donateForm ? (
         <div class="form-col">
-          <DonateFormCard config={donateForm} />
+          {/* Its own label, which matters most on a phone, where the form
+              stacks under the copy and would otherwise arrive unannounced. */}
+          <p class="kick form-kick">{formKicker}</p>
+          {/* Lazy: on /donate the pop-up's copy of the form loads first (the
+              hero Donate is the first ask a visitor sees); this one starts as
+              it nears the viewport. */}
+          <DonateFormCard config={donateForm} lazy />
         </div>
       ) : null
     }
@@ -155,10 +165,8 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   }
   /* Copy left, donation form right, both top-aligned. The form is ~890px tall
-     and fixed (the full form must show, never a scrolling box), while three
-     paragraphs run shorter at this width — so the text column is STICKY: it
-     rides alongside as the reader scrolls past the form, rather than leaving an
-     empty half-column beside the form's lower half. */
+     and fixed (the full form must show, never a scrolling box); the copy beside
+     it is set at the lede size so the two columns run about as tall. */
   .inner.with-form {
     grid-template-columns: minmax(0, 1fr) 440px;
     column-gap: 72px;
@@ -166,9 +174,31 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
   }
   .inner.with-form .prose {
     max-width: var(--text-width);
-    position: sticky;
-    /* Clear the pinned site header (63px row) with room to breathe. */
-    top: 104px;
+  }
+  /* Beside the form every paragraph takes the lede's size and spacing (owner,
+     2026-11-30): the text and the form read as ONE module, and at this size the
+     copy runs about as tall as the form, so the two scroll together instead of
+     the text pinning beside it. */
+  .inner.with-form .body :global(p) {
+    font-size: 21px;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+  .inner.with-form .body :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  /* The form's eyebrow: the same `.kick` as the section's own, so on a wide
+     screen the two columns open on matching lines. One line always — the
+     default is 32 characters, which fits a 390px phone with room to spare;
+     the tracking tightens only on the smallest phones rather than wrap. */
+  .form-kick {
+    margin: 0 0 14px;
+    white-space: nowrap;
+  }
+  @media (max-width: 360px) {
+    .form-kick {
+      letter-spacing: 0.1em;
+    }
   }
   /* Source order is figure-then-prose, so image-left needs no reordering and
      image-right swaps the two columns on wide screens only. */

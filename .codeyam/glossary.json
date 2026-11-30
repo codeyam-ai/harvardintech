@@ -1777,6 +1777,12 @@
     "testFile": "src/lib/givebutter.test.ts"
   },
   {
+    "description": "The crimson line above the donation form and in the pop-up title: the section setting, or \"Donate to Harvard Alumni in Tech\" when blank.",
+    "filePath": "src/lib/givebutter.ts",
+    "name": "donateFormKicker",
+    "testFile": "src/lib/givebutter.test.ts"
+  },
+  {
     "description": "Whether a donor card stays visible under the chosen chip. Reads the tier the SERVER already resolved onto the card's data-tier, rather than re-deriving grouping in the browser, so the filtered view and the rendered view cannot disagree. The all-donors chip shows everything, which is also the state the server ships — so the page never visibly reshuffles when the script arrives.",
     "filePath": "src/lib/donorFilter.ts",
     "name": "donorCardVisible",

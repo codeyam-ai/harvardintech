@@ -971,6 +971,13 @@
           "hint": "Narrative sections only. Switch ON to show the full Givebutter donation form beside this section's text, so a visitor can give without leaving the page. It takes the place of this section's giving button and its photo. Uses the Givebutter donation form ID in Site settings → Analytics & embeds; while that or the donation link is blank, the section shows its giving button instead."
         },
         {
+          "name": "donateFormKicker",
+          "label": "Line above the donation form",
+          "type": "text",
+          "optional": true,
+          "hint": "The small uppercase line drawn just above the donation form (with the switch above ON). Keep it short enough for one line on a phone — about 32 characters. Write it in sentence case; the site sets it in capitals. Blank shows \"Donate to Harvard Alumni in Tech\"."
+        },
+        {
           "name": "order",
           "label": "Order",
           "type": "number",

@@ -4,7 +4,9 @@ import {
   givebutterScriptSrc,
   givebutterWarmupLinks,
   heroDonateFormId,
+  DONATE_FORM_KICKER,
   donateFormConfig,
+  donateFormKicker,
   isDonateHref,
   shouldOpenDonateModal,
   type GiveClickContext,
@@ -168,6 +170,21 @@ describe('donateFormConfig', () => {
   it('returns nothing while the donation link is blank', () => {
     expect(donateFormConfig({ accountId: 'acct1', widgetId: 'j2Ox12' })).toBeUndefined();
     expect(donateFormConfig({ accountId: 'acct1', widgetId: 'j2Ox12', donateUrl: ' ' })).toBeUndefined();
+  });
+});
+
+// The eyebrow over the inline form: the editor's words, or the default.
+describe('donateFormKicker', () => {
+  // A typed line is used as written, trimmed of pasted whitespace.
+  it('uses the line the editor typed', () => {
+    expect(donateFormKicker('  Give to the fund ')).toBe('Give to the fund');
+  });
+
+  // Blank or missing falls back, so the form never loses its label on a phone.
+  it('falls back to the default line when blank', () => {
+    expect(donateFormKicker(undefined)).toBe(DONATE_FORM_KICKER);
+    expect(donateFormKicker('   ')).toBe(DONATE_FORM_KICKER);
+    expect(DONATE_FORM_KICKER).toBe('Donate to Harvard Alumni in Tech');
   });
 });
 

@@ -535,6 +535,10 @@ const momentumSections = defineCollection({
     // `givebutterDonateWidgetId`, so one form is configured once; while it, the
     // account id, or the donation link is blank the band keeps its button.
     donateForm: z.boolean().optional(),
+    // The one-line eyebrow above that form. Blank falls back to "Donate to
+    // Harvard Alumni in Tech" (`donateFormKicker`), so the form never stacks
+    // under the copy on a phone without a label of its own.
+    donateFormKicker: z.string().optional(),
     // Which set of cards a SLOT band shows. Free text for the same reason `kind`
     // and `layout` are: groups are invented by an editor as they split a band, so
     // there is no fixed list a select could offer. Blank matches the cards that

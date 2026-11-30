@@ -124,6 +124,8 @@ export interface SectionLike {
   /** `narrative` only: show the Givebutter donation form beside the prose, in
    *  place of the giving button and photo. Needs the site-wide form id. */
   donateForm?: boolean;
+  /** The eyebrow above that form; blank uses `DONATE_FORM_KICKER`. */
+  donateFormKicker?: string;
   /** Which set of cards a SLOT band shows. Blank matches the ungrouped cards,
    *  which is the page as it renders today. The matching rule lives in
    *  `./sectionGroups.ts` because both card loaders need the identical one. */

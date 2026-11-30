@@ -145,7 +145,7 @@ const HEADINGS: Array<[string, string]> = [
   ...volunteerPageHeadings(),
   ...collection('pillars', ['title']),
   ...collection('homeSections', ['title', 'kicker']),
-  ...collection('momentumSections', ['title']),
+  ...collection('momentumSections', ['title', 'donateFormKicker']),
   ...collection('heroSlides', ['title', 'kicker']),
   ...collection('stats', ['label']),
 ];

@@ -133,6 +133,19 @@ export function donateFormConfig(opts: {
   return { widgetId, donateUrl, ...givebutterFormDefaults(donateUrl) };
 }
 
+/** The one-line eyebrow over the donation form, inline and in the pop-up. */
+export const DONATE_FORM_KICKER = 'Donate to Harvard Alumni in Tech';
+
+/**
+ * The eyebrow to draw above an inline donation form: what the editor typed in
+ * the section's `donateFormKicker`, or `DONATE_FORM_KICKER` when it is blank —
+ * the line matters most on a phone, where the form stacks under the copy and
+ * needs its own label, so a cleared box falls back rather than drawing none.
+ */
+export function donateFormKicker(value?: string): string {
+  return value?.trim() || DONATE_FORM_KICKER;
+}
+
 export interface WarmupLink {
   rel: 'preconnect' | 'preload';
   href: string;

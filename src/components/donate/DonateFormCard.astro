@@ -16,23 +16,45 @@
 // a network failure), a "Donate on Givebutter" link fades in over the skeleton
 // after a few seconds. Pure CSS, so it works with JavaScript off too, and the
 // visitor always has a way to give.
+//
+// LAZY (`lazy`). The widget waits in a `<template>` and starts SECOND: on
+// /donate the pop-up's copy — what the hero Donate opens, the first ask a
+// visitor sees — loads first, and this one starts the moment that one is
+// drawn (Givebutter is warm by then, so it draws fast), or earlier if the
+// reader is about to see it. Rules in the script below. The fallback link's
+// countdown starts only once loading has.
 import type { DonateFormConfig } from '../../lib/givebutter';
 
 interface Props {
   config: DonateFormConfig;
-  /** `card` (default): the white, bordered card that sits beside page copy.
+  /** `card` (default): the white card that sits beside page copy.
    *  `bare`: no frame of its own, for inside the pop-up, which is the frame. */
   variant?: 'card' | 'bare';
+  /** Start loading only as the card nears the viewport. */
+  lazy?: boolean;
 }
-const { config, variant = 'card' } = Astro.props as Props;
+const { config, variant = 'card', lazy = false } = Astro.props as Props;
 ---
 
-<div class:list={['gb-form', `gb-form--${variant}`]}>
+<div
+  class:list={['gb-form', `gb-form--${variant}`]}
+  data-gb-loading={lazy ? undefined : ''}
+  data-gb-lazy={lazy ? '' : undefined}
+>
   {/* Written open/close: a custom element is not a void element.
       `amount`/`frequency` are Givebutter's documented widget attributes;
       undefined omits them. */}
-  <givebutter-widget id={config.widgetId} amount={config.amount} frequency={config.frequency}
-  ></givebutter-widget>
+  {
+    lazy ? (
+      <template>
+        <givebutter-widget id={config.widgetId} amount={config.amount} frequency={config.frequency}
+        ></givebutter-widget>
+      </template>
+    ) : (
+      <givebutter-widget id={config.widgetId} amount={config.amount} frequency={config.frequency}
+      ></givebutter-widget>
+    )
+  }
   <div class="gb-skeleton" aria-hidden="true">
     <span class="sk sk-title"></span>
     <span class="sk sk-toggle"></span>
@@ -160,8 +182,14 @@ const { config, variant = 'card' } = Astro.props as Props;
     margin: 0;
     text-align: center;
     opacity: 0;
-    animation: gb-reveal 0.3s ease 6s forwards;
     pointer-events: none;
+  }
+  /* The countdown runs from when the form started loading (a lazy card sets
+     `data-gb-loading` as it mounts), or from page load with JavaScript off,
+     where nothing will ever mount it. */
+  .gb-form[data-gb-loading] .gb-fallback,
+  :global(html:not([data-js])) .gb-fallback {
+    animation: gb-reveal 0.3s ease 6s forwards;
   }
   .gb-fallback a {
     display: inline-block;
@@ -180,18 +208,101 @@ const { config, variant = 'card' } = Astro.props as Props;
     }
   }
 
-  /* Phones: the form wraps its frequency toggle onto two rows and grows —
-     947px measured at 358px wide (a 390px phone); within ~20px across phone
-     widths, so at worst the section shifts a hair rather than a screenful. */
+  /* Phones: every pixel of width goes to the form. The card runs edge to edge
+     (cancelling the page's 16px gutter) with no shadow or rounding of its own —
+     Givebutter's iframe already draws its frame — because a wider form wraps
+     fewer labels and so runs shorter, putting more of it on one screen. The
+     reserved height is the form's measured height at 390px wide. */
   @media (max-width: 520px) {
     .gb-form {
-      min-height: 947px;
+      min-height: 919px;
     }
     .gb-form--card {
       max-width: none;
+      width: calc(100% + 32px);
+      margin-inline: -16px;
+      border-radius: 0;
+      box-shadow: none;
     }
     .gb-skeleton {
       padding: 32px 20px;
+      border-radius: 0;
     }
   }
 </style>
+
+<script>
+  // When a lazy card's widget starts:
+  //  - it comes within 1200px of the viewport — far enough ahead that a reader
+  //    scrolling at a normal pace finds it drawn — AND no other Givebutter form
+  //    on the page is still loading. On /donate that other form is the pop-up's
+  //    copy, which the hero Donate opens; two identical iframes loading side by
+  //    side slow each other down, and the pop-up's is the one asked for first.
+  //  - or, whatever else is loading, it comes within 300px of the viewport:
+  //    the reader is about to look at it, so it waits for nothing.
+  //  - and never later than 5s after it first came near, so a stalled form
+  //    elsewhere cannot hold it back.
+  //  - on a page where another form loads first, as soon as that one is drawn
+  //    (see the end of this script).
+  // No IntersectionObserver (very old browsers): mount straight away.
+  const mount = (card: HTMLElement) => {
+    const template = card.querySelector<HTMLTemplateElement>(':scope > template');
+    if (!template) return;
+    card.setAttribute('data-gb-loading', '');
+    template.replaceWith(template.content.cloneNode(true));
+  };
+  const othersLoading = () =>
+    Array.from(document.querySelectorAll('givebutter-widget')).some(
+      (el) => !el.hasAttribute('data-ready'),
+    );
+  const whenOthersDrawn = (then: () => void) => {
+    if (!othersLoading()) return then();
+    const done = () => {
+      observer.disconnect();
+      window.clearTimeout(cap);
+      then();
+    };
+    const observer = new MutationObserver(() => !othersLoading() && done());
+    observer.observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-ready'] });
+    const cap = window.setTimeout(done, 5000);
+  };
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.gb-form[data-gb-lazy]'));
+  if (cards.length > 0) {
+    if (!('IntersectionObserver' in window)) {
+      cards.forEach(mount);
+    } else {
+      const watch = (margin: string, onNear: (card: HTMLElement) => void) => {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              io.unobserve(entry.target);
+              onNear(entry.target as HTMLElement);
+            }
+          },
+          { rootMargin: `${margin} 0px` },
+        );
+        cards.forEach((card) => io.observe(card));
+      };
+      watch('1200px', (card) => whenOthersDrawn(() => mount(card)));
+      watch('300px', mount);
+      // And once the form loading ahead of it (the pop-up's) has drawn, start
+      // anyway, however far down the page the card is: Givebutter is warm by
+      // then, and a reader who jumps straight to it (the hero's "Learn More",
+      // a fast flick on a phone) finds it already drawn.
+      // Checked at `load`, after every script on the page has run, so the
+      // pop-up has had its chance to start its copy whatever the script order.
+      window.addEventListener(
+        'load',
+        () => {
+          const others = Array.from(document.querySelectorAll('givebutter-widget')).some(
+            (el) => !el.closest('.gb-form[data-gb-lazy]'),
+          );
+          if (others) whenOthersDrawn(() => cards.forEach(mount));
+        },
+        { once: true },
+      );
+    }
+  }
+</script>

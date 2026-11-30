@@ -14,13 +14,13 @@
 // cmd/ctrl/shift/middle-click all still go to a working checkout.
 //
 // WHEN THE FORM LOADS. The widget sits in a `<template>` and is moved into the
-// dialog on the first idle moment of a page that has a Donate link to
-// Givebutter (or on open, if that comes first). Not in the markup outright,
-// because this dialog is on EVERY page and each live widget is a Givebutter
-// iframe — a third-party page load on /events or a blog post where nobody can
-// open it. Not on first open either, because the form then takes a second or
-// two to draw inside an already-open pop-up. Preloading only where a Donate
-// link exists gets an instant form at no cost to every other page.
+// dialog as soon as the page has parsed, on a page that has a Donate link to
+// Givebutter (and on a Donate link's hover/press/focus, or on open, if that
+// somehow comes first). Not in the markup outright, because this dialog is on
+// EVERY page and each live widget is a Givebutter iframe — a third-party page
+// load on /events or a blog post where nobody can open it. Not on first open
+// either, because the form takes two to three seconds to draw. Loading early
+// only where a Donate link exists gets a ready form at no cost elsewhere.
 //
 // The form opens on the amount and frequency the Donate link itself carries
 // (`givebutterFormDefaults`) — $100, one-time today — so the pop-up and the
@@ -28,7 +28,7 @@
 import { settings, donatePage } from '../lib/site';
 import { loadIntegrations } from '../lib/integrationsContent';
 import { loadDonateUrl } from '../lib/donatePageContent';
-import { donateFormConfig } from '../lib/givebutter';
+import { DONATE_FORM_KICKER, donateFormConfig } from '../lib/givebutter';
 import DonateFormCard from './donate/DonateFormCard.astro';
 
 const { givebutterAccountId, givebutterDonateWidgetId } = await loadIntegrations(settings);
@@ -50,7 +50,7 @@ const config = donateFormConfig({
       <div class="donate-modal__panel">
         <div class="donate-modal__bar">
           <p class="donate-modal__title" id="donate-modal-title">
-            Make a donation
+            {DONATE_FORM_KICKER}
           </p>
           <button
             type="button"
@@ -86,7 +86,7 @@ const config = donateFormConfig({
     let mounted = false;
 
     /** Move the widget out of its template into the dialog, once. Called from
-     *  both the idle preload and `open`, whichever comes first. */
+     *  the preload, a Donate link's intent, and `open`, whichever comes first. */
     const mountWidget = () => {
       if (mounted || !template || !body) return;
       mounted = true;
@@ -99,34 +99,27 @@ const config = donateFormConfig({
         (a) => !dialog.contains(a) && isDonateHref(a.href, donateUrl),
       );
 
-    // Preload the form only on pages that can open it.
+    // Start the form NOW on any page with a Donate link, so it is drawn (hidden)
+    // before the visitor clicks — the owner found waiting after the click too
+    // slow. This script runs once the page has parsed; Givebutter's loader may
+    // still be on its way, and the element simply upgrades when it arrives.
+    // Pages with no Donate link never load it at all.
     //
-    // On a page that ALSO shows the form inline (/donate), the pop-up's copy
-    // waits until the inline one has drawn: both are the same Givebutter
-    // iframe, so loading them side by side would make the one the reader can
-    // see compete with the one they cannot. Once the inline form is up, the
-    // connections and Givebutter's assets are warm and cached, so the pop-up's
-    // copy loads quickly behind it. A cap stops a stalled inline form from
-    // holding the pop-up back forever.
-    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
-    const afterInlineForm = (then: () => void) => {
-      const inline = Array.from(document.querySelectorAll('givebutter-widget')).find(
-        (el) => !dialog.contains(el),
-      );
-      if (!inline || inline.hasAttribute('data-ready')) return then();
-      const done = () => {
-        observer.disconnect();
-        window.clearTimeout(cap);
-        then();
-      };
-      const observer = new MutationObserver(() => inline.hasAttribute('data-ready') && done());
-      observer.observe(inline, { attributes: true, attributeFilter: ['data-ready'] });
-      const cap = window.setTimeout(done, 10000);
+    // On /donate the inline form lower down is lazy (DonateFormCard), so this
+    // copy — what the hero Donate opens — is the one that loads first.
+    if (donateLinks().length > 0) mountWidget();
+
+    // Intent, as a backstop: a Donate link added to the page later, or any
+    // path where the preload above did not run, starts the form the moment a
+    // pointer or keyboard focus reaches a Donate link — a few hundred ms ahead
+    // of the click itself.
+    const onIntent = (event: Event) => {
+      if (mounted) return;
+      const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (link && !dialog.contains(link) && isDonateHref(link.href, donateUrl)) mountWidget();
     };
-    if (donateLinks().length > 0) {
-      const preload = () => afterInlineForm(() => idle(mountWidget));
-      if (document.readyState === 'complete') preload();
-      else window.addEventListener('load', preload, { once: true });
+    for (const type of ['pointerover', 'pointerdown', 'touchstart', 'focusin']) {
+      document.addEventListener(type, onIntent, { passive: true, capture: true });
     }
 
     const open = (from: HTMLElement) => {
@@ -219,13 +212,18 @@ const config = donateFormConfig({
     padding: 6px 6px 6px 20px;
     border-bottom: 1px solid var(--line);
   }
+  /* The same eyebrow as above the inline form: the site's `.kick` treatment
+     (mono, uppercase, tracked, crimson), one line. */
   .donate-modal__title {
     margin: 0;
     font-family: var(--font-mono);
     font-size: 12px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--ink-2);
+    color: var(--crimson);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .donate-modal__close {
     flex: none;
@@ -258,14 +256,24 @@ const config = donateFormConfig({
     padding: 8px;
   }
 
-  /* Phones: a sheet that rises from the bottom edge and takes almost the whole
-     screen, leaving a strip of backdrop above it to tap away. */
+  /* Phones: the whole screen goes to the form. A full-height sheet (no strip
+     of backdrop above it — the × and Esc close it), a 44px title bar (the
+     close button's minimum tap size, nothing more), and no padding around
+     Givebutter's own frame, so the form runs edge to edge. */
   @media (max-width: 600px) {
     .donate-modal {
       width: 100vw;
-      max-height: calc(100dvh - 24px);
-      margin: auto 0 0;
-      border-radius: 14px 14px 0 0;
+      height: 100dvh;
+      max-height: 100dvh;
+      margin: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .donate-modal__bar {
+      padding: 0 0 0 16px;
+    }
+    .donate-modal__body {
+      padding: 0;
     }
   }
 </style>
