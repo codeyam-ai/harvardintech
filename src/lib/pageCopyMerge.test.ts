@@ -339,6 +339,14 @@ describe('mergeDonateFrame', () => {
     expect(merged.heroHeadlineGeneric).toBe(DONATE.heroHeadlineGeneric);
   });
 
+  // The closing ask's second button used to be hard-coded "Other ways to help",
+  // the one label on the page an editor could not reach from /admin.
+  it('takes the closing ask’s second button label the editor typed', () => {
+    expect(
+      mergeDonateFrame(DONATE, { ctaOtherWaysLabel: 'Volunteer with us' }).ctaOtherWaysLabel,
+    ).toBe('Volunteer with us');
+  });
+
   // The `{name}` placeholder is data an editor types, so it has to survive the
   // merge verbatim — the browser is what replaces it.
   it('passes the {name} placeholder through untouched', () => {
@@ -358,6 +366,7 @@ describe('mergeDonateFrame', () => {
       'ctaImage',
       'ctaKicker',
       'ctaLabel',
+      'ctaOtherWaysLabel',
       'ctaTagline',
       'ctaTitle',
       'donorTiers',

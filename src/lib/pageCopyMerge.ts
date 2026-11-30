@@ -221,6 +221,7 @@ export interface DonateFrameEntry {
   ctaImage?: string;
   ctaTagline?: string;
   ctaLabel?: string;
+  ctaOtherWaysLabel?: string;
   campaignName?: string;
   stats?: { value: string; label: string }[];
   donorsEmptyMessage?: string;
@@ -287,6 +288,7 @@ export function mergeDonateFrame(
     ctaImage: preferText(entry.ctaImage, fallback.ctaImage),
     ctaTagline: preferText(entry.ctaTagline, fallback.ctaTagline),
     ctaLabel: preferText(entry.ctaLabel, fallback.ctaLabel),
+    ctaOtherWaysLabel: preferText(entry.ctaOtherWaysLabel, fallback.ctaOtherWaysLabel),
     campaignName:
       preferText(entry.campaignName, fallback.campaignName) ?? fallback.campaignName,
     donorsEmptyMessage: preferText(entry.donorsEmptyMessage, fallback.donorsEmptyMessage),

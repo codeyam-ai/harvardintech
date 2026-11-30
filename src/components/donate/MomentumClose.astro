@@ -24,6 +24,8 @@ interface Props {
   /** The uppercase sign-off beneath the button. A phrase, not prose. */
   tagline?: string;
   ctaLabel?: string;
+  /** The second button's label, beside the giving one. */
+  otherWaysLabel?: string;
   donateUrl?: string;
   email: string;
   campaignName?: string;
@@ -35,6 +37,7 @@ const {
   image,
   tagline,
   ctaLabel,
+  otherWaysLabel,
   donateUrl,
   email,
   campaignName,
@@ -73,6 +76,7 @@ const paragraphs = splitParagraphs(body);
       {paragraphs.map((p) => <p class="body">{p}</p>)}
       <CloseActions
         ctaLabel={ctaLabel}
+        otherWaysLabel={otherWaysLabel}
         donateUrl={donateUrl}
         email={email}
         campaignName={campaignName}

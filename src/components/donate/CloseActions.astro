@@ -10,13 +10,24 @@ import GiveButton from './GiveButton.astro';
 
 interface Props {
   ctaLabel?: string;
+  /** The second button's label — the `ctaOtherWaysLabel` box in /admin. */
+  otherWaysLabel?: string;
   donateUrl?: string;
   email: string;
   campaignName?: string;
   /** Centre the row — set when the band has no photo and its copy is centred. */
   centered?: boolean;
 }
-const { ctaLabel, donateUrl, email, campaignName, centered = false } = Astro.props as Props;
+const {
+  ctaLabel,
+  otherWaysLabel,
+  donateUrl,
+  email,
+  campaignName,
+  centered = false,
+} = Astro.props as Props;
+
+const otherWays = otherWaysLabel?.trim() || 'Other ways to help';
 
 const open = isGivingOpen(donateUrl);
 ---
@@ -33,7 +44,7 @@ const open = isGivingOpen(donateUrl);
       />
     ) : null
   }
-  <a class="btn btn-out on-dark" href={withBase('/volunteer')}>Other ways to help</a>
+  <a class="btn btn-out on-dark" href={withBase('/volunteer')}>{otherWays}</a>
 </div>
 
 <style>

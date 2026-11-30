@@ -180,10 +180,9 @@ export interface DonatePageCopy {
    *  no form. Like `heroVideo`, absent from `donatePage.json` so it can be
    *  cleared from /admin. */
   heroDonateWidgetId?: string;
-  /** Figures for the stats band. Not seeded as a section today — the campaign
-   *  review removed the band from under the hero — but the renderer and this
-   *  copy stay, so re-adding a `stats` section in the CMS brings it back with no
-   *  code change. */
+  /** Figures for the stats strip under Our mission (the `stats` section entry
+   *  positions it; these are the figures it shows — "Headline figures" in
+   *  /admin's Page settings). */
   stats?: { value: string; label: string }[];
   /** The campaign's track record — what the community has already done. The
    *  campaign asks a reader to fund momentum that is already visible, so the
@@ -262,6 +261,9 @@ export interface DonatePageCopy {
    *  `ctaBody`: this is a phrase, not prose, and is styled as one. */
   ctaTagline?: string;
   ctaLabel?: string;
+  /** The closing ask's second button, beside the giving one, linking to
+   *  /volunteer. */
+  ctaOtherWaysLabel?: string;
   /** Empty until a donation platform is chosen; the CTA then falls back to a
    *  giving-inquiry mailto (same model as Sponsorship). */
   donateUrl?: string;

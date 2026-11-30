@@ -1376,6 +1376,13 @@
           "hint": "Used on EVERY giving button on the page \u2014 hero, donor wall, and the closing ask."
         },
         {
+          "name": "ctaOtherWaysLabel",
+          "label": "Closing ask: second button label",
+          "type": "text",
+          "optional": true,
+          "hint": "The button beside Donate Now at the bottom of the page, which links to the Volunteer page. Blank shows \"Other ways to help\"."
+        },
+        {
           "name": "campaignName",
           "label": "Campaign name",
           "type": "text",

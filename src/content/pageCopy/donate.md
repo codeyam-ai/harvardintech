@@ -17,6 +17,7 @@ ctaBody: |-
   Our first fundraising campaign goal is $25,000 to support our day-to-day operations.
 ctaTagline: One community. Sustained momentum. Leading technology together.
 ctaLabel: Donate Now
+ctaOtherWaysLabel: Other ways to help
 fiscalSponsorshipTitle: About our 501(c)3 Fiscal Sponsorship
 fiscalSponsorshipBody: 'Harvard Alumni in Tech: Leadership for Good Initiative is fiscally sponsored by the [Do Good Foundation](https://dogoodnaas.com/). Do Good Foundation is a registered 501(c)(3). All donations are tax-deductible as allowed by law. If you would like to support the Momentum Fund through your donor-advised fund, please [contact us](mailto:donations@harvardintech.com) for assistance with arranging your contribution'
 campaignName: The Momentum Fund

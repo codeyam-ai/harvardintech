@@ -537,6 +537,10 @@ const momentumSections = defineCollection({
     order: z.number().optional(),
     comingSoon: z.boolean().optional(),
     draft: z.boolean().optional(),
+    // Without these, zod strips `previewOf` and a CMS preview of a section is
+    // listed on the live page as an ordinary band. See
+    // `src/lib/previewSchemaCoverage.test.ts`.
+    ...sitePreviewFields,
   }),
 });
 
@@ -743,6 +747,9 @@ const pageCopy = defineCollection({
     // this is the campaign's sign-off phrase, not prose, and it is styled as
     // such wherever it appears.
     ctaTagline: z.string().optional(),
+    // The closing ask's second button, beside the giving one, linking to
+    // /volunteer. Blank keeps the committed "Other ways to help".
+    ctaOtherWaysLabel: z.string().optional(),
     // The giving button's label — ONE field, not one per band. The same text is
     // rendered on the hero button, the donor wall's button, and the closing
     // one, because they are the same ask in three places; splitting it per band
