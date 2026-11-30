@@ -950,7 +950,18 @@
           "label": "Giving button under this band",
           "type": "text",
           "optional": true,
-          "hint": "Gift pillar and narrative sections. The wording of a giving button shown beneath this band \u2014 for example \"Donate Now\". Blank shows no button, which is how every band reads unless it asks for one: a page with a CTA after every section reads as nagging rather than inviting."
+          "hint": "Gift pillar, narrative, accomplishments and goal meter sections. The wording of a giving button shown beneath this band \u2014 for example \"Donate\". Blank shows no button, which is how every band reads unless it asks for one: a page with a CTA after every section reads as nagging rather than inviting. Shown only while giving is open."
+        },
+        {
+          "name": "ctaStyle",
+          "label": "Giving button style",
+          "type": "select",
+          "optional": true,
+          "hint": "How the button above is drawn. Primary (or blank) is the solid crimson button; Secondary is the outline button. Alternate them so two solid buttons never sit in neighbouring bands.",
+          "options": [
+            "primary",
+            "secondary"
+          ]
         },
         {
           "name": "order",

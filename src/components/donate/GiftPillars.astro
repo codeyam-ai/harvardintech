@@ -3,7 +3,7 @@
 import GiftPillarCard from './GiftPillarCard.astro';
 import GiveButton from './GiveButton.astro';
 import { giftOrdinal } from '../../lib/momentumSections';
-import { showGiveCta } from '../../lib/giving';
+import { giveVariant, showGiveCta } from '../../lib/giving';
 import type { DonatePageCopy } from '../../lib/site';
 
 type Pillar = NonNullable<DonatePageCopy['pillars']>[number];
@@ -25,6 +25,8 @@ interface Props {
    *  gift band on the page except the one that asks for it — a CTA after every
    *  list would turn the page into a column of buttons. */
   ctaLabel?: string;
+  /** `secondary` draws the outline pill; anything else the solid one. */
+  ctaStyle?: string;
   donateUrl?: string;
   email?: string;
   campaignName?: string;
@@ -42,6 +44,7 @@ const {
   pillars = [],
   layout,
   ctaLabel,
+  ctaStyle,
   donateUrl,
   email = 'ben@harvardintech.com',
   campaignName,
@@ -116,6 +119,7 @@ const showCta = showGiveCta(ctaLabel, donateUrl, ctaOnlyWhenOpen);
           <div class="cta">
             <GiveButton
               label={ctaLabel}
+              variant={giveVariant(ctaStyle)}
               donateUrl={donateUrl}
               email={email}
               campaignName={campaignName}

@@ -4,7 +4,8 @@ kicker: What’s next
 title: Our 2026 - 2027 priorities
 group: priorities
 layout: list
-ctaLabel: Donate Now
+ctaLabel: Donate
+ctaStyle: secondary
 order: 4
 ---
 

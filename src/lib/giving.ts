@@ -64,6 +64,15 @@ export function showGiveCta(
 }
 
 /**
+ * The pill a section's `ctaStyle` asks for: `secondary` is the outline pill,
+ * anything else (blank, `primary`, a typo) the solid crimson one — so a bad value
+ * degrades to the default ask rather than to no button.
+ */
+export function giveVariant(ctaStyle?: string): 'crimson' | 'outline' {
+  return ctaStyle?.trim().toLowerCase() === 'secondary' ? 'outline' : 'crimson';
+}
+
+/**
  * What the site says in place of a giving button while giving is closed.
  *
  * It lives here, beside `isGivingOpen`, so the message and the condition that

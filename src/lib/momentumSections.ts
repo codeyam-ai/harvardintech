@@ -119,6 +119,8 @@ export interface SectionLike {
   percent?: number;
   /** Renders a giving button under a `pillars` band. Blank renders none. */
   ctaLabel?: string;
+  /** `primary` (solid, default) or `secondary` (outline) giving pill. */
+  ctaStyle?: string;
   /** Which set of cards a SLOT band shows. Blank matches the ungrouped cards,
    *  which is the page as it renders today. The matching rule lives in
    *  `./sectionGroups.ts` because both card loaders need the identical one. */

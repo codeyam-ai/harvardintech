@@ -1,0 +1,27 @@
+---
+import Component from "../../../src/components/donate/GiveButton.astro";
+import "../../../src/styles/tokens.css";
+
+// Isolation page for GiveButton's `outline` variant — the SECONDARY giving pill
+// (the site's `.btn-out`) that a /donate band gets with `ctaStyle: secondary`,
+// shown beside the solid crimson pill it alternates with so two solid asks
+// never sit in neighbouring bands.
+const DONATE_URL =
+  "https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated: GiveButton-Outline</title>
+  </head>
+  <body>
+    <div id="codeyam-capture">
+      <div style="display: flex; align-items: center; gap: 20px; padding: 24px;">
+        <Component label="Donate" email="ben@harvardintech.com" campaignName="The Momentum Fund" donateUrl={DONATE_URL} />
+        <Component label="Donate" email="ben@harvardintech.com" campaignName="The Momentum Fund" variant="outline" donateUrl={DONATE_URL} />
+      </div>
+    </div>
+  </body>
+</html>

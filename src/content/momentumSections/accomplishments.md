@@ -2,6 +2,8 @@
 kind: accomplishments
 kicker: What we've accomplished so far
 title: Let’s go further together
+ctaLabel: Donate
+ctaStyle: secondary
 order: 5
 ---
 

@@ -25,6 +25,7 @@
 // draws inside, including its own empty and error states. That is the right
 // boundary: past that point the question is Givebutter's to answer, not ours.
 import { campaignLink } from '../../lib/momentumSections';
+import NarrativeCta from './NarrativeCta.astro';
 
 interface Props {
   kicker?: string;
@@ -56,9 +57,29 @@ interface Props {
   goal?: string;
   /** How full the bar is drawn, 0–100. Clamped, so a typo cannot overflow it. */
   percent?: number;
+  /** Optional giving button under the meter — progress toward the goal is the
+   *  moment to ask. Drawn only while giving is open. */
+  ctaLabel?: string;
+  ctaStyle?: string;
+  donateUrl?: string;
+  email?: string;
+  campaignName?: string;
 }
-const { kicker, title, widgetId, linkLabel, linkUrl, raised, goal, percent } =
-  Astro.props as Props;
+const {
+  kicker,
+  title,
+  widgetId,
+  linkLabel,
+  linkUrl,
+  raised,
+  goal,
+  percent,
+  ctaLabel,
+  ctaStyle,
+  donateUrl,
+  email = '',
+  campaignName,
+} = Astro.props as Props;
 
 const id = widgetId?.trim();
 const link = campaignLink({ linkLabel, linkUrl });
@@ -110,6 +131,13 @@ const pct = Math.max(0, Math.min(100, percent ?? 0));
         </div>
 
         <p class="gm-percent">{pct}% of goal</p>
+        <NarrativeCta
+          ctaLabel={ctaLabel}
+          ctaStyle={ctaStyle}
+          donateUrl={donateUrl}
+          email={email}
+          campaignName={campaignName}
+        />
       </div>
     </section>
   ) : null
@@ -133,6 +161,15 @@ const pct = Math.max(0, Math.min(100, percent ?? 0));
         {/* Written open/close rather than self-closing: a custom element is not
             a void element, and a self-closing tag would be parsed as an open one. */}
         <givebutter-widget id={id}></givebutter-widget>
+      </div>
+      <div class="wrap">
+        <NarrativeCta
+          ctaLabel={ctaLabel}
+          ctaStyle={ctaStyle}
+          donateUrl={donateUrl}
+          email={email}
+          campaignName={campaignName}
+        />
       </div>
     </section>
   ) : null

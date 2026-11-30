@@ -1,11 +1,11 @@
 ---
 title: 'Momentum Fund page'
-donateUrl: ''
+donateUrl: 'https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once'
 heroHeadlineNamed: '{name}, help us build the next chapter'
 heroHeadlineGeneric: 'Help Us Build the Next Chapter'
 heroSubhead: 'Support Harvard Alumni in Tech’s (HIT) first fundraising campaign to build and steward the future of technology through furthering innovation, developing ethical leaders, connecting alumni, and supporting local communities. All donations are 501(c)3 tax-deductible ([details](#fiscal-sponsorship)).'
-heroImage: /images/untitled-design-4.webp
-heroCtaLabel: Donate Now
+heroImage: /images/events/sf-engineering-panel-2026/sf-engineering-panel-2026-panel-closeup.webp
+heroCtaLabel: Donate
 heroLearnMoreLabel: Learn More
 ctaKicker: The Momentum Fund
 ctaTitle: Become part of the foundation.
@@ -16,7 +16,7 @@ ctaBody: |-
 
   Our first fundraising campaign goal is $25,000 to support our day-to-day operations.
 ctaTagline: One community. Sustained momentum. Leading technology together.
-ctaLabel: Donate Now
+ctaLabel: Donate
 ctaOtherWaysLabel: Other ways to help
 fiscalSponsorshipTitle: About our 501(c)3 Fiscal Sponsorship
 fiscalSponsorshipBody: 'Harvard Alumni in Tech: Leadership for Good Initiative is fiscally sponsored by the [Do Good Foundation](https://dogoodnaas.com/). Do Good Foundation is a registered 501(c)(3). All donations are tax-deductible as allowed by law. If you would like to support the Momentum Fund through your donor-advised fund, please [contact us](mailto:donations@harvardintech.com) for assistance with arranging your contribution'

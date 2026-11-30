@@ -18,7 +18,7 @@ interface Props {
   /** `light` inverts to a white button for use on the crimson/ink bands.
    *  `navy` is the campaign page's closing button, which sits on a PALE band
    *  where both the crimson and the white variant lose their footing. */
-  variant?: 'crimson' | 'light' | 'navy';
+  variant?: 'crimson' | 'light' | 'navy' | 'outline';
   /** Vestigial: the ↗ glyph it appended is gone, because the site's pill
    *  carries no arrow (tokens.css button system). Accepted and ignored so
    *  existing callers keep compiling. */
@@ -63,7 +63,9 @@ const href = open ? resolveGiveHref({ donateUrl, email, campaignName }) : undefi
       class:list={[
         'btn',
         'give',
-        variant === 'light' ? 'btn-light' : 'btn-solid',
+        // `outline` is the SECONDARY pill — the site's `.btn-out` — for
+        // mid-page bands, so two solid asks never sit back to back.
+        variant === 'light' ? 'btn-light' : variant === 'outline' ? 'btn-out' : 'btn-solid',
         variant === 'navy' && 'give--navy',
       ]}
       href={href}

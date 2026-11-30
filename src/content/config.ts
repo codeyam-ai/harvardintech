@@ -526,6 +526,9 @@ const momentumSections = defineCollection({
     // is every band that does not explicitly ask for one — a page with a CTA
     // after every section reads as nagging rather than inviting.
     ctaLabel: z.string().optional(),
+    // How that button is drawn: `primary` (solid crimson pill, the default) or
+    // `secondary` (outline pill), so adjacent bands never stack two solid asks.
+    ctaStyle: z.string().optional(),
     // Which set of cards a SLOT band shows. Free text for the same reason `kind`
     // and `layout` are: groups are invented by an editor as they split a band, so
     // there is no fixed list a select could offer. Blank matches the cards that

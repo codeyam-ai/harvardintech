@@ -1,12 +1,13 @@
 ---
 kind: goal-meter
-kicker: Launching soon
+kicker: Live now · The Momentum Fund
 title: 'Our 2026 goal: raise $25,000'
 linkLabel: View the campaign
 linkUrl: ''
 raised: '$1,636'
 goal: '$25,000'
 percent: 6.5
+ctaLabel: Donate
 order: 6
 ---
 

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resolveGiveHref, resolveGiveCtaHref, isGivingOpen, showGiveCta } from './giving';
+import { resolveGiveHref, resolveGiveCtaHref, isGivingOpen, showGiveCta, giveVariant } from './giving';
 
 const EMAIL = 'ben@harvardintech.com';
 
@@ -146,5 +146,36 @@ describe('showGiveCta', () => {
   // An open-only band shows its button once the donation link is set.
   it('shows an open-only button once giving opens', () => {
     expect(showGiveCta('Donate Now', OPEN, true)).toBe(true);
+  });
+});
+
+describe('giveVariant', () => {
+  // A section that asks for the secondary style gets the outline pill.
+  it('maps secondary to the outline pill', () => {
+    expect(giveVariant('secondary')).toBe('outline');
+  });
+
+  // The style is typed by an editor, so case and stray spaces must not matter.
+  it('ignores case and surrounding whitespace', () => {
+    expect(giveVariant('Secondary')).toBe('outline');
+    expect(giveVariant('  SECONDARY ')).toBe('outline');
+  });
+
+  // Primary is the solid crimson pill.
+  it('maps primary to the solid crimson pill', () => {
+    expect(giveVariant('primary')).toBe('crimson');
+  });
+
+  // A section that names no style keeps the default solid ask.
+  it('defaults to the solid pill when no style is set', () => {
+    expect(giveVariant()).toBe('crimson');
+    expect(giveVariant('')).toBe('crimson');
+    expect(giveVariant('   ')).toBe('crimson');
+  });
+
+  // A typo degrades to the default ask rather than to no button.
+  it('treats an unknown style as the solid pill', () => {
+    expect(giveVariant('secondry')).toBe('crimson');
+    expect(giveVariant('outline')).toBe('crimson');
   });
 });

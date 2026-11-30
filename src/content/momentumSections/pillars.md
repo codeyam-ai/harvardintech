@@ -3,6 +3,7 @@ kind: pillars
 kicker: What your gift powers
 title: Three ways your support moves the Harvard Alumni in Tech community forward.
 layout: rows
+ctaLabel: Donate
 order: 8
 ---
 

@@ -1,0 +1,39 @@
+---
+import Component from "../../../src/components/donate/GoalMeter.astro";
+import "../../../src/styles/tokens.css";
+
+// Isolation page for the goal meter as /donate draws it now giving is open: the
+// static bar (no Givebutter widget id) with the solid Donate pill under it —
+// progress toward the goal is the moment to ask. Figures are the real ones from
+// src/content/momentumSections/goal-meter.md.
+const DONATE_URL =
+  "https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated: GoalMeter-WithDonateCta</title>
+    <style is:global>
+      #codeyam-capture {
+        width: 1200px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="codeyam-capture">
+      <Component
+        kicker="Live now · The Momentum Fund"
+        title="Our 2026 goal: raise $25,000"
+        linkLabel="View the campaign"
+        raised="$1,636"
+        goal="$25,000"
+        percent={6.5}
+        ctaLabel="Donate"
+        donateUrl={DONATE_URL}
+        campaignName="The Momentum Fund"
+      />
+    </div>
+  </body>
+</html>

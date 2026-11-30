@@ -10,6 +10,7 @@
 // when the list is empty, so a campaign that has not filled this in yet shows no
 // dangling heading.
 import AccomplishmentCard from './AccomplishmentCard.astro';
+import NarrativeCta from './NarrativeCta.astro';
 
 interface Accomplishment {
   value: string;
@@ -23,8 +24,24 @@ interface Props {
   kicker?: string;
   title?: string;
   items?: Accomplishment[];
+  /** Optional giving button under the strip — drawn only while giving is open,
+   *  like every mid-page band on /donate. `ctaStyle: secondary` = outline pill. */
+  ctaLabel?: string;
+  ctaStyle?: string;
+  donateUrl?: string;
+  email?: string;
+  campaignName?: string;
 }
-const { kicker, title = "What we've accomplished so far", items = [] } = Astro.props as Props;
+const {
+  kicker,
+  title = "What we've accomplished so far",
+  items = [],
+  ctaLabel,
+  ctaStyle,
+  donateUrl,
+  email = '',
+  campaignName,
+} = Astro.props as Props;
 ---
 
 {
@@ -40,6 +57,13 @@ const { kicker, title = "What we've accomplished so far", items = [] } = Astro.p
             <AccomplishmentCard value={item.value} label={item.label} body={item.body} />
           ))}
         </div>
+        <NarrativeCta
+          ctaLabel={ctaLabel}
+          ctaStyle={ctaStyle}
+          donateUrl={donateUrl}
+          email={email}
+          campaignName={campaignName}
+        />
       </div>
     </section>
   ) : null

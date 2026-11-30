@@ -14,9 +14,9 @@
 // empty / loading / error in their own keys.
 export const scenarios: Record<string, Record<string, unknown>> = {
   // Giving closed: only Learn More, as the primary white pill.
-  Default: { ctaLabel: 'Donate Now', learnMoreLabel: 'Learn More', learnMoreHref: '#mission', email: 'info@harvardintech.com' },
-  // Giving open: Donate Now solid, Learn More outline.
-  GivingOpen: { ctaLabel: 'Donate Now', learnMoreLabel: 'Learn More', learnMoreHref: '#mission', donateUrl: 'https://givebutter.com/momentum-fund', email: 'info@harvardintech.com', campaignName: 'The Momentum Fund' },
+  Default: { ctaLabel: 'Donate', learnMoreLabel: 'Learn More', learnMoreHref: '#mission', email: 'info@harvardintech.com' },
+  // Giving open: Donate solid, Learn More outline.
+  GivingOpen: { ctaLabel: 'Donate', learnMoreLabel: 'Learn More', learnMoreHref: '#mission', donateUrl: 'https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once', email: 'info@harvardintech.com', campaignName: 'The Momentum Fund' },
 };
 
 // Capture width, in pixels, or `undefined` for a full-width surface. Match the

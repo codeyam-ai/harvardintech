@@ -13,8 +13,10 @@
 // fill optional fields. All-empty props render an empty shell and is a bug; put
 // empty / loading / error in their own keys.
 export const scenarios: Record<string, Record<string, unknown>> = {
-  // Giving open: the band's Donate Now button under its prose.
-  Default: { ctaLabel: 'Donate Now', donateUrl: 'https://givebutter.com/momentum-fund', email: 'info@harvardintech.com', campaignName: 'The Momentum Fund' },
+  // Giving open: the band's solid Donate button under its prose.
+  Default: { ctaLabel: 'Donate', donateUrl: 'https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once', email: 'info@harvardintech.com', campaignName: 'The Momentum Fund' },
+  // `ctaStyle: secondary` — the outline pill, used on bands next to a solid ask.
+  SecondaryStyle: { ctaLabel: 'Donate', ctaStyle: 'secondary', donateUrl: 'https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once', email: 'info@harvardintech.com', campaignName: 'The Momentum Fund' },
 };
 
 // Capture width, in pixels, or `undefined` for a full-width surface. Match the

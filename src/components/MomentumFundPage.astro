@@ -144,6 +144,7 @@ const tinted = tintedFlags(flowSections);
             image={section.image}
             tinted={tinted[index]}
             ctaLabel={section.ctaLabel}
+            ctaStyle={section.ctaStyle}
             donateUrl={copy.donateUrl}
             email={email}
             campaignName={copy.campaignName}
@@ -177,6 +178,11 @@ const tinted = tintedFlags(flowSections);
             raised={section.raised}
             goal={section.goal}
             percent={section.percent}
+            ctaLabel={section.ctaLabel}
+            ctaStyle={section.ctaStyle}
+            donateUrl={copy.donateUrl}
+            email={email}
+            campaignName={copy.campaignName}
           />
         );
       // The slot bands select their own cards and name themselves. Both are what
@@ -191,6 +197,11 @@ const tinted = tintedFlags(flowSections);
             kicker={sectionKicker(section)}
             title={sectionHeading(section, copy.accomplishmentsTitle)}
             items={cardsInGroup(copy.accomplishments ?? [], section.group)}
+            ctaLabel={section.ctaLabel}
+            ctaStyle={section.ctaStyle}
+            donateUrl={copy.donateUrl}
+            email={email}
+            campaignName={copy.campaignName}
           />
         );
       case 'pillars':
@@ -201,6 +212,7 @@ const tinted = tintedFlags(flowSections);
             pillars={cardsInGroup(copy.pillars ?? [], section.group)}
             layout={section.layout}
             ctaLabel={section.ctaLabel}
+            ctaStyle={section.ctaStyle}
             ctaOnlyWhenOpen
             donateUrl={copy.donateUrl}
             email={email}

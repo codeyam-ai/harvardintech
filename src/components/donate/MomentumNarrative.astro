@@ -19,6 +19,8 @@ interface Props {
   /** Renders a giving button under the prose. Blank renders none — the same
    *  opt-in `pillars` bands use, so only the bands that ask for one get one. */
   ctaLabel?: string;
+  /** `secondary` = outline pill; anything else the solid one. */
+  ctaStyle?: string;
   donateUrl?: string;
   email?: string;
   campaignName?: string;
@@ -39,6 +41,7 @@ const {
   image,
   tinted = false,
   ctaLabel,
+  ctaStyle,
   donateUrl,
   email,
   campaignName,
@@ -75,7 +78,13 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
       <div class="body">
         <slot />
       </div>
-      <NarrativeCta ctaLabel={ctaLabel} donateUrl={donateUrl} email={email} campaignName={campaignName} />
+      <NarrativeCta
+        ctaLabel={ctaLabel}
+        ctaStyle={ctaStyle}
+        donateUrl={donateUrl}
+        email={email}
+        campaignName={campaignName}
+      />
     </div>
   </div>
 </section>
