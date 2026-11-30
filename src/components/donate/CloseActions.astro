@@ -44,7 +44,7 @@ const open = isGivingOpen(donateUrl);
       />
     ) : null
   }
-  <a class="btn btn-out on-dark" href={withBase('/volunteer')}>{otherWays}</a>
+  <a class="btn btn-out on-dark other-ways" href={withBase('/volunteer')}>{otherWays}</a>
 </div>
 
 <style>
@@ -56,5 +56,10 @@ const open = isGivingOpen(donateUrl);
   }
   .centered {
     justify-content: center;
+  }
+  /* Same floor as every Donate pill (`GiveButton`): never narrower than 118px. */
+  .other-ways {
+    min-width: 118px;
+    text-align: center;
   }
 </style>

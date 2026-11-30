@@ -46,8 +46,11 @@ interface Props {
   /** The label for that link — "Subscribe" everywhere except the giving
    *  pages, where the header asks for a gift ("Donate"). */
   ctaLabel?: string;
+  /** True on the giving pages, where that link is the Donate pill: it takes
+   *  the shared Donate pill size (at least 118px wide, label centred). */
+  ctaGive?: boolean;
 }
-const { items, subscribeUrl, ctaLabel = 'Subscribe' } = Astro.props as Props;
+const { items, subscribeUrl, ctaLabel = 'Subscribe', ctaGive = false } = Astro.props as Props;
 ---
 
 {/* The shell is `display: contents` — a wrapper that keeps the button and the
@@ -120,7 +123,11 @@ const { items, subscribeUrl, ctaLabel = 'Subscribe' } = Astro.props as Props;
       )
     }
       {subscribeUrl ? (
-        <a class="nav-menu-cta btn btn-solid" href={subscribeUrl} rel="noopener">
+        <a
+          class:list={['nav-menu-cta', 'btn', 'btn-solid', { 'nav-menu-cta--give': ctaGive }]}
+          href={subscribeUrl}
+          rel="noopener"
+        >
           {ctaLabel}
         </a>
       ) : null}
@@ -480,6 +487,11 @@ const { items, subscribeUrl, ctaLabel = 'Subscribe' } = Astro.props as Props;
       display: inline-flex;
       align-self: flex-start;
       margin-top: 16px;
+    }
+    .nav-menu-cta--give {
+      min-width: 118px;
+      min-height: 49px;
+      justify-content: center;
     }
   }
 </style>

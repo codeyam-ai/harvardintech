@@ -52,7 +52,7 @@ const open = isGivingOpen(donateUrl);
   }
   {
     learnMoreLabel && learnMoreHref ? (
-      <a class:list={['btn', open ? 'btn-out on-dark' : 'btn-light']} href={withBase(learnMoreHref)}>
+      <a class:list={['btn', 'learn-more', open ? 'btn-out on-dark' : 'btn-light']} href={withBase(learnMoreHref)}>
         {learnMoreLabel}
       </a>
     ) : null
@@ -65,5 +65,10 @@ const open = isGivingOpen(donateUrl);
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
+  }
+  /* Same floor as every Donate pill (`GiveButton`): never narrower than 118px. */
+  .learn-more {
+    min-width: 118px;
+    text-align: center;
   }
 </style>

@@ -86,6 +86,16 @@ const href = open ? resolveGiveHref({ donateUrl, email, campaignName }) : undefi
      Only the hover lift is added here. */
   .give {
     transition: background 0.15s ease, transform 0.15s ease;
+    /* One size for every Donate pill (owner, 2026-11-30): at least as wide as
+       the /donate hero's "Learn More" pill (118px), label centred, and a longer
+       label ("Become a Founding Supporter") may grow it but nothing shrinks it. */
+    min-width: 118px;
+    text-align: center;
+  }
+  /* The outline pill's 1.5px border made it ~2px taller than the solid one; a
+     transparent border of the same width gives every Donate pill one height. */
+  .give:not(.btn-out) {
+    border: 1.5px solid transparent;
   }
   .give:hover {
     transform: translateY(-1px);
