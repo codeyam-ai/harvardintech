@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { givebutterScriptSrc, heroDonateFormId } from './givebutter';
+import {
+  givebutterFormDefaults,
+  givebutterScriptSrc,
+  heroDonateFormId,
+  shouldScrollToDonateForm,
+  type GiveClickContext,
+} from './givebutter';
 
 // The one decision this module makes is whether the site loads Givebutter's code
 // at all. That matters more than it looks: the "no account configured" answer is
@@ -72,5 +78,102 @@ describe('heroDonateFormId', () => {
   it('returns undefined when the Givebutter account is not configured', () => {
     expect(heroDonateFormId('g8Lk2', undefined)).toBeUndefined();
     expect(heroDonateFormId('g8Lk2', '  ')).toBeUndefined();
+  });
+});
+
+// The owner's rule: the embedded form opens on exactly what the Donate link
+// does. The link is the single source, so these read it.
+describe('givebutterFormDefaults', () => {
+  const LIVE =
+    'https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once';
+
+  // The live link: $100, one-time — the values that override the campaign's
+  // monthly default.
+  it('reads 100 dollars one-time from the live Donate link', () => {
+    expect(givebutterFormDefaults(LIVE)).toEqual({ amount: '100', frequency: 'once' });
+  });
+
+  // All four of Givebutter's frequencies pass, whatever case an editor typed.
+  it('accepts each Givebutter frequency, case-insensitively', () => {
+    for (const f of ['once', 'monthly', 'quarterly', 'yearly']) {
+      expect(givebutterFormDefaults(`https://x.test/d?frequency=${f.toUpperCase()}`)).toEqual({
+        frequency: f,
+      });
+    }
+  });
+
+  // An unknown frequency is dropped so the widget never gets junk, but the
+  // valid amount beside it is kept.
+  it('rejects a frequency Givebutter does not offer', () => {
+    expect(givebutterFormDefaults('https://x.test/d?amount=50&frequency=weekly')).toEqual({
+      amount: '50',
+    });
+  });
+
+  // Only a positive dollar figure (up to cents) can preselect an amount.
+  it('rejects zero, negative, non-numeric and over-precise amounts', () => {
+    for (const a of ['0', '-5', 'abc', '1e3', '10.999', '']) {
+      expect(givebutterFormDefaults(`https://x.test/d?amount=${a}`).amount).toBeUndefined();
+    }
+  });
+
+  // Cents are allowed; trailing zeros are dropped for a clean attribute.
+  it('keeps a cents amount and normalizes it', () => {
+    expect(givebutterFormDefaults('https://x.test/d?amount=25.50').amount).toBe('25.5');
+  });
+
+  // No preset values means the form falls back to the campaign's own default.
+  it('returns nothing for a link with no query, a blank link, or none', () => {
+    expect(givebutterFormDefaults('https://givebutter.com/x')).toEqual({});
+    expect(givebutterFormDefaults('   ')).toEqual({});
+    expect(givebutterFormDefaults(undefined)).toEqual({});
+  });
+
+  // A mistyped link in the CMS must not break the /donate build.
+  it('does not throw on an unparseable link', () => {
+    expect(givebutterFormDefaults('http://[bad')).toEqual({});
+  });
+});
+
+// A Donate button on /donate scrolls to the hero form only when that form is
+// really there; otherwise its href — the Givebutter page — must win.
+describe('shouldScrollToDonateForm', () => {
+  const plain: GiveClickContext = {
+    widgetDefined: true,
+    formPresent: true,
+    button: 0,
+    metaKey: false,
+    ctrlKey: false,
+    shiftKey: false,
+    altKey: false,
+    defaultPrevented: false,
+  };
+
+  // The happy path: form loaded, ordinary click, so the visitor stays on /donate.
+  it('scrolls on a plain click once the form has rendered', () => {
+    expect(shouldScrollToDonateForm(plain)).toBe(true);
+  });
+
+  // Script blocked or still loading: the card is empty, so go to Givebutter.
+  it('follows the link while Givebutter has not defined the widget', () => {
+    expect(shouldScrollToDonateForm({ ...plain, widgetDefined: false })).toBe(false);
+  });
+
+  // No form on the page means there is nothing to scroll to.
+  it('follows the link on a page with no hero form', () => {
+    expect(shouldScrollToDonateForm({ ...plain, formPresent: false })).toBe(false);
+  });
+
+  // New-tab / new-window intents keep their browser meaning.
+  it('follows the link for modified or non-primary clicks', () => {
+    for (const k of ['metaKey', 'ctrlKey', 'shiftKey', 'altKey'] as const) {
+      expect(shouldScrollToDonateForm({ ...plain, [k]: true })).toBe(false);
+    }
+    expect(shouldScrollToDonateForm({ ...plain, button: 1 })).toBe(false);
+  });
+
+  // Never fight another script that already handled the click.
+  it('leaves a click another handler already took', () => {
+    expect(shouldScrollToDonateForm({ ...plain, defaultPrevented: true })).toBe(false);
   });
 });

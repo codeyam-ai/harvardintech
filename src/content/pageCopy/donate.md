@@ -7,6 +7,7 @@ heroSubhead: 'Support Harvard Alumni in Tech’s (HIT) first fundraising campaig
 heroImage: /images/events/sf-engineering-panel-2026/sf-engineering-panel-2026-panel-closeup.webp
 heroCtaLabel: Donate
 heroLearnMoreLabel: Learn More
+heroDonateWidgetId: j2Ox12
 ctaKicker: The Momentum Fund
 ctaTitle: Become part of the foundation.
 ctaBody: |-

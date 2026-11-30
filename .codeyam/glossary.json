@@ -2249,6 +2249,22 @@
     "testFile": "src/lib/notifySiteAlert.test.ts"
   },
   {
+    "description": "Maps a section ctaStyle to a GiveButton variant: secondary gives the outline pill, anything else the solid crimson one.",
+    "filePath": "src/lib/giving.ts",
+    "name": "giveVariant",
+    "tags": [
+      "giving",
+      "donate"
+    ],
+    "testFile": "src/lib/giving.test.ts"
+  },
+  {
+    "description": "Reads the amount and frequency from the Donate link so the embedded Givebutter form opens on the same choice ($100 one-time).",
+    "filePath": "src/lib/givebutter.ts",
+    "name": "givebutterFormDefaults",
+    "testFile": "src/lib/givebutter.test.ts"
+  },
+  {
     "description": "Where to load Givebutter's widget loader from, or undefined when no account id is configured. The undefined case is the DEFAULT and the shipping state for a site that has not chosen a giving platform, so it has to mean no third-party request at all rather than an empty tag pointing at a CDN; blank and whitespace-only are treated as absent so a cleared CMS box cannot produce acct=. The id is URL-encoded because it arrives by copy-paste from Givebutter's dashboard, and a pasted value carrying & or # must not be able to add query parameters or truncate the ones already there. Pure and framework-free, the same shape as resolveGiveHref in ./giving.ts.",
     "filePath": "src/lib/givebutter.ts",
     "name": "givebutterScriptSrc",
@@ -3883,6 +3899,12 @@
     "filePath": "src/lib/networkSound.ts",
     "name": "shouldPlayActivation",
     "testFile": "src/lib/networkSound.test.ts"
+  },
+  {
+    "description": "Decides whether a Donate click on /donate scrolls to the embedded form (plain click, form loaded) or follows the Givebutter link.",
+    "filePath": "src/lib/givebutter.ts",
+    "name": "shouldScrollToDonateForm",
+    "testFile": "src/lib/givebutter.test.ts"
   },
   {
     "description": "Whether the wall is worth putting filter chips on. One band means the chips would read 'All donors / Leadership Circle' over a list already on screen — a control that filters nothing, which is worse than no control. Chips earn their place only once there is somewhere else to go.",

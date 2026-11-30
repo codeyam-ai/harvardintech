@@ -28,6 +28,7 @@
 // may link one phrase with markdown (`([details](#fiscal-sponsorship))`), and a
 // smaller "Learn More" text link sits beside the giving button.
 import { initialHeadline as pickInitialHeadline } from '../../lib/personalize';
+import { givebutterFormDefaults } from '../../lib/givebutter';
 import HeroActions from './HeroActions.astro';
 import HeroDonateForm from './HeroDonateForm.astro';
 import HeroPhotoPanel from './HeroPhotoPanel.astro';
@@ -80,6 +81,9 @@ const {
 
 const initialHeadline = pickInitialHeadline(headlineNamed, headlineGeneric, previewName);
 const withForm = Boolean(donateWidgetId?.trim());
+// The form opens on the same amount and frequency as the Donate link (owner
+// requirement) — read from that link so the two cannot drift.
+const formDefaults = givebutterFormDefaults(donateUrl);
 ---
 
 <section class:list={['hero', { 'hero--form': withForm }]}>
@@ -109,9 +113,19 @@ const withForm = Boolean(donateWidgetId?.trim());
       donateUrl={donateUrl}
       email={email}
       campaignName={campaignName}
+      showDonate={!withForm}
     />
     </div>
-    {withForm ? <HeroDonateForm widgetId={donateWidgetId!.trim()} /> : null}
+    {
+      withForm ? (
+        <HeroDonateForm
+          widgetId={donateWidgetId!.trim()}
+          amount={formDefaults.amount}
+          frequency={formDefaults.frequency}
+          donateUrl={donateUrl}
+        />
+      ) : null
+    }
   </div>
 </section>
 {withForm ? <HeroPhotoPanel image={image} video={video} variant="band" /> : null}
@@ -227,7 +241,10 @@ const withForm = Boolean(donateWidgetId?.trim());
     display: grid;
     grid-template-columns: minmax(0, 540px) minmax(300px, 440px);
     justify-content: space-between;
-    align-items: center;
+    /* Top-aligned, not centred: Givebutter's form grows to ~900px tall once it
+       loads, and centring the copy against it pushed the headline down the
+       screen and made it jump while the form loaded. */
+    align-items: start;
     gap: 48px;
   }
   @media (max-width: 1100px) {

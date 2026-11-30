@@ -19,16 +19,28 @@ interface Props {
   donateUrl?: string;
   email: string;
   campaignName?: string;
+  /** False when the embedded Givebutter form sits beside the copy: the form IS
+   *  the donate action there, so a Donate button would be redundant. Learn
+   *  More stays, and keeps its secondary (outline) look — the form is the
+   *  primary ask. */
+  showDonate?: boolean;
 }
-const { ctaLabel, learnMoreLabel, learnMoreHref, donateUrl, email, campaignName } =
-  Astro.props as Props;
+const {
+  ctaLabel,
+  learnMoreLabel,
+  learnMoreHref,
+  donateUrl,
+  email,
+  campaignName,
+  showDonate = true,
+} = Astro.props as Props;
 
 const open = isGivingOpen(donateUrl);
 ---
 
 <div class="actions">
   {
-    open ? (
+    open && showDonate ? (
       <GiveButton
         label={ctaLabel}
         donateUrl={donateUrl}

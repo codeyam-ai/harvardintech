@@ -11,28 +11,87 @@
 //
 // The card reserves height while the script loads, so the copy beside it does
 // not jump when the form appears.
+//
+// `id="donate-form"` is the card's stable anchor. While the form is on the page,
+// the other Donate buttons on /donate (every `GiveButton`, marked
+// `data-give-button`) scroll here instead of leaving for Givebutter — but only
+// once Givebutter's script has drawn the form (`shouldScrollToDonateForm`).
+// Their `href` stays the Givebutter page, so a blocked script, no JS, or a
+// cmd-click all still reach a working checkout. The site header's Donate is not
+// a `GiveButton` and is untouched.
+import type { GivebutterFrequency } from '../../lib/givebutter';
 
 interface Props {
   /** The Givebutter widget id — the `id=` value from its embed code. */
   widgetId: string;
+  /** Preselected amount (dollars), from the Donate link (`givebutterFormDefaults`). */
+  amount?: string;
+  /** Preselected frequency, from the Donate link. Overrides the campaign's own
+   *  default (monthly), which is what makes the form open on one-time. */
+  frequency?: GivebutterFrequency;
+  /** The Givebutter page link, shown in the card until the form loads. */
+  donateUrl?: string;
 }
-const { widgetId } = Astro.props as Props;
+const { widgetId, amount, frequency, donateUrl } = Astro.props as Props;
 ---
 
-<div class="donate-form">
+<div class="donate-form" id="donate-form" tabindex="-1">
   {/* Written open/close: a custom element is not a void element, so a
-      self-closing tag would be parsed as an open one. */}
-  <givebutter-widget id={widgetId}></givebutter-widget>
+      self-closing tag would be parsed as an open one. `amount`/`frequency` are
+      Givebutter's documented widget attributes; undefined omits them. */}
+  <givebutter-widget id={widgetId} amount={amount} frequency={frequency}></givebutter-widget>
   {/* Shown only until Givebutter's script defines the widget, so a slow
       network shows a reserved, labelled card rather than an empty white box. */}
-  <p class="loading" aria-hidden="true">Loading secure donation form…</p>
+  {/* The way out while Givebutter's script is blocked or slow: the hero has no
+      Donate button of its own while this card is shown, so the card itself
+      links to the same Givebutter page every other Donate button does. */}
+  <div class="loading">
+    <p aria-hidden="true">Loading secure donation form…</p>
+    {
+      donateUrl?.trim() ? (
+        <a href={donateUrl.trim()} rel="noopener">
+          Or donate on Givebutter
+        </a>
+      ) : null
+    }
+  </div>
 </div>
+
+<script>
+  import { shouldScrollToDonateForm } from '../../lib/givebutter';
+
+  const form = document.getElementById('donate-form');
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null;
+    const link = target?.closest?.('a[data-give-button]');
+    if (!link) return;
+    const go = shouldScrollToDonateForm({
+      formPresent: Boolean(form),
+      widgetDefined: Boolean(window.customElements?.get('givebutter-widget')),
+      button: event.button,
+      metaKey: event.metaKey,
+      ctrlKey: event.ctrlKey,
+      shiftKey: event.shiftKey,
+      altKey: event.altKey,
+      defaultPrevented: event.defaultPrevented,
+    });
+    if (!go || !form) return;
+    event.preventDefault();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    // Move focus with the view, so keyboard and screen-reader users land in the
+    // form too; preventScroll keeps the smooth scroll above in charge.
+    form.focus({ preventScroll: true });
+  });
+</script>
 
 <style>
   .donate-form {
     width: 100%;
     max-width: 440px;
-    min-height: 460px;
+    /* Close to the loaded form's real height (~890px for the "Help Power What
+       Comes Next" form's step 1), so the hero barely grows when it arrives. */
+    min-height: 860px;
     background: #fff;
     border-radius: 10px;
     box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
@@ -40,14 +99,29 @@ const { widgetId } = Astro.props as Props;
     color: var(--ink);
     display: flex;
     flex-direction: column;
+    /* Clear the sticky site header when a Donate button scrolls here. */
+    scroll-margin-top: 96px;
+  }
+  .donate-form:focus {
+    outline: none;
   }
   .loading {
     margin: auto;
+    text-align: center;
+  }
+  .loading p {
+    margin: 0 0 14px;
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-3);
+  }
+  .loading a {
+    font-size: 15px;
+    color: var(--crimson, #a51c30);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .donate-form:has(givebutter-widget:defined) .loading {
     display: none;
@@ -55,7 +129,6 @@ const { widgetId } = Astro.props as Props;
   @media (max-width: 1100px) {
     .donate-form {
       max-width: 560px;
-      min-height: 420px;
     }
   }
 </style>
