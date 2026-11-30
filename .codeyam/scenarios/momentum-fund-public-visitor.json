@@ -4,6 +4,8 @@
   "url": "/donate",
   "dimensions": [
     "Mobile",
+    "Tablet",
+    "Laptop",
     "Desktop"
   ],
   "mocks": {},
@@ -15,5 +17,8 @@
   },
   "scenarioType": "application",
   "pageFilePath": "src/pages/donate.astro",
-  "description": "The Momentum Fund campaign page for anyone arriving without a name in the link — the public link, a social share, or the site nav. Generic headline, no testimonials yet."
+  "demonstratesState": {
+    "kind": "accomplishments"
+  },
+  "description": "The /donate page as the board's fundraising doc lays it out, for anyone arriving without a name in the link — the public link, a social share, or the site nav: the photo hero with the generic headline 'Help Us Build the Next Chapter' and Learn More (no Donate Now while the Givebutter link is blank), Our mission, the stats strip, Support Harvard Alumni in Tech, the three 2026 - 2027 priorities, and the goal meter. The testimonials collection is seeded EMPTY here, which is the one state where the 'Moving us forward' band renders nothing; 'The Impact Band With Real Quotes' shows it filled."
 }

@@ -249,6 +249,7 @@
     "src/lib/campaignCopy.ts::splitParagraphs": {
       "filePath": "src/lib/campaignCopy.ts",
       "importedBy": [
+        "src/components/donate/FiscalSponsorshipNote.astro::__file_root__",
         "src/components/donate/MomentumClose.astro::__file_root__",
         "src/lib/campaignCopy.test.ts::__file_root__"
       ],
@@ -1311,6 +1312,7 @@
     "src/lib/donatePageContent.ts::loadDonateUrl": {
       "filePath": "src/lib/donatePageContent.ts",
       "importedBy": [
+        "src/layouts/BaseLayout.astro::__file_root__",
         "src/lib/contentGapsContent.ts::loadContentGaps",
         "src/pages/donate.astro::__file_root__",
         "src/pages/index.astro::__file_root__"
@@ -2334,6 +2336,7 @@
         "src/components/JoinWhatsAppCta.astro::__file_root__",
         "src/components/LumaSubscribe.astro::__file_root__",
         "src/components/PastEventsMore.astro::__file_root__",
+        "src/components/donate/InlineLinkText.astro::__file_root__",
         "src/components/landing/ContactUs.astro::__file_root__",
         "src/components/landing/ContentHub.astro::__file_root__",
         "src/components/landing/SupportUs.astro::__file_root__",
@@ -2540,7 +2543,8 @@
       "filePath": "src/lib/givebutter.test.ts",
       "importedBy": [],
       "imports": [
-        "src/lib/givebutter.ts::givebutterScriptSrc"
+        "src/lib/givebutter.ts::givebutterScriptSrc",
+        "src/lib/givebutter.ts::heroDonateFormId"
       ],
       "name": "__file_root__"
     },
@@ -2548,10 +2552,22 @@
       "filePath": "src/lib/givebutter.ts",
       "importedBy": [
         "src/components/GivebutterWidgets.astro::__file_root__",
-        "src/lib/givebutter.test.ts::__file_root__"
+        "src/lib/givebutter.test.ts::__file_root__",
+        "src/lib/givebutter.ts::heroDonateFormId"
       ],
       "imports": [],
       "name": "givebutterScriptSrc"
+    },
+    "src/lib/givebutter.ts::heroDonateFormId": {
+      "filePath": "src/lib/givebutter.ts",
+      "importedBy": [
+        "src/lib/givebutter.test.ts::__file_root__",
+        "src/pages/donate.astro::__file_root__"
+      ],
+      "imports": [
+        "src/lib/givebutter.ts::givebutterScriptSrc"
+      ],
+      "name": "heroDonateFormId"
     },
     "src/lib/giving.test.ts::__file_root__": {
       "filePath": "src/lib/giving.test.ts",
@@ -2559,7 +2575,8 @@
       "imports": [
         "src/lib/giving.ts::isGivingOpen",
         "src/lib/giving.ts::resolveGiveCtaHref",
-        "src/lib/giving.ts::resolveGiveHref"
+        "src/lib/giving.ts::resolveGiveHref",
+        "src/lib/giving.ts::showGiveCta"
       ],
       "name": "__file_root__"
     },
@@ -2583,9 +2600,13 @@
     "src/lib/giving.ts::isGivingOpen": {
       "filePath": "src/lib/giving.ts",
       "importedBy": [
+        "src/components/donate/CloseActions.astro::__file_root__",
         "src/components/donate/GiveButton.astro::__file_root__",
+        "src/components/donate/HeroActions.astro::__file_root__",
         "src/components/landing/GivingCampaign.astro::__file_root__",
-        "src/lib/giving.test.ts::__file_root__"
+        "src/lib/giving.test.ts::__file_root__",
+        "src/lib/giving.ts::showGiveCta",
+        "src/lib/headerCta.ts::headerCtaLink"
       ],
       "imports": [],
       "name": "isGivingOpen"
@@ -2613,6 +2634,18 @@
       ],
       "name": "resolveGiveHref"
     },
+    "src/lib/giving.ts::showGiveCta": {
+      "filePath": "src/lib/giving.ts",
+      "importedBy": [
+        "src/components/donate/GiftPillars.astro::__file_root__",
+        "src/components/donate/NarrativeCta.astro::__file_root__",
+        "src/lib/giving.test.ts::__file_root__"
+      ],
+      "imports": [
+        "src/lib/giving.ts::isGivingOpen"
+      ],
+      "name": "showGiveCta"
+    },
     "src/lib/givingContent.test.ts::__file_root__": {
       "filePath": "src/lib/givingContent.test.ts",
       "importedBy": [],
@@ -2620,6 +2653,53 @@
         "src/lib/redirects.ts::__file_root__"
       ],
       "name": "__file_root__"
+    },
+    "src/lib/headerCta.test.ts::__file_root__": {
+      "filePath": "src/lib/headerCta.test.ts",
+      "importedBy": [],
+      "imports": [
+        "src/lib/headerCta.ts::headerCtaLink"
+      ],
+      "name": "__file_root__"
+    },
+    "src/lib/headerCta.ts::HeaderCtaKind": {
+      "filePath": "src/lib/headerCta.ts",
+      "importedBy": [
+        "src/lib/headerCta.ts::HeaderCtaOptions"
+      ],
+      "imports": [],
+      "name": "HeaderCtaKind"
+    },
+    "src/lib/headerCta.ts::HeaderCtaLink": {
+      "filePath": "src/lib/headerCta.ts",
+      "importedBy": [
+        "src/lib/headerCta.ts::headerCtaLink"
+      ],
+      "imports": [],
+      "name": "HeaderCtaLink"
+    },
+    "src/lib/headerCta.ts::HeaderCtaOptions": {
+      "filePath": "src/lib/headerCta.ts",
+      "importedBy": [
+        "src/lib/headerCta.ts::headerCtaLink"
+      ],
+      "imports": [
+        "src/lib/headerCta.ts::HeaderCtaKind"
+      ],
+      "name": "HeaderCtaOptions"
+    },
+    "src/lib/headerCta.ts::headerCtaLink": {
+      "filePath": "src/lib/headerCta.ts",
+      "importedBy": [
+        "src/layouts/BaseLayout.astro::__file_root__",
+        "src/lib/headerCta.test.ts::__file_root__"
+      ],
+      "imports": [
+        "src/lib/giving.ts::isGivingOpen",
+        "src/lib/headerCta.ts::HeaderCtaLink",
+        "src/lib/headerCta.ts::HeaderCtaOptions"
+      ],
+      "name": "headerCtaLink"
     },
     "src/lib/homeSections.test.ts::__file_root__": {
       "filePath": "src/lib/homeSections.test.ts",
@@ -2845,6 +2925,33 @@
       ],
       "name": "__file_root__"
     },
+    "src/lib/inlineLinks.test.ts::__file_root__": {
+      "filePath": "src/lib/inlineLinks.test.ts",
+      "importedBy": [],
+      "imports": [
+        "src/lib/inlineLinks.ts::inlineLinks"
+      ],
+      "name": "__file_root__"
+    },
+    "src/lib/inlineLinks.ts::InlineSegment": {
+      "filePath": "src/lib/inlineLinks.ts",
+      "importedBy": [
+        "src/lib/inlineLinks.ts::inlineLinks"
+      ],
+      "imports": [],
+      "name": "InlineSegment"
+    },
+    "src/lib/inlineLinks.ts::inlineLinks": {
+      "filePath": "src/lib/inlineLinks.ts",
+      "importedBy": [
+        "src/components/donate/InlineLinkText.astro::__file_root__",
+        "src/lib/inlineLinks.test.ts::__file_root__"
+      ],
+      "imports": [
+        "src/lib/inlineLinks.ts::InlineSegment"
+      ],
+      "name": "inlineLinks"
+    },
     "src/lib/integrationsContent.ts::__file_root__": {
       "filePath": "src/lib/integrationsContent.ts",
       "importedBy": [],
@@ -2862,7 +2969,8 @@
         "src/components/GivebutterWidgets.astro::__file_root__",
         "src/components/HeadExtras.astro::__file_root__",
         "src/layouts/BaseLayout.astro::__file_root__",
-        "src/pages/cutover-runbook/[...path].astro::__file_root__"
+        "src/pages/cutover-runbook/[...path].astro::__file_root__",
+        "src/pages/donate.astro::__file_root__"
       ],
       "imports": [
         "src/lib/pageCopyMerge.ts::SiteIntegrations",
@@ -3421,6 +3529,7 @@
       "filePath": "src/lib/media.ts",
       "importedBy": [
         "src/components/PageNarrowBody.astro::__file_root__",
+        "src/components/donate/GiftPillarPhotos.astro::__file_root__",
         "src/components/donate/MomentumClose.astro::__file_root__",
         "src/components/donate/MomentumNarrative.astro::__file_root__",
         "src/components/donate/TestimonialCard.astro::__file_root__",
@@ -4575,6 +4684,7 @@
       "imports": [
         "src/lib/personalize.ts::__file_root__",
         "src/lib/personalize.ts::heroGreeting",
+        "src/lib/personalize.ts::initialHeadline",
         "src/lib/personalize.ts::nameFromSearch",
         "src/lib/personalize.ts::sanitizeFirstName"
       ],
@@ -4598,6 +4708,15 @@
       ],
       "name": "heroGreeting"
     },
+    "src/lib/personalize.ts::initialHeadline": {
+      "filePath": "src/lib/personalize.ts",
+      "importedBy": [
+        "src/components/donate/MomentumHero.astro::__file_root__",
+        "src/lib/personalize.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "initialHeadline"
+    },
     "src/lib/personalize.ts::nameFromSearch": {
       "filePath": "src/lib/personalize.ts",
       "importedBy": [
@@ -4617,6 +4736,33 @@
       ],
       "imports": [],
       "name": "sanitizeFirstName"
+    },
+    "src/lib/pillarPhotos.test.ts::__file_root__": {
+      "filePath": "src/lib/pillarPhotos.test.ts",
+      "importedBy": [],
+      "imports": [
+        "src/lib/pillarPhotos.ts::__file_root__",
+        "src/lib/pillarPhotos.ts::shownPillarPhotos"
+      ],
+      "name": "__file_root__"
+    },
+    "src/lib/pillarPhotos.ts::__file_root__": {
+      "filePath": "src/lib/pillarPhotos.ts",
+      "importedBy": [
+        "src/lib/pillarPhotos.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "src/lib/pillarPhotos.ts::shownPillarPhotos": {
+      "filePath": "src/lib/pillarPhotos.ts",
+      "importedBy": [
+        "src/components/donate/GiftPillarCard.astro::__file_root__",
+        "src/components/donate/GiftPillarPhotos.astro::__file_root__",
+        "src/lib/pillarPhotos.test.ts::__file_root__"
+      ],
+      "imports": [],
+      "name": "shownPillarPhotos"
     },
     "src/lib/pinnedHeader.test.ts::__file_root__": {
       "filePath": "src/lib/pinnedHeader.test.ts",
@@ -4661,6 +4807,7 @@
         "src/content/config.ts::blog",
         "src/content/config.ts::chapters",
         "src/content/config.ts::communities",
+        "src/content/config.ts::momentumSections",
         "src/content/config.ts::pages",
         "src/content/config.ts::projects",
         "src/lib/previewFieldsSchema.test.ts::__file_root__"
@@ -5665,6 +5812,7 @@
       ],
       "imports": [
         "src/lib/site.ts::donatePage",
+        "src/lib/site.ts::settings",
         "src/lib/site.ts::sponsorPage"
       ],
       "name": "DonatePageCopy"
@@ -5763,6 +5911,7 @@
     "src/lib/site.ts::donatePage": {
       "filePath": "src/lib/site.ts",
       "importedBy": [
+        "src/layouts/BaseLayout.astro::__file_root__",
         "src/lib/contentGapsContent.ts::loadContentGaps",
         "src/lib/site.ts::DonatePageCopy",
         "src/pages/donate.astro::__file_root__",
@@ -5798,6 +5947,7 @@
         "src/components/ui/SocialLinks.astro::__file_root__",
         "src/layouts/BaseLayout.astro::__file_root__",
         "src/lib/seoEndpoints.test.ts::__file_root__",
+        "src/lib/site.ts::DonatePageCopy",
         "src/lib/site.ts::SiteSettings",
         "src/lib/site.ts::siteLinks",
         "src/pages/cutover-runbook/[...path].astro::__file_root__",
@@ -6874,8 +7024,13 @@
         "src/components/SiteIcons.astro::__file_root__",
         "src/components/WebinarCard.astro::__file_root__",
         "src/components/WebinarsPointer.astro::__file_root__",
+        "src/components/donate/CloseActions.astro::__file_root__",
         "src/components/donate/GiftPillarCard.astro::__file_root__",
+        "src/components/donate/GiftPillarPhotos.astro::__file_root__",
         "src/components/donate/GivingSoonNote.astro::__file_root__",
+        "src/components/donate/HeroActions.astro::__file_root__",
+        "src/components/donate/HeroPhotoPanel.astro::__file_root__",
+        "src/components/donate/InlineLinkText.astro::__file_root__",
         "src/components/donate/MomentumClose.astro::__file_root__",
         "src/components/donate/TestimonialCard.astro::__file_root__",
         "src/components/give/GiveCollage.astro::__file_root__",
@@ -7123,6 +7278,7 @@
     },
     "src/lib/campaignCopy.ts": {
       "importedBy": [
+        "src/components/donate/FiscalSponsorshipNote.astro",
         "src/components/donate/MomentumClose.astro",
         "src/components/donate/MomentumMission.astro",
         "src/components/landing/MissionStatement.astro",
@@ -7405,6 +7561,7 @@
     },
     "src/lib/donatePageContent.ts": {
       "importedBy": [
+        "src/layouts/BaseLayout.astro",
         "src/lib/contentGapsContent.ts",
         "src/pages/donate.astro",
         "src/pages/index.astro",
@@ -7691,6 +7848,7 @@
         "src/components/JoinWhatsAppCta.astro",
         "src/components/LumaSubscribe.astro",
         "src/components/PastEventsMore.astro",
+        "src/components/donate/InlineLinkText.astro",
         "src/components/landing/ContactUs.astro",
         "src/components/landing/ContentHub.astro",
         "src/components/landing/SupportUs.astro",
@@ -7743,7 +7901,8 @@
     "src/lib/givebutter.ts": {
       "importedBy": [
         "src/components/GivebutterWidgets.astro",
-        "src/lib/givebutter.test.ts"
+        "src/lib/givebutter.test.ts",
+        "src/pages/donate.astro"
       ],
       "imports": []
     },
@@ -7755,10 +7914,15 @@
     },
     "src/lib/giving.ts": {
       "importedBy": [
+        "src/components/donate/CloseActions.astro",
+        "src/components/donate/GiftPillars.astro",
         "src/components/donate/GiveButton.astro",
         "src/components/donate/GivingSoonNote.astro",
+        "src/components/donate/HeroActions.astro",
+        "src/components/donate/NarrativeCta.astro",
         "src/components/landing/GivingCampaign.astro",
-        "src/lib/giving.test.ts"
+        "src/lib/giving.test.ts",
+        "src/lib/headerCta.ts"
       ],
       "imports": [
         "src/lib/mailto.ts"
@@ -7768,6 +7932,21 @@
       "importedBy": [],
       "imports": [
         "src/lib/redirects.ts"
+      ]
+    },
+    "src/lib/headerCta.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "src/lib/headerCta.ts"
+      ]
+    },
+    "src/lib/headerCta.ts": {
+      "importedBy": [
+        "src/layouts/BaseLayout.astro",
+        "src/lib/headerCta.test.ts"
+      ],
+      "imports": [
+        "src/lib/giving.ts"
       ]
     },
     "src/lib/homeSections.test.ts": {
@@ -7808,13 +7987,27 @@
         "src/lib/media.ts"
       ]
     },
+    "src/lib/inlineLinks.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "src/lib/inlineLinks.ts"
+      ]
+    },
+    "src/lib/inlineLinks.ts": {
+      "importedBy": [
+        "src/components/donate/InlineLinkText.astro",
+        "src/lib/inlineLinks.test.ts"
+      ],
+      "imports": []
+    },
     "src/lib/integrationsContent.ts": {
       "importedBy": [
         "src/components/Analytics.astro",
         "src/components/GivebutterWidgets.astro",
         "src/components/HeadExtras.astro",
         "src/layouts/BaseLayout.astro",
-        "src/pages/cutover-runbook/[...path].astro"
+        "src/pages/cutover-runbook/[...path].astro",
+        "src/pages/donate.astro"
       ],
       "imports": [
         "src/lib/pageCopyMerge.ts",
@@ -7971,6 +8164,7 @@
     "src/lib/media.ts": {
       "importedBy": [
         "src/components/PageNarrowBody.astro",
+        "src/components/donate/GiftPillarPhotos.astro",
         "src/components/donate/MomentumClose.astro",
         "src/components/donate/MomentumNarrative.astro",
         "src/components/donate/TestimonialCard.astro",
@@ -8222,8 +8416,23 @@
     },
     "src/lib/personalize.ts": {
       "importedBy": [
+        "src/components/donate/MomentumHero.astro",
         "src/lib/momentumNetworkDom.ts",
         "src/lib/personalize.test.ts"
+      ],
+      "imports": []
+    },
+    "src/lib/pillarPhotos.test.ts": {
+      "importedBy": [],
+      "imports": [
+        "src/lib/pillarPhotos.ts"
+      ]
+    },
+    "src/lib/pillarPhotos.ts": {
+      "importedBy": [
+        "src/components/donate/GiftPillarCard.astro",
+        "src/components/donate/GiftPillarPhotos.astro",
+        "src/lib/pillarPhotos.test.ts"
       ],
       "imports": []
     },
@@ -8273,6 +8482,10 @@
       "imports": [
         "src/lib/envFlag.ts"
       ]
+    },
+    "src/lib/previewSchemaCoverage.test.ts": {
+      "importedBy": [],
+      "imports": []
     },
     "src/lib/projects.test.ts": {
       "importedBy": [],
@@ -8824,8 +9037,13 @@
         "src/components/SiteIcons.astro",
         "src/components/WebinarCard.astro",
         "src/components/WebinarsPointer.astro",
+        "src/components/donate/CloseActions.astro",
         "src/components/donate/GiftPillarCard.astro",
+        "src/components/donate/GiftPillarPhotos.astro",
         "src/components/donate/GivingSoonNote.astro",
+        "src/components/donate/HeroActions.astro",
+        "src/components/donate/HeroPhotoPanel.astro",
+        "src/components/donate/InlineLinkText.astro",
         "src/components/donate/MomentumClose.astro",
         "src/components/donate/TestimonialCard.astro",
         "src/components/give/GiveCollage.astro",

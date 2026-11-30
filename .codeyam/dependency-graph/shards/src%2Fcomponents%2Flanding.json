@@ -264,6 +264,7 @@
     "src/components/landing/Stats.astro::__file_root__": {
       "filePath": "src/components/landing/Stats.astro",
       "importedBy": [
+        "src/components/donate/MomentumStats.astro::__file_root__",
         "src/components/landing/HomeSections.astro::__file_root__",
         "src/pages/isolated-components/[name].astro::__file_root__"
       ],
@@ -560,6 +561,7 @@
     },
     "src/components/landing/Stats.astro": {
       "importedBy": [
+        "src/components/donate/MomentumStats.astro",
         "src/components/landing/HomeSections.astro",
         "src/pages/isolated-components/[name].astro"
       ],

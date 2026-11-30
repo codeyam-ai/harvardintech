@@ -1,0 +1,60 @@
+{
+  "surface": "MomentumFundPage",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "kind",
+      "value": "narrative",
+      "rationale": "source-derived state kind=narrative",
+      "status": "covered"
+    },
+    {
+      "dimension": "kind",
+      "value": "mission",
+      "rationale": "source-derived state kind=mission",
+      "status": "covered"
+    },
+    {
+      "dimension": "kind",
+      "value": "goal-meter",
+      "rationale": "source-derived state kind=goal-meter",
+      "status": "planned"
+    },
+    {
+      "dimension": "kind",
+      "value": "accomplishments",
+      "rationale": "source-derived state kind=accomplishments",
+      "status": "planned"
+    },
+    {
+      "dimension": "kind",
+      "value": "pillars",
+      "rationale": "source-derived state kind=pillars",
+      "status": "covered"
+    },
+    {
+      "dimension": "kind",
+      "value": "testimonials",
+      "rationale": "source-derived state kind=testimonials",
+      "status": "covered"
+    },
+    {
+      "dimension": "kind",
+      "value": "stats",
+      "rationale": "source-derived state kind=stats",
+      "status": "covered"
+    },
+    {
+      "dimension": "Body",
+      "value": "true",
+      "rationale": "source-derived state Body=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "Body",
+      "value": "false",
+      "rationale": "source-derived state Body=false",
+      "status": "covered"
+    }
+  ]
+}

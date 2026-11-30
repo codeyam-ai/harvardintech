@@ -9,13 +9,54 @@
       "imports": [],
       "name": "__file_root__"
     },
+    "src/components/donate/CloseActions.astro::__file_root__": {
+      "filePath": "src/components/donate/CloseActions.astro",
+      "importedBy": [
+        "src/components/donate/MomentumClose.astro::__file_root__",
+        "src/pages/isolated-components/CloseActions/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/components/donate/GiveButton.astro::__file_root__",
+        "src/lib/giving.ts::isGivingOpen",
+        "src/lib/url.ts::withBase"
+      ],
+      "name": "__file_root__"
+    },
+    "src/components/donate/FiscalSponsorshipNote.astro::__file_root__": {
+      "filePath": "src/components/donate/FiscalSponsorshipNote.astro",
+      "importedBy": [
+        "src/components/MomentumFundPage.astro::__file_root__",
+        "src/pages/isolated-components/FiscalSponsorshipNote/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/components/donate/InlineLinkText.astro::__file_root__",
+        "src/lib/campaignCopy.ts::splitParagraphs"
+      ],
+      "name": "__file_root__"
+    },
     "src/components/donate/GiftPillarCard.astro::__file_root__": {
       "filePath": "src/components/donate/GiftPillarCard.astro",
       "importedBy": [
         "src/components/donate/GiftPillars.astro::__file_root__",
+        "src/pages/isolated-components/GiftPillarCard-WithPhotos.astro::__file_root__",
         "src/pages/isolated-components/GiftPillarCard.astro::__file_root__"
       ],
       "imports": [
+        "src/components/donate/GiftPillarPhotos.astro::__file_root__",
+        "src/lib/pillarPhotos.ts::shownPillarPhotos",
+        "src/lib/url.ts::withBase"
+      ],
+      "name": "__file_root__"
+    },
+    "src/components/donate/GiftPillarPhotos.astro::__file_root__": {
+      "filePath": "src/components/donate/GiftPillarPhotos.astro",
+      "importedBy": [
+        "src/components/donate/GiftPillarCard.astro::__file_root__",
+        "src/pages/isolated-components/GiftPillarPhotos/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/lib/media.ts::altFor",
+        "src/lib/pillarPhotos.ts::shownPillarPhotos",
         "src/lib/url.ts::withBase"
       ],
       "name": "__file_root__"
@@ -26,11 +67,13 @@
         "src/components/MomentumFundPage.astro::__file_root__",
         "src/pages/isolated-components/GiftPillars-DuplicatedBand.astro::__file_root__",
         "src/pages/isolated-components/GiftPillars-Numbered.astro::__file_root__",
+        "src/pages/isolated-components/GiftPillars-Rows.astro::__file_root__",
         "src/pages/isolated-components/GiftPillars.astro::__file_root__"
       ],
       "imports": [
         "src/components/donate/GiftPillarCard.astro::__file_root__",
         "src/components/donate/GiveButton.astro::__file_root__",
+        "src/lib/giving.ts::showGiveCta",
         "src/lib/momentumSections.ts::giftOrdinal",
         "src/lib/site.ts::__file_root__"
       ],
@@ -39,9 +82,11 @@
     "src/components/donate/GiveButton.astro::__file_root__": {
       "filePath": "src/components/donate/GiveButton.astro",
       "importedBy": [
+        "src/components/donate/CloseActions.astro::__file_root__",
         "src/components/donate/GiftPillars.astro::__file_root__",
-        "src/components/donate/MomentumClose.astro::__file_root__",
+        "src/components/donate/HeroActions.astro::__file_root__",
         "src/components/donate/MomentumNetwork.astro::__file_root__",
+        "src/components/donate/NarrativeCta.astro::__file_root__",
         "src/components/give/GiveClose.astro::__file_root__",
         "src/components/give/GivingCard.astro::__file_root__",
         "src/pages/isolated-components/GiveButton-GivingClosed.astro::__file_root__",
@@ -82,6 +127,53 @@
       ],
       "name": "__file_root__"
     },
+    "src/components/donate/HeroActions.astro::__file_root__": {
+      "filePath": "src/components/donate/HeroActions.astro",
+      "importedBy": [
+        "src/components/donate/MomentumHero.astro::__file_root__",
+        "src/pages/isolated-components/HeroActions/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/components/donate/GiveButton.astro::__file_root__",
+        "src/lib/giving.ts::isGivingOpen",
+        "src/lib/url.ts::withBase"
+      ],
+      "name": "__file_root__"
+    },
+    "src/components/donate/HeroDonateForm.astro::__file_root__": {
+      "filePath": "src/components/donate/HeroDonateForm.astro",
+      "importedBy": [
+        "src/components/donate/MomentumHero.astro::__file_root__",
+        "src/pages/isolated-components/HeroDonateForm/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    "src/components/donate/HeroPhotoPanel.astro::__file_root__": {
+      "filePath": "src/components/donate/HeroPhotoPanel.astro",
+      "importedBy": [
+        "src/components/donate/MomentumHero.astro::__file_root__",
+        "src/pages/isolated-components/HeroPhotoPanel/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/lib/url.ts::withBase"
+      ],
+      "name": "__file_root__"
+    },
+    "src/components/donate/InlineLinkText.astro::__file_root__": {
+      "filePath": "src/components/donate/InlineLinkText.astro",
+      "importedBy": [
+        "src/components/donate/FiscalSponsorshipNote.astro::__file_root__",
+        "src/components/donate/MomentumHero.astro::__file_root__",
+        "src/pages/isolated-components/InlineLinkText/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/lib/externalLink.ts::externalLinkAttrs",
+        "src/lib/inlineLinks.ts::inlineLinks",
+        "src/lib/url.ts::withBase"
+      ],
+      "name": "__file_root__"
+    },
     "src/components/donate/MomentumAccomplishments.astro::__file_root__": {
       "filePath": "src/components/donate/MomentumAccomplishments.astro",
       "importedBy": [
@@ -101,10 +193,25 @@
         "src/pages/isolated-components/MomentumClose.astro::__file_root__"
       ],
       "imports": [
-        "src/components/donate/GiveButton.astro::__file_root__",
+        "src/components/donate/CloseActions.astro::__file_root__",
         "src/lib/campaignCopy.ts::splitParagraphs",
         "src/lib/media.ts::altFor",
         "src/lib/url.ts::withBase"
+      ],
+      "name": "__file_root__"
+    },
+    "src/components/donate/MomentumHero.astro::__file_root__": {
+      "filePath": "src/components/donate/MomentumHero.astro",
+      "importedBy": [
+        "src/components/MomentumFundPage.astro::__file_root__",
+        "src/pages/isolated-components/MomentumHero/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/components/donate/HeroActions.astro::__file_root__",
+        "src/components/donate/HeroDonateForm.astro::__file_root__",
+        "src/components/donate/HeroPhotoPanel.astro::__file_root__",
+        "src/components/donate/InlineLinkText.astro::__file_root__",
+        "src/lib/personalize.ts::initialHeadline"
       ],
       "name": "__file_root__"
     },
@@ -127,6 +234,7 @@
         "src/pages/isolated-components/[name].astro::__file_root__"
       ],
       "imports": [
+        "src/components/donate/NarrativeCta.astro::__file_root__",
         "src/lib/media.ts::altFor",
         "src/lib/momentumSections.ts::resolveLayout"
       ],
@@ -135,7 +243,6 @@
     "src/components/donate/MomentumNetwork.astro::__file_root__": {
       "filePath": "src/components/donate/MomentumNetwork.astro",
       "importedBy": [
-        "src/components/MomentumFundPage.astro::__file_root__",
         "src/pages/isolated-components/[name].astro::__file_root__"
       ],
       "imports": [
@@ -165,7 +272,9 @@
         "src/components/MomentumFundPage.astro::__file_root__",
         "src/pages/isolated-components/MomentumStats.astro::__file_root__"
       ],
-      "imports": [],
+      "imports": [
+        "src/components/landing/Stats.astro::__file_root__"
+      ],
       "name": "__file_root__"
     },
     "src/components/donate/MomentumTestimonials.astro::TestimonialLike": {
@@ -186,6 +295,18 @@
       "imports": [
         "src/components/donate/TestimonialCard.astro::__file_root__",
         "src/lib/order.ts::sortByOrder"
+      ],
+      "name": "__file_root__"
+    },
+    "src/components/donate/NarrativeCta.astro::__file_root__": {
+      "filePath": "src/components/donate/NarrativeCta.astro",
+      "importedBy": [
+        "src/components/donate/MomentumNarrative.astro::__file_root__",
+        "src/pages/isolated-components/NarrativeCta/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/components/donate/GiveButton.astro::__file_root__",
+        "src/lib/giving.ts::showGiveCta"
       ],
       "name": "__file_root__"
     },
@@ -227,12 +348,47 @@
       ],
       "imports": []
     },
+    "src/components/donate/CloseActions.astro": {
+      "importedBy": [
+        "src/components/donate/MomentumClose.astro",
+        "src/pages/isolated-components/CloseActions/[...state].astro"
+      ],
+      "imports": [
+        "src/lib/giving.ts",
+        "src/lib/url.ts",
+        "src/components/donate/GiveButton.astro"
+      ]
+    },
+    "src/components/donate/FiscalSponsorshipNote.astro": {
+      "importedBy": [
+        "src/components/MomentumFundPage.astro",
+        "src/pages/isolated-components/FiscalSponsorshipNote/[...state].astro"
+      ],
+      "imports": [
+        "src/lib/campaignCopy.ts",
+        "src/components/donate/InlineLinkText.astro"
+      ]
+    },
     "src/components/donate/GiftPillarCard.astro": {
       "importedBy": [
         "src/components/donate/GiftPillars.astro",
+        "src/pages/isolated-components/GiftPillarCard-WithPhotos.astro",
         "src/pages/isolated-components/GiftPillarCard.astro"
       ],
       "imports": [
+        "src/lib/pillarPhotos.ts",
+        "src/lib/url.ts",
+        "src/components/donate/GiftPillarPhotos.astro"
+      ]
+    },
+    "src/components/donate/GiftPillarPhotos.astro": {
+      "importedBy": [
+        "src/components/donate/GiftPillarCard.astro",
+        "src/pages/isolated-components/GiftPillarPhotos/[...state].astro"
+      ],
+      "imports": [
+        "src/lib/media.ts",
+        "src/lib/pillarPhotos.ts",
         "src/lib/url.ts"
       ]
     },
@@ -241,12 +397,14 @@
         "src/components/MomentumFundPage.astro",
         "src/pages/isolated-components/GiftPillars-DuplicatedBand.astro",
         "src/pages/isolated-components/GiftPillars-Numbered.astro",
+        "src/pages/isolated-components/GiftPillars-Rows.astro",
         "src/pages/isolated-components/GiftPillars.astro"
       ],
       "imports": [
         "src/components/donate/GiftPillarCard.astro",
         "src/components/donate/GiveButton.astro",
         "src/lib/momentumSections.ts",
+        "src/lib/giving.ts",
         "src/lib/site.ts"
       ],
       "typeOnlyImports": [
@@ -255,9 +413,11 @@
     },
     "src/components/donate/GiveButton.astro": {
       "importedBy": [
+        "src/components/donate/CloseActions.astro",
         "src/components/donate/GiftPillars.astro",
-        "src/components/donate/MomentumClose.astro",
+        "src/components/donate/HeroActions.astro",
         "src/components/donate/MomentumNetwork.astro",
+        "src/components/donate/NarrativeCta.astro",
         "src/components/give/GiveClose.astro",
         "src/components/give/GivingCard.astro",
         "src/pages/isolated-components/GiveButton-GivingClosed.astro",
@@ -292,6 +452,45 @@
         "src/lib/momentumSections.ts"
       ]
     },
+    "src/components/donate/HeroActions.astro": {
+      "importedBy": [
+        "src/components/donate/MomentumHero.astro",
+        "src/pages/isolated-components/HeroActions/[...state].astro"
+      ],
+      "imports": [
+        "src/lib/giving.ts",
+        "src/lib/url.ts",
+        "src/components/donate/GiveButton.astro"
+      ]
+    },
+    "src/components/donate/HeroDonateForm.astro": {
+      "importedBy": [
+        "src/components/donate/MomentumHero.astro",
+        "src/pages/isolated-components/HeroDonateForm/[...state].astro"
+      ],
+      "imports": []
+    },
+    "src/components/donate/HeroPhotoPanel.astro": {
+      "importedBy": [
+        "src/components/donate/MomentumHero.astro",
+        "src/pages/isolated-components/HeroPhotoPanel/[...state].astro"
+      ],
+      "imports": [
+        "src/lib/url.ts"
+      ]
+    },
+    "src/components/donate/InlineLinkText.astro": {
+      "importedBy": [
+        "src/components/donate/FiscalSponsorshipNote.astro",
+        "src/components/donate/MomentumHero.astro",
+        "src/pages/isolated-components/InlineLinkText/[...state].astro"
+      ],
+      "imports": [
+        "src/lib/inlineLinks.ts",
+        "src/lib/externalLink.ts",
+        "src/lib/url.ts"
+      ]
+    },
     "src/components/donate/MomentumAccomplishments.astro": {
       "importedBy": [
         "src/components/MomentumFundPage.astro",
@@ -311,7 +510,20 @@
         "src/lib/campaignCopy.ts",
         "src/lib/media.ts",
         "src/lib/url.ts",
-        "src/components/donate/GiveButton.astro"
+        "src/components/donate/CloseActions.astro"
+      ]
+    },
+    "src/components/donate/MomentumHero.astro": {
+      "importedBy": [
+        "src/components/MomentumFundPage.astro",
+        "src/pages/isolated-components/MomentumHero/[...state].astro"
+      ],
+      "imports": [
+        "src/lib/personalize.ts",
+        "src/components/donate/HeroActions.astro",
+        "src/components/donate/HeroDonateForm.astro",
+        "src/components/donate/HeroPhotoPanel.astro",
+        "src/components/donate/InlineLinkText.astro"
       ]
     },
     "src/components/donate/MomentumMission.astro": {
@@ -331,12 +543,12 @@
       ],
       "imports": [
         "src/lib/media.ts",
-        "src/lib/momentumSections.ts"
+        "src/lib/momentumSections.ts",
+        "src/components/donate/NarrativeCta.astro"
       ]
     },
     "src/components/donate/MomentumNetwork.astro": {
       "importedBy": [
-        "src/components/MomentumFundPage.astro",
         "src/pages/isolated-components/[name].astro"
       ],
       "imports": [
@@ -352,7 +564,9 @@
         "src/components/MomentumFundPage.astro",
         "src/pages/isolated-components/MomentumStats.astro"
       ],
-      "imports": []
+      "imports": [
+        "src/components/landing/Stats.astro"
+      ]
     },
     "src/components/donate/MomentumTestimonials.astro": {
       "importedBy": [
@@ -364,6 +578,16 @@
       "imports": [
         "src/components/donate/TestimonialCard.astro",
         "src/lib/order.ts"
+      ]
+    },
+    "src/components/donate/NarrativeCta.astro": {
+      "importedBy": [
+        "src/components/donate/MomentumNarrative.astro",
+        "src/pages/isolated-components/NarrativeCta/[...state].astro"
+      ],
+      "imports": [
+        "src/lib/giving.ts",
+        "src/components/donate/GiveButton.astro"
       ]
     },
     "src/components/donate/NetworkSupporterRoll.astro": {

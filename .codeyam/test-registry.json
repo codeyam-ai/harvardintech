@@ -2269,6 +2269,24 @@
       "runner": "tests"
     },
     {
+      "description": "Every collection that has a preview must declare the preview fields, or the preview shows on the live site as if it were published.",
+      "file": "src/lib/previewSchemaCoverage.test.ts",
+      "format": "vitest",
+      "key": "collections holding preview entries keep the preview marker › declares sitePreviewFields on every such collection’s schema",
+      "line": 49,
+      "registeredAt": "2026-11-30T05:56:43.939820369+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Guard against the test passing vacuously because the scan found nothing.",
+      "file": "src/lib/previewSchemaCoverage.test.ts",
+      "format": "vitest",
+      "key": "collections holding preview entries keep the preview marker › finds at least one collection with a preview entry to check",
+      "line": 43,
+      "registeredAt": "2026-11-30T05:56:43.939820369+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "A placement for a deleted collection is dead config that reads as coverage.",
       "file": "src/lib/collectionPlacement.test.ts",
       "format": "vitest",
@@ -6535,6 +6553,51 @@
       "runner": "tests"
     },
     {
+      "description": "With no kind given, the header keeps its site-wide newsletter pill.",
+      "file": "src/lib/headerCta.test.ts",
+      "format": "vitest",
+      "key": "headerCtaLink › defaults to the Subscribe pill",
+      "line": 9,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A subscribe header ignores any donation link it is handed.",
+      "file": "src/lib/headerCta.test.ts",
+      "format": "vitest",
+      "key": "headerCtaLink › ignores the donation link on a subscribe header",
+      "line": 17,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "On a giving page with no donation link yet, Donate points at the closing ask.",
+      "file": "src/lib/headerCta.test.ts",
+      "format": "vitest",
+      "key": "headerCtaLink › points Donate at the fallback while giving is closed",
+      "line": 29,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Once the platform link is set, Donate goes straight to it, trimmed.",
+      "file": "src/lib/headerCta.test.ts",
+      "format": "vitest",
+      "key": "headerCtaLink › points Donate at the platform once giving opens",
+      "line": 48,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A whitespace-only donation link counts as closed, not as a link.",
+      "file": "src/lib/headerCta.test.ts",
+      "format": "vitest",
+      "key": "headerCtaLink › treats a blank donation link as closed",
+      "line": 36,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
       "description": "Two separate phrases each get their own em rather than one spanning the text between them.",
       "file": "src/lib/momentumNetwork.test.ts",
       "format": "vitest",
@@ -6607,11 +6670,38 @@
       "runner": "tests"
     },
     {
+      "description": "With both ids set, the hero embeds the form, trimmed of pasted whitespace.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "heroDonateFormId › returns the trimmed form id when the account is configured",
+      "line": 61,
+      "registeredAt": "2026-11-30T01:53:53Z",
+      "runner": "tests"
+    },
+    {
+      "description": "No form id, or a blank one, means no form.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "heroDonateFormId › returns undefined when no form id is set",
+      "line": 66,
+      "registeredAt": "2026-11-30T01:53:53Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Without an account id the script never loads, so the form would be an empty box.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "heroDonateFormId › returns undefined when the Givebutter account is not configured",
+      "line": 72,
+      "registeredAt": "2026-11-30T01:53:53Z",
+      "runner": "tests"
+    },
+    {
       "description": "A rejected (hostile) name also falls back to the generic greeting.",
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "heroGreeting › falls back to the generic greeting for a rejected name",
-      "line": 93,
+      "line": 94,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -6620,7 +6710,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "heroGreeting › falls back to the generic greeting with no name",
-      "line": 88,
+      "line": 89,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -6629,7 +6719,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "heroGreeting › fills the placeholder with a valid name",
-      "line": 83,
+      "line": 84,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -6638,7 +6728,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "heroGreeting › never leaks an unfilled placeholder",
-      "line": 98,
+      "line": 99,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -6647,7 +6737,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "heroGreeting › uses the generic greeting when the named template has no placeholder",
-      "line": 105,
+      "line": 106,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -7450,6 +7540,42 @@
       "runner": "tests"
     },
     {
+      "description": "A named template with no placeholder cannot be personalized, so generic wins.",
+      "file": "src/lib/personalize.test.ts",
+      "format": "vitest",
+      "key": "initialHeadline › falls back to generic when the template has no placeholder",
+      "line": 158,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Every placeholder occurrence is filled, not just the first.",
+      "file": "src/lib/personalize.test.ts",
+      "format": "vitest",
+      "key": "initialHeadline › fills every placeholder occurrence",
+      "line": 153,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A pinned preview name fills the placeholder server-side.",
+      "file": "src/lib/personalize.test.ts",
+      "format": "vitest",
+      "key": "initialHeadline › fills the placeholder with a pinned preview name",
+      "line": 148,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "With no pinned preview name the hero ships its generic headline.",
+      "file": "src/lib/personalize.test.ts",
+      "format": "vitest",
+      "key": "initialHeadline › ships the generic headline without a preview name",
+      "line": 142,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
       "description": "Surrounding and repeated whitespace is collapsed rather than producing blank initials.",
       "file": "src/lib/team.test.ts",
       "format": "vitest",
@@ -7501,6 +7627,60 @@
       "key": "initials › uses only the first two words for a three-word name",
       "line": 22,
       "registeredAt": "2026-06-14T15:43:56Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An href with a space is not a link, so it is not half-parsed.",
+      "file": "src/lib/inlineLinks.test.ts",
+      "format": "vitest",
+      "key": "inlineLinks › does not treat an href containing a space as a link",
+      "line": 44,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Several links each become their own segment, with no empty text between.",
+      "file": "src/lib/inlineLinks.test.ts",
+      "format": "vitest",
+      "key": "inlineLinks › handles several links including adjacent ones",
+      "line": 28,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A malformed bracket pair stays literal text instead of failing the build.",
+      "file": "src/lib/inlineLinks.test.ts",
+      "format": "vitest",
+      "key": "inlineLinks › leaves malformed markdown as literal text",
+      "line": 37,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Absent or empty copy yields no segments, so the caller renders nothing.",
+      "file": "src/lib/inlineLinks.test.ts",
+      "format": "vitest",
+      "key": "inlineLinks › returns no segments for empty text",
+      "line": 6,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Copy with no markdown link is one plain text segment.",
+      "file": "src/lib/inlineLinks.test.ts",
+      "format": "vitest",
+      "key": "inlineLinks › returns plain text as a single text segment",
+      "line": 12,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A link mid-sentence splits the text around it, keeping the punctuation.",
+      "file": "src/lib/inlineLinks.test.ts",
+      "format": "vitest",
+      "key": "inlineLinks › splits text around a link in the middle",
+      "line": 19,
+      "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
     {
@@ -9029,11 +9209,20 @@
       "runner": "tests"
     },
     {
+      "description": "Like the video, emptying the box removes the form — no JSON value comes back.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeDonateFrame › clears the hero donation form when the editor empties the box",
+      "line": 564,
+      "registeredAt": "2026-11-30T01:53:53Z",
+      "runner": "tests"
+    },
+    {
       "description": "THE point of leaving `heroVideo` out of `donatePage.json`. Every other frame field falls back to the committed JSON when the box is blank, which is right for copy that must never be empty — but applied here it would make the video impossible to REMOVE from /admin, because clearing the box would resurrect the JSON value. An editor has to be able to take the video off unaided.",
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › clears the video when the editor empties the box",
-      "line": 539,
+      "line": 553,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9042,7 +9231,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › falls back to the committed tiers when the entry omits them",
-      "line": 486,
+      "line": 500,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9051,7 +9240,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › falls back to the committed value when a campaign frame box is cleared",
-      "line": 511,
+      "line": 525,
       "registeredAt": "2026-08-19T17:04:46.654731914+00:00",
       "runner": "tests"
     },
@@ -9069,7 +9258,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › leaves the video undefined when the entry carries no heroVideo",
-      "line": 547,
+      "line": 573,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9078,7 +9267,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › never returns a key that a collection loader owns",
-      "line": 389,
+      "line": 403,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9087,7 +9276,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › passes the share message placeholders through untouched",
-      "line": 443,
+      "line": 457,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9096,7 +9285,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › passes the {name} placeholder through untouched",
-      "line": 344,
+      "line": 352,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9105,7 +9294,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › passes tier ids through the merge unchanged",
-      "line": 496,
+      "line": 510,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9123,7 +9312,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › returns only frame keys, never the rest of the campaign copy",
-      "line": 354,
+      "line": 362,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9132,7 +9321,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › still carries the hero image alongside a video",
-      "line": 557,
+      "line": 583,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9141,8 +9330,17 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the campaign frame fields the editor filled in",
-      "line": 402,
+      "line": 416,
       "registeredAt": "2026-08-19T17:04:46.631225551+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The closing ask's second button used to be hard-coded \"Other ways to help\", the one label on the page an editor could not reach from /admin.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeDonateFrame › takes the closing ask’s second button label the editor typed",
+      "line": 344,
+      "registeredAt": "2026-11-30T05:56:43.939820369+00:00",
       "runner": "tests"
     },
     {
@@ -9150,7 +9348,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the donor wall and Momentum Network copy the editor filled in",
-      "line": 420,
+      "line": 434,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9159,7 +9357,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the editor list of headline figures whole, not merged row by row",
-      "line": 456,
+      "line": 470,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9173,11 +9371,20 @@
       "runner": "tests"
     },
     {
+      "description": "The hero donation form id the editor pasted from Givebutter reaches the page.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeDonateFrame › takes the hero donation form id the editor pasted",
+      "line": 559,
+      "registeredAt": "2026-11-30T01:53:53Z",
+      "runner": "tests"
+    },
+    {
       "description": "The hero's optional moving backdrop, joining the frame rather than getting a path of its own — which is what makes it arrive at the component for free, since `loadDonateFrame` spreads whatever this returns.",
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the hero video path the editor pasted",
-      "line": 528,
+      "line": 542,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9186,7 +9393,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › treats an emptied figures list as a deliberate removal",
-      "line": 474,
+      "line": 488,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9195,7 +9402,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed Givebutter account id when the editor cleared the box",
-      "line": 607,
+      "line": 633,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9204,7 +9411,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed Givebutter account id when there is no entry",
-      "line": 600,
+      "line": 626,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9213,7 +9420,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed analytics id when the editor cleared the box",
-      "line": 583,
+      "line": 609,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9222,7 +9429,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed analytics id when there is no entry",
-      "line": 578,
+      "line": 604,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9231,7 +9438,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves custom HTML falsy when neither side sets it",
-      "line": 643,
+      "line": 669,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9240,7 +9447,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves custom HTML falsy when the settings omit the keys",
-      "line": 652,
+      "line": 678,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9249,7 +9456,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves the Givebutter account id falsy when neither side sets it",
-      "line": 623,
+      "line": 649,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9258,7 +9465,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes a re-pointed Givebutter account id",
-      "line": 614,
+      "line": 640,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9267,7 +9474,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes a re-pointed analytics id",
-      "line": 590,
+      "line": 616,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9276,7 +9483,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes custom head and body HTML the editor added",
-      "line": 629,
+      "line": 655,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9690,7 +9897,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "nameFromSearch › decodes percent-encoded values",
-      "line": 124,
+      "line": 125,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -9699,7 +9906,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "nameFromSearch › reads the name from a bare query string",
-      "line": 112,
+      "line": 113,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -9708,7 +9915,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "nameFromSearch › reads the name from a full URL",
-      "line": 117,
+      "line": 118,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -9717,7 +9924,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "nameFromSearch › returns null when the parameter or query is absent",
-      "line": 129,
+      "line": 130,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -10046,11 +10253,20 @@
       "runner": "tests"
     },
     {
+      "description": "The fiscal-sponsor exemption must not swallow the guard: a tax claim on its own still fails, and the organization's own 501(c)(6) status fails even beside the sponsor.",
+      "file": "src/lib/givingContent.test.ts",
+      "format": "vitest",
+      "key": "no public giving copy makes a legal or tax claim › exempts a tax claim only when it names the fiscal sponsor",
+      "line": 107,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
       "description": "The assertion that actually protects a reader: nothing the public build renders on a giving or sponsorship surface may claim a tax treatment or a charitable status the organization does not have. /give carried both and is gone; this keeps them gone.",
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "no public giving copy makes a legal or tax claim › is absent from every PUBLISHED giving entry",
-      "line": 86,
+      "line": 97,
       "registeredAt": "2026-09-19T02:45:59.717697608+00:00",
       "runner": "tests"
     },
@@ -10086,7 +10302,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "no public giving copy makes a legal or tax claim › survives only in drafted or preview entries",
-      "line": 97,
+      "line": 119,
       "registeredAt": "2026-09-19T02:45:59.718856914+00:00",
       "runner": "tests"
     },
@@ -12859,7 +13075,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › accepts an ordinary first name",
-      "line": 11,
+      "line": 12,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12868,7 +13084,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › accepts names with accents, hyphens, and apostrophes",
-      "line": 26,
+      "line": 27,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12877,7 +13093,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › accepts non-Latin scripts",
-      "line": 34,
+      "line": 35,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12886,7 +13102,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › keeps only the first token when a full name is supplied",
-      "line": 16,
+      "line": 17,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12895,7 +13111,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › rejects a long payload whose first word looks harmless",
-      "line": 58,
+      "line": 59,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12904,7 +13120,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › rejects a name longer than the maximum",
-      "line": 65,
+      "line": 66,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12913,7 +13129,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › rejects digits and stray punctuation that no first name has",
-      "line": 71,
+      "line": 72,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12922,7 +13138,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › rejects markup rather than truncating it to a plausible name",
-      "line": 49,
+      "line": 50,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12931,7 +13147,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › returns null for absent or empty input",
-      "line": 39,
+      "line": 40,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12940,7 +13156,7 @@
       "file": "src/lib/personalize.test.ts",
       "format": "vitest",
       "key": "sanitizeFirstName › trims and collapses whitespace from a merge field",
-      "line": 21,
+      "line": 22,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -14040,6 +14256,78 @@
       "key": "shouldShowTierChips › shows chips once there is more than one band",
       "line": 269,
       "registeredAt": "2026-08-01T01:16:59Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An open-only band hides its button while no donation link is set.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "showGiveCta › hides an open-only button while giving is closed",
+      "line": 141,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A band with no button label never renders a button.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "showGiveCta › hides the button when no label is set",
+      "line": 129,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A labelled band without the open-only flag always shows its button.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "showGiveCta › shows a labelled button regardless of giving state by default",
+      "line": 135,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An open-only band shows its button once the donation link is set.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "showGiveCta › shows an open-only button once giving opens",
+      "line": 147,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A fourth photo would break the one-over-two arrangement, so it is dropped.",
+      "file": "src/lib/pillarPhotos.test.ts",
+      "format": "vitest",
+      "key": "shownPillarPhotos › drops photos past the cap",
+      "line": 17,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Up to three photos pass through in their authored order.",
+      "file": "src/lib/pillarPhotos.test.ts",
+      "format": "vitest",
+      "key": "shownPillarPhotos › keeps up to three photos in order",
+      "line": 12,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A card with no photos field shows none.",
+      "file": "src/lib/pillarPhotos.test.ts",
+      "format": "vitest",
+      "key": "shownPillarPhotos › returns an empty list when photos are absent",
+      "line": 6,
+      "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Blank entries left by the CMS are skipped before the cap is applied.",
+      "file": "src/lib/pillarPhotos.test.ts",
+      "format": "vitest",
+      "key": "shownPillarPhotos › skips blank entries before capping",
+      "line": 24,
+      "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
     {
@@ -15663,12 +15951,12 @@
       "runner": "tests"
     },
     {
-      "description": "What the $10,000 pays for has not been agreed, so the three old priorities — the 501(c)(6) filing, annual software, chapter programming — are drafted and one goal-shaped priority stands in their place. More than one published here means someone republished a priority the organization has not committed to.",
+      "description": "The board's fundraising page doc (owner, 2026-11-30) replaced the single \"raise $10,000\" priority with three milestones: $25,000, then $75,000, then $150,000+. Any other published priority is one the board has not committed to, which is why the list is pinned exactly.",
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
-      "key": "the donate page shows one 2026 priority › publishes exactly one priorities pillar",
-      "line": 146,
-      "registeredAt": "2026-09-19T02:45:59.723308232+00:00",
+      "key": "the donate page shows the board doc milestones › publishes exactly the three milestone pillars",
+      "line": 169,
+      "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
     {
@@ -15690,30 +15978,30 @@
       "runner": "tests"
     },
     {
-      "description": "The bar is drawn to `percent` directly — it is NOT derived from the two figures above, so a non-zero value here would draw progress against $0.",
+      "description": "The bar is drawn to `percent` directly — it is NOT derived from the two figures above — so it is pinned to what they give: 1,636 / 25,000 = 6.5%.",
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
-      "key": "the goal meter states the real pre-launch figures › draws the bar at zero",
-      "line": 135,
-      "registeredAt": "2026-09-19T02:45:59.722214408+00:00",
+      "key": "the goal meter states the board-approved figures › draws the bar at the share the two figures give",
+      "line": 158,
+      "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
     {
-      "description": "The campaign has not opened, so nothing has been raised. The page used to claim $20 of $100,000, which was invented.",
+      "description": "The figures from the board's fundraising page doc (owner, 2026-11-30): $1,636 raised. The page once claimed $20 of $100,000, which was invented, so a change here must come from the board, not from a placeholder.",
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
-      "key": "the goal meter states the real pre-launch figures › shows nothing raised",
-      "line": 124,
-      "registeredAt": "2026-09-19T02:45:59.720004892+00:00",
+      "key": "the goal meter states the board-approved figures › shows the 1,636 dollars raised",
+      "line": 147,
+      "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
     {
-      "description": "The 2026 goal the owner set, replacing a $100,000 figure nobody had agreed.",
+      "description": "The 2026 goal moved from $10,000 to $25,000 in the same doc.",
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
-      "key": "the goal meter states the real pre-launch figures › shows the 2026 goal of 10,000 dollars",
-      "line": 129,
-      "registeredAt": "2026-09-19T02:45:59.721098291+00:00",
+      "key": "the goal meter states the board-approved figures › shows the 2026 goal of 25,000 dollars",
+      "line": 152,
+      "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
     {
@@ -16052,7 +16340,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the retired giving page › draws its bar at zero",
-      "line": 206,
+      "line": 233,
       "registeredAt": "2026-10-08T18:23:06Z",
       "runner": "tests"
     },
@@ -16061,7 +16349,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the retired giving page › keeps its goal equal to the goal meter",
-      "line": 197,
+      "line": 224,
       "registeredAt": "2026-10-08T18:23:06Z",
       "runner": "tests"
     },
@@ -16070,7 +16358,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the retired giving page › no longer has a route",
-      "line": 182,
+      "line": 209,
       "registeredAt": "2026-09-19T02:45:59.726695971+00:00",
       "runner": "tests"
     },
@@ -16079,7 +16367,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the retired giving page › redirects to the donate page",
-      "line": 190,
+      "line": 217,
       "registeredAt": "2026-09-19T02:45:59.727894772+00:00",
       "runner": "tests"
     },
@@ -16124,7 +16412,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the sponsor page shows no partnership it cannot honour › carries no example sponsors",
-      "line": 172,
+      "line": 199,
       "registeredAt": "2026-11-16T18:24:56Z",
       "runner": "tests"
     },
@@ -16133,7 +16421,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the sponsor page shows no partnership it cannot honour › does not offer a Presenting Partner level",
-      "line": 164,
+      "line": 191,
       "registeredAt": "2026-11-16T18:24:56Z",
       "runner": "tests"
     },

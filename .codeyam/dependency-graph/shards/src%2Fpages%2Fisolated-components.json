@@ -407,6 +407,15 @@
       ],
       "name": "__file_root__"
     },
+    "src/pages/isolated-components/GiftPillarCard-WithPhotos.astro::__file_root__": {
+      "filePath": "src/pages/isolated-components/GiftPillarCard-WithPhotos.astro",
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GiftPillarCard.astro::__file_root__",
+        "src/styles/tokens.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
     "src/pages/isolated-components/GiftPillarCard.astro::__file_root__": {
       "filePath": "src/pages/isolated-components/GiftPillarCard.astro",
       "importedBy": [],
@@ -429,6 +438,15 @@
     },
     "src/pages/isolated-components/GiftPillars-Numbered.astro::__file_root__": {
       "filePath": "src/pages/isolated-components/GiftPillars-Numbered.astro",
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GiftPillars.astro::__file_root__",
+        "src/styles/tokens.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "src/pages/isolated-components/GiftPillars-Rows.astro::__file_root__": {
+      "filePath": "src/pages/isolated-components/GiftPillars-Rows.astro",
       "importedBy": [],
       "imports": [
         "src/components/donate/GiftPillars.astro::__file_root__",
@@ -1543,6 +1561,13 @@
         "src/styles/tokens.css"
       ]
     },
+    "src/pages/isolated-components/GiftPillarCard-WithPhotos.astro": {
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GiftPillarCard.astro",
+        "src/styles/tokens.css"
+      ]
+    },
     "src/pages/isolated-components/GiftPillarCard.astro": {
       "importedBy": [],
       "imports": [
@@ -1560,6 +1585,13 @@
       ]
     },
     "src/pages/isolated-components/GiftPillars-Numbered.astro": {
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GiftPillars.astro",
+        "src/styles/tokens.css"
+      ]
+    },
+    "src/pages/isolated-components/GiftPillars-Rows.astro": {
       "importedBy": [],
       "imports": [
         "src/components/donate/GiftPillars.astro",

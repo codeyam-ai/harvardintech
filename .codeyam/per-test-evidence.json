@@ -2267,6 +2267,24 @@
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
+  "collections holding preview entries keep the preview marker › declares sitePreviewFields on every such collection’s schema": {
+    "file": "src/lib/previewSchemaCoverage.test.ts",
+    "lastRunAt": "2026-11-30T05:56:43.939Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T05:56:43.939Z"
+    ]
+  },
+  "collections holding preview entries keep the preview marker › finds at least one collection with a preview entry to check": {
+    "file": "src/lib/previewSchemaCoverage.test.ts",
+    "lastRunAt": "2026-11-30T05:56:43.939Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T05:56:43.939Z"
+    ]
+  },
   "collections.json paths map › declares no placement for a collection that does not exist": {
     "file": "src/lib/collectionPlacement.test.ts",
     "lastRunAt": "2026-11-16T23:41:51.991Z",
@@ -2388,10 +2406,12 @@
   },
   "committed CMS registry vs content schema › places the hero video directly after the hero image": {
     "file": "src/data/collections.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T00:22:55.533Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|changed|2026-11-30T00:22:55.533Z",
+      "fail|changed|2026-11-30T00:18:41.429Z",
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
@@ -6543,6 +6563,51 @@
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
+  "headerCtaLink › defaults to the Subscribe pill": {
+    "file": "src/lib/headerCta.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "headerCtaLink › ignores the donation link on a subscribe header": {
+    "file": "src/lib/headerCta.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "headerCtaLink › points Donate at the fallback while giving is closed": {
+    "file": "src/lib/headerCta.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "headerCtaLink › points Donate at the platform once giving opens": {
+    "file": "src/lib/headerCta.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "headerCtaLink › treats a blank donation link as closed": {
+    "file": "src/lib/headerCta.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
   "headlineHtml › emphasises two phrases independently": {
     "file": "src/lib/momentumNetwork.test.ts",
     "lastRunAt": "2026-11-16T23:41:51.991Z",
@@ -6613,6 +6678,33 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-10-22T13:06:10.254Z"
+    ]
+  },
+  "heroDonateFormId › returns the trimmed form id when the account is configured": {
+    "file": "src/lib/givebutter.test.ts",
+    "lastRunAt": "2026-11-30T03:59:39.147Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-11-30T03:59:39.147Z"
+    ]
+  },
+  "heroDonateFormId › returns undefined when no form id is set": {
+    "file": "src/lib/givebutter.test.ts",
+    "lastRunAt": "2026-11-30T03:59:39.147Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-11-30T03:59:39.147Z"
+    ]
+  },
+  "heroDonateFormId › returns undefined when the Givebutter account is not configured": {
+    "file": "src/lib/givebutter.test.ts",
+    "lastRunAt": "2026-11-30T03:59:39.147Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-11-30T03:59:39.147Z"
     ]
   },
   "heroGreeting › falls back to the generic greeting for a rejected name": {
@@ -7461,6 +7553,42 @@
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
+  "initialHeadline › falls back to generic when the template has no placeholder": {
+    "file": "src/lib/personalize.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "initialHeadline › fills every placeholder occurrence": {
+    "file": "src/lib/personalize.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "initialHeadline › fills the placeholder with a pinned preview name": {
+    "file": "src/lib/personalize.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "initialHeadline › ships the generic headline without a preview name": {
+    "file": "src/lib/personalize.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
   "initials › ignores surrounding and repeated whitespace": {
     "file": "src/lib/team.test.ts",
     "lastRunAt": "2026-11-16T23:41:51.991Z",
@@ -7513,6 +7641,60 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-10-22T13:06:10.254Z"
+    ]
+  },
+  "inlineLinks › does not treat an href containing a space as a link": {
+    "file": "src/lib/inlineLinks.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "inlineLinks › handles several links including adjacent ones": {
+    "file": "src/lib/inlineLinks.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "inlineLinks › leaves malformed markdown as literal text": {
+    "file": "src/lib/inlineLinks.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "inlineLinks › returns no segments for empty text": {
+    "file": "src/lib/inlineLinks.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "inlineLinks › returns plain text as a single text segment": {
+    "file": "src/lib/inlineLinks.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "inlineLinks › splits text around a link in the middle": {
+    "file": "src/lib/inlineLinks.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
     ]
   },
   "internal URLs carry the deploy base path › bases every content-authored path at the attribute": {
@@ -9045,6 +9227,15 @@
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
+  "mergeDonateFrame › clears the hero donation form when the editor empties the box": {
+    "file": "src/lib/pageCopyMerge.test.ts",
+    "lastRunAt": "2026-11-30T03:59:39.147Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-11-30T03:59:39.147Z"
+    ]
+  },
   "mergeDonateFrame › clears the video when the editor empties the box": {
     "file": "src/lib/pageCopyMerge.test.ts",
     "lastRunAt": "2026-11-16T23:41:51.991Z",
@@ -9137,10 +9328,12 @@
   },
   "mergeDonateFrame › returns only frame keys, never the rest of the campaign copy": {
     "file": "src/lib/pageCopyMerge.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T00:18:41.429Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|changed|2026-11-30T00:18:41.429Z",
+      "fail|changed|2026-11-30T00:16:56.508Z",
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
@@ -9160,6 +9353,15 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-10-22T13:06:10.254Z"
+    ]
+  },
+  "mergeDonateFrame › takes the closing ask’s second button label the editor typed": {
+    "file": "src/lib/pageCopyMerge.test.ts",
+    "lastRunAt": "2026-11-30T05:56:43.939Z",
+    "lastRunKind": "full",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T05:56:43.939Z"
     ]
   },
   "mergeDonateFrame › takes the donor wall and Momentum Network copy the editor filled in": {
@@ -9187,6 +9389,15 @@
     "lastStatus": "pass",
     "statusRing": [
       "pass|full|2026-10-22T13:06:10.254Z"
+    ]
+  },
+  "mergeDonateFrame › takes the hero donation form id the editor pasted": {
+    "file": "src/lib/pageCopyMerge.test.ts",
+    "lastRunAt": "2026-11-30T03:59:39.147Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-11-30T03:59:39.147Z"
     ]
   },
   "mergeDonateFrame › takes the hero video path the editor pasted": {
@@ -10062,21 +10273,34 @@
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
-  "no public giving copy makes a legal or tax claim › is absent from every PUBLISHED giving entry": {
+  "no public giving copy makes a legal or tax claim › exempts a tax claim only when it names the fiscal sponsor": {
     "file": "src/lib/givingContent.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "no public giving copy makes a legal or tax claim › is absent from every PUBLISHED giving entry": {
+    "file": "src/lib/givingContent.test.ts",
+    "lastRunAt": "2026-11-30T00:22:55.533Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|changed|2026-11-30T00:22:55.533Z",
+      "fail|changed|2026-11-30T00:18:41.429Z",
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
   "no public giving copy makes a legal or tax claim › is absent from src/data/donatePage.json": {
     "file": "src/lib/givingContent.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T00:22:55.533Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|changed|2026-11-30T00:22:55.533Z",
+      "fail|changed|2026-11-30T00:18:41.429Z",
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
@@ -10100,10 +10324,12 @@
   },
   "no public giving copy makes a legal or tax claim › survives only in drafted or preview entries": {
     "file": "src/lib/givingContent.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T00:22:55.533Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|changed|2026-11-30T00:22:55.533Z",
+      "fail|changed|2026-11-30T00:18:41.429Z",
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
@@ -11441,10 +11667,12 @@
   },
   "public source contact rules › names no personal inbox outside the pending giving files": {
     "file": "src/lib/noPersonalEmail.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T00:22:55.533Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|changed|2026-11-30T00:22:55.533Z",
+      "fail|changed|2026-11-30T00:18:41.429Z",
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
@@ -14067,6 +14295,78 @@
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
+  "showGiveCta › hides an open-only button while giving is closed": {
+    "file": "src/lib/giving.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "showGiveCta › hides the button when no label is set": {
+    "file": "src/lib/giving.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "showGiveCta › shows a labelled button regardless of giving state by default": {
+    "file": "src/lib/giving.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "showGiveCta › shows an open-only button once giving opens": {
+    "file": "src/lib/giving.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "shownPillarPhotos › drops photos past the cap": {
+    "file": "src/lib/pillarPhotos.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "shownPillarPhotos › keeps up to three photos in order": {
+    "file": "src/lib/pillarPhotos.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "shownPillarPhotos › returns an empty list when photos are absent": {
+    "file": "src/lib/pillarPhotos.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
+  "shownPillarPhotos › skips blank entries before capping": {
+    "file": "src/lib/pillarPhotos.test.ts",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
+    "lastRunKind": "changed",
+    "lastStatus": "pass",
+    "statusRing": [
+      "pass|full|2026-11-30T00:24:03.626Z"
+    ]
+  },
   "singletonKeysWithoutEditor › does not report a retired key that also has an input": {
     "file": "src/lib/collectionRegistryDrift.test.ts",
     "lastRunAt": "2026-11-16T23:41:51.991Z",
@@ -14233,19 +14533,23 @@
   },
   "site writing standard › spells its copy in American English": {
     "file": "src/lib/sentenceCase.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T00:22:55.533Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|changed|2026-11-30T00:22:55.533Z",
+      "fail|changed|2026-11-30T00:18:41.429Z",
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
   "site writing standard › writes every site-authored heading in sentence case": {
     "file": "src/lib/sentenceCase.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T00:22:55.533Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
+      "pass|changed|2026-11-30T00:22:55.533Z",
+      "fail|changed|2026-11-30T00:18:41.429Z",
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
@@ -15689,13 +15993,13 @@
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
-  "the donate page shows one 2026 priority › publishes exactly one priorities pillar": {
+  "the donate page shows the board doc milestones › publishes exactly the three milestone pillars": {
     "file": "src/lib/givingContent.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
-      "pass|full|2026-10-22T13:06:10.254Z"
+      "pass|full|2026-11-30T00:24:03.626Z"
     ]
   },
   "the feed request › asks for the past as a separate request, not a page of the same one": {
@@ -15716,31 +16020,31 @@
       "pass|full|2026-10-22T13:06:10.254Z"
     ]
   },
-  "the goal meter states the real pre-launch figures › draws the bar at zero": {
+  "the goal meter states the board-approved figures › draws the bar at the share the two figures give": {
     "file": "src/lib/givingContent.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
-      "pass|full|2026-10-22T13:06:10.254Z"
+      "pass|full|2026-11-30T00:24:03.626Z"
     ]
   },
-  "the goal meter states the real pre-launch figures › shows nothing raised": {
+  "the goal meter states the board-approved figures › shows the 1,636 dollars raised": {
     "file": "src/lib/givingContent.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
-      "pass|full|2026-10-22T13:06:10.254Z"
+      "pass|full|2026-11-30T00:24:03.626Z"
     ]
   },
-  "the goal meter states the real pre-launch figures › shows the 2026 goal of 10,000 dollars": {
+  "the goal meter states the board-approved figures › shows the 2026 goal of 25,000 dollars": {
     "file": "src/lib/givingContent.test.ts",
-    "lastRunAt": "2026-11-16T23:41:51.991Z",
+    "lastRunAt": "2026-11-30T01:02:22.011Z",
     "lastRunKind": "changed",
     "lastStatus": "pass",
     "statusRing": [
-      "pass|full|2026-10-22T13:06:10.254Z"
+      "pass|full|2026-11-30T00:24:03.626Z"
     ]
   },
   "the icon kit › declares a raster fallback alongside the SVG": {

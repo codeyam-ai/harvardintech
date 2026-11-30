@@ -1405,7 +1405,7 @@
   },
   {
     "name": "Pillar",
-    "description": "One card in the Momentum Fund's 'What Your Gift Powers' band, stored in the `pillars` content collection. Migrated out of donatePage.json. `icon` names one of the three inline SVG glyphs (people, book, globe) as free text validated in a lib \u2014 the same treatment `kind` and `layout` get \u2014 so an unrecognized value falls back rather than failing the build. `linkLabel`/`linkUrl` are optional; a card without them renders as plain copy. `group` assigns the card to a band: cards with no group belong to the ungrouped band, and a card naming a group appears only in the section that names the same group.",
+    "description": "One card in the Momentum Fund's 'What Your Gift Powers' band, stored in the `pillars` content collection. Migrated out of donatePage.json. `icon` names one of the three inline SVG glyphs (people, book, globe) as free text validated in a lib \u2014 the same treatment `kind` and `layout` get \u2014 so an unrecognized value falls back rather than failing the build. `linkLabel`/`linkUrl` are optional; a card without them renders as plain copy. `group` assigns the card to a band: cards with no group belong to the ungrouped band, and a card naming a group appears only in the section that names the same group. `photos` (up to three `{ image }` entries) and `photoCaption` draw a one-wide-over-two photo block under a grid card; the `list` layout ignores them.",
     "category": "datastore",
     "order": 22,
     "fields": [
@@ -1437,6 +1437,16 @@
       },
       {
         "name": "linkUrl",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "photos",
+        "type": "array",
+        "required": false
+      },
+      {
+        "name": "photoCaption",
         "type": "string",
         "required": false
       },
@@ -1574,6 +1584,26 @@
       },
       {
         "name": "heroImage",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "heroCtaLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "heroLearnMoreLabel",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "fiscalSponsorshipTitle",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "fiscalSponsorshipBody",
         "type": "string",
         "required": false
       },

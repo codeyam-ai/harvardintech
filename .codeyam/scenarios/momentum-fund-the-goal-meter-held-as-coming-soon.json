@@ -65,5 +65,8 @@
   },
   "scenarioType": "application",
   "pageFilePath": "src/pages/donate.astro",
+  "demonstratesState": {
+    "kind": "goal-meter"
+  },
   "description": "An editor has added the goal meter to the campaign page but is holding it back until the campaign opens. This is the ONE goal-meter page state a screenshot can show, and it is ordered directly under the hero so it falls inside a viewport capture. Everywhere else the band collapses: it reveals itself only when Givebutter's script defines the widget element, which never happens in a capture, so a configured meter, a meter missing its widget ID, and a page with no meter at all all render frames identical to the untouched /donate. Coming soon is different because it replaces the band wholesale with the designed placeholder. It also exercises the new section label: this entry carries no title of its own, and the placeholder still announces 'Our progress' because the label for the kind supplies it — without that label a held-back meter would have nothing to name itself."
 }

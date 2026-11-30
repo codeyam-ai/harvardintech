@@ -1,0 +1,42 @@
+{
+  "surface": "MomentumHero",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "withForm",
+      "value": "true",
+      "rationale": "source-derived state withForm=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "withForm",
+      "value": "false",
+      "rationale": "source-derived state withForm=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "previewName",
+      "value": "true",
+      "rationale": "source-derived state previewName=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "previewName",
+      "value": "false",
+      "rationale": "source-derived state previewName=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "kicker",
+      "value": "true",
+      "rationale": "source-derived state kicker=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "kicker",
+      "value": "false",
+      "rationale": "source-derived state kicker=false",
+      "status": "covered"
+    }
+  ]
+}

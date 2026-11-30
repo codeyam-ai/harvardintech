@@ -10,27 +10,6 @@
     "now": "2026-11-06T14:49:49Z"
   },
   "seed": {
-    "momentumSections": [
-      {
-        "body": "### Harvard Alumni in Tech is at an important turning point\n\nWe are a volunteer-led alumni community that has grown into a global network.",
-        "image": "/images/gallery/event-04.jpg",
-        "kind": "narrative",
-        "layout": "image-right",
-        "order": 1,
-        "slug": "why",
-        "title": "Why Support Harvard Alumni in Tech?"
-      },
-      {
-        "kind": "accomplishments",
-        "order": 2,
-        "slug": "accomplishments"
-      },
-      {
-        "kind": "pillars",
-        "order": 3,
-        "slug": "pillars"
-      }
-    ],
     "pageCopy": [
       {
         "donateUrl": "https://givebutter.com/harvard-in-tech-momentum-fund",
@@ -41,5 +20,5 @@
   },
   "scenarioType": "application",
   "pageFilePath": "src/pages/donate.astro",
-  "description": "The campaign page once a giving platform is configured. Every Give button on the page — hero, donor wall, and closing ask — resolves to the platform URL instead of the giving-inquiry email, which is a change to where the links POINT rather than to what the page looks like, so read this scenario as pinning that state rather than picturing it. It matters because production ships with the field blank and every button on the email fallback; the switch is one box in the CMS, and making it reachable from there was a precondition for moving the domain."
+  "description": "The campaign page the day the Givebutter link is entered in Page settings. The hero gains its Donate Now pill beside Learn More, the Support band and the 2026 - 2027 Priorities each end in Donate Now, the closing ask pairs Donate Now with Other ways to help, and the header pill on /donate and /sponsor goes straight to the platform — every one of them the same URL, from one CMS box. Production ships with the field blank, where none of those Donate Now buttons render and the header pill points at the closing ask instead. The seed sets ONLY the donation link, so the rest of the page is the real committed copy from the board's fundraising page doc."
 }

@@ -626,7 +626,38 @@
       },
       "key-interaction": {
         "status": "n-a",
-        "reason": "The only action on this page is the giving CTA, which hands off to an external mail client (donateUrl is still empty) rather than changing any in-app state, so there is no post-interaction frame to capture. Reordering, the feature's real interaction, happens in the CMS at /admin, not on this page."
+        "reason": "The page's actions are links that leave it (Donate Now goes to the Givebutter page once its link is set; until then no Donate Now renders at all) or jump within it (Learn More, details), so there is no post-interaction frame. Reordering, the editor's interaction, happens in the CMS at /admin."
+      }
+    },
+    "MomentumHero": {
+      "empty": {
+        "status": "n-a",
+        "reason": "The headline is required and always renders, so the hero has no empty state; the barest real configuration (no photo, no button) is the No Photo scenario."
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "The hero renders one fixed set of fields, not a list, so there is no one-item boundary."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "The hero renders one fixed set of fields, not a list, so nothing can overflow by count; long copy is capped by the column width."
+      },
+      "loading": {
+        "status": "added"
+      },
+      "edge": {
+        "status": "covered"
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Statically prerendered with no fetch; the only untrusted input, ?name=, is sanitized and degrades to the generic headline, which is the typical frame."
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "The hero's actions are links that leave the hero (Learn More jumps down the page, Donate Now goes to Givebutter), so there is no in-hero post-interaction state; the giving-open frame is covered by MomentumHero - Giving Open."
       }
     },
     "MomentumNetwork": {

@@ -149,6 +149,19 @@
     ]
   },
   {
+    "description": "The closing ask's buttons: Donate Now while giving is open, always beside an 'Other ways to help' outline pill linking to /volunteer.",
+    "filePath": "src/components/donate/CloseActions.astro",
+    "name": "CloseActions",
+    "scenarios": [
+      "closeactions-giving-closed",
+      "closeactions-giving-open"
+    ],
+    "tags": [
+      "donate",
+      "giving"
+    ]
+  },
+  {
     "description": "ComingSoon component (components). Example state: The placeholder a section renders when an editor switches Show as coming soon on.",
     "filePath": "src/components/ComingSoon.astro",
     "name": "ComingSoon",
@@ -298,6 +311,18 @@
     ]
   },
   {
+    "description": "The centered fiscal-sponsorship note closing /donate (id fiscal-sponsorship, the hero's details target); its body may link phrases with markdown.",
+    "filePath": "src/components/donate/FiscalSponsorshipNote.astro",
+    "name": "FiscalSponsorshipNote",
+    "scenarios": [
+      "fiscalsponsorshipnote-board-doc-note",
+      "fiscalsponsorshipnote-body-only"
+    ],
+    "tags": [
+      "donate"
+    ]
+  },
+  {
     "description": "Focus Areas section: crimson-edged cards for the main program categories as visual entry points, each linking into that area.",
     "filePath": "src/components/landing/FocusAreas.astro",
     "name": "FocusAreas",
@@ -365,6 +390,19 @@
     "name": "GiftPillarCard",
     "scenarios": [
       "giftpillarcard-with-inline-link"
+    ]
+  },
+  {
+    "description": "A gift card's photo set: up to three photos, one wide over two smaller (or, horizontal, one large beside two stacked), with an optional centered caption.",
+    "filePath": "src/components/donate/GiftPillarPhotos.astro",
+    "name": "GiftPillarPhotos",
+    "scenarios": [
+      "giftpillarphotos-three-in-a-card",
+      "giftpillarphotos-beside-the-copy",
+      "giftpillarphotos-two-photos"
+    ],
+    "tags": [
+      "donate"
     ]
   },
   {
@@ -518,11 +556,49 @@
     ]
   },
   {
+    "description": "The hero's button row: Donate Now only while giving is open, plus a Learn More pill that is primary when it stands alone and outline beside Donate Now.",
+    "filePath": "src/components/donate/HeroActions.astro",
+    "name": "HeroActions",
+    "scenarios": [
+      "heroactions-giving-closed",
+      "heroactions-giving-open"
+    ],
+    "tags": [
+      "donate",
+      "giving"
+    ]
+  },
+  {
     "description": "Sliding hero banner: a dark stage with a crimson scrim over rotating slides, each with a kicker, headline, serif lede, and CTA buttons; auto-advances with dot navigation via a track slider.",
     "filePath": "src/components/landing/HeroCarousel.astro",
     "name": "HeroCarousel",
     "scenarios": [
       "hero-carousel"
+    ]
+  },
+  {
+    "description": "The Givebutter donation form card beside the /donate hero copy, with a reserved loading state until the widget script draws the form.",
+    "filePath": "src/components/donate/HeroDonateForm.astro",
+    "name": "HeroDonateForm",
+    "scenarios": [
+      "herodonateform-loading",
+      "momentumhero-with-donate-form"
+    ],
+    "tags": [
+      "donate",
+      "giving"
+    ]
+  },
+  {
+    "description": "The hero's photo panel: the group photo on the right of the band fading into navy (stacked above the copy when narrow), with an optional muted backdrop video that keeps the photo as poster and fallback.",
+    "filePath": "src/components/donate/HeroPhotoPanel.astro",
+    "name": "HeroPhotoPanel",
+    "scenarios": [
+      "herophotopanel-group-photo",
+      "herophotopanel-backdrop-video"
+    ],
+    "tags": [
+      "donate"
     ]
   },
   {
@@ -540,6 +616,18 @@
     "name": "HomeSections",
     "scenarios": [
       "home-sections-all-three-visibility-states"
+    ]
+  },
+  {
+    "description": "Renders one line of CMS copy with markdown links as text and anchors (never HTML); site paths get the base prefix and outside links open in a new tab.",
+    "filePath": "src/components/donate/InlineLinkText.astro",
+    "name": "InlineLinkText",
+    "scenarios": [
+      "inlinelinktext-anchor-in-a-sentence",
+      "inlinelinktext-outside-site-and-mail-link"
+    ],
+    "tags": [
+      "donate"
     ]
   },
   {
@@ -669,6 +757,20 @@
     ]
   },
   {
+    "description": "The /donate opening band: the board doc's headline (personalized from ?name=), subhead with one inline link, a photo panel beside the copy, and the Donate Now / Learn More buttons.",
+    "filePath": "src/components/donate/MomentumHero.astro",
+    "name": "MomentumHero",
+    "scenarios": [
+      "momentumhero-giving-closed",
+      "momentumhero-giving-open",
+      "momentumhero-named-greeting",
+      "momentumhero-no-photo"
+    ],
+    "tags": [
+      "donate"
+    ]
+  },
+  {
     "description": "MomentumMission component (donate). Example state: The new gold mission band, second on the campaign page.",
     "filePath": "src/components/donate/MomentumMission.astro",
     "name": "MomentumMission",
@@ -716,6 +818,18 @@
     "scenarios": [
       "momentumtestimonials-photo-led-rows",
       "momentumtestimonials-three-quotes"
+    ]
+  },
+  {
+    "description": "The optional giving button under a narrative band's prose; renders only with a label and only once giving is open.",
+    "filePath": "src/components/donate/NarrativeCta.astro",
+    "name": "NarrativeCta",
+    "scenarios": [
+      "narrativecta-giving-open"
+    ],
+    "tags": [
+      "donate",
+      "giving"
     ]
   },
   {
@@ -2202,10 +2316,30 @@
     }
   },
   {
+    "description": "Chooses the site header's top-right pill: Subscribe (newsletter) by default, or Donate on the giving pages — pointing at the donation platform once its URL is set, else at the given fallback (the closing ask on /donate).",
+    "filePath": "src/lib/headerCta.ts",
+    "name": "headerCtaLink",
+    "tags": [
+      "giving",
+      "donate"
+    ],
+    "testFile": "src/lib/headerCta.test.ts"
+  },
+  {
     "description": "A network-band heading with its asterisked runs turned into em, everything else escaped. The band wants one emphasised phrase in a different colour — 'A grid, *lit from within*.' — and the heading is a single CMS string; splitting it into two fields would make an editor assemble a sentence out of parts and forbid them moving the emphasis, while hardcoding the span in the component would take the heading away from the CMS entirely, which several plans on this page exist to prevent. Escaping runs FIRST and over the whole string, so the only markup that can reach the page is the em this function puts there — the value is repo-committed rather than user-submitted, which lowers the stakes without removing them, since a CMS writes this field and set:html renders whatever it is handed. The asterisk match is non-greedy and refuses to span an asterisk, so an unclosed one prints literally instead of swallowing the rest of the heading.",
     "filePath": "src/lib/momentumNetwork.ts",
     "name": "headlineHtml",
     "testFile": "src/lib/momentumNetwork.test.ts"
+  },
+  {
+    "description": "The Givebutter donation-form id the /donate hero should embed: the trimmed form id, only when a Givebutter account id is also set (otherwise the widget would be an undefined, empty box).",
+    "filePath": "src/lib/givebutter.ts",
+    "name": "heroDonateFormId",
+    "tags": [
+      "giving",
+      "donate"
+    ],
+    "testFile": "src/lib/givebutter.test.ts"
   },
   {
     "description": "Chooses the campaign hero headline — the {name} template filled with a sanitized first name, or the generic headline when no usable name is present. Never leaks an unfilled {name} placeholder.",
@@ -2303,6 +2437,15 @@
     "testFile": "src/lib/parallax.test.ts"
   },
   {
+    "description": "The hero headline shipped in the static HTML: generic, unless a scenario pinned previewName and the named template has a {name} placeholder to fill.",
+    "filePath": "src/lib/personalize.ts",
+    "name": "initialHeadline",
+    "tags": [
+      "donate"
+    ],
+    "testFile": "src/lib/personalize.test.ts"
+  },
+  {
     "description": "Derives up-to-two-letter uppercase initials from a board member name, used as the BoardMemberCard avatar fallback when a member has no photo.",
     "filePath": "src/lib/team.ts",
     "name": "initials",
@@ -2313,6 +2456,15 @@
     "filePath": "src/lib/adminGate.ts",
     "name": "injectAdminGate",
     "testFile": "src/lib/adminGate.test.ts"
+  },
+  {
+    "description": "Splits a line of editable copy into plain-text and link segments from markdown [label](href) syntax, so a CMS field can link one phrase without accepting HTML; malformed brackets stay literal text.",
+    "filePath": "src/lib/inlineLinks.ts",
+    "name": "inlineLinks",
+    "tags": [
+      "donate"
+    ],
+    "testFile": "src/lib/inlineLinks.test.ts"
   },
   {
     "description": "Walks the menu tree to its full three levels and collects every site-internal url in declaration order — internal meaning rooted at a slash. External links out to Medium, LinkedIn, and the newsletter are skipped, since they point at another site and have no local page to resolve against. Feeds the nav integrity guard together with unresolvedNavUrls.",
@@ -3737,6 +3889,25 @@
     "filePath": "src/lib/donors.ts",
     "name": "shouldShowTierChips",
     "testFile": "src/lib/donors.test.ts"
+  },
+  {
+    "description": "Whether a band renders its giving button: only with a label, and for onlyWhenOpen bands only once a donation link is set, so /donate does not repeat the opens-soon note under every band.",
+    "filePath": "src/lib/giving.ts",
+    "name": "showGiveCta",
+    "tags": [
+      "giving",
+      "donate"
+    ],
+    "testFile": "src/lib/giving.test.ts"
+  },
+  {
+    "description": "The photos a gift card arranges: drops blank CMS entries, then caps the list at MAX_PILLAR_PHOTOS (three) so the one-over-two arrangement never breaks.",
+    "filePath": "src/lib/pillarPhotos.ts",
+    "name": "shownPillarPhotos",
+    "tags": [
+      "donate"
+    ],
+    "testFile": "src/lib/pillarPhotos.test.ts"
   },
   {
     "description": "Keys of a committed JSON page singleton that the CMS renders no editor input for. The third drift direction, and the one nothing guarded until the Momentum Network shipped its whole copy surface — heading, tagline, search label, share message — reachable only by hand-editing donatePage.json. The registry-vs-schema checks compare COLLECTIONS to SCHEMAS and structurally cannot see this, because a singleton is not a collection: it is the fallback pageCopyMerge reads when a CMS box is blank, so a key living only there renders on the live site and is editable by nobody. The retired list is the escape hatch and is meant to sting slightly — naming a key there claims no visitor can see it, so each entry carries its reason.",

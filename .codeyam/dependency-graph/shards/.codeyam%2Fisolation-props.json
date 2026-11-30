@@ -8,6 +8,14 @@
       "imports": [],
       "name": "__file_root__"
     },
+    ".codeyam/isolation-props/CloseActions.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/CloseActions.ts",
+      "importedBy": [
+        "src/pages/isolated-components/CloseActions/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
     ".codeyam/isolation-props/EventCardMedia.ts::__file_root__": {
       "filePath": ".codeyam/isolation-props/EventCardMedia.ts",
       "importedBy": [
@@ -16,10 +24,58 @@
       "imports": [],
       "name": "__file_root__"
     },
+    ".codeyam/isolation-props/FiscalSponsorshipNote.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/FiscalSponsorshipNote.ts",
+      "importedBy": [
+        "src/pages/isolated-components/FiscalSponsorshipNote/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    ".codeyam/isolation-props/GiftPillarPhotos.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/GiftPillarPhotos.ts",
+      "importedBy": [
+        "src/pages/isolated-components/GiftPillarPhotos/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    ".codeyam/isolation-props/HeroActions.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/HeroActions.ts",
+      "importedBy": [
+        "src/pages/isolated-components/HeroActions/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    ".codeyam/isolation-props/HeroDonateForm.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/HeroDonateForm.ts",
+      "importedBy": [
+        "src/pages/isolated-components/HeroDonateForm/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    ".codeyam/isolation-props/HeroPhotoPanel.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/HeroPhotoPanel.ts",
+      "importedBy": [
+        "src/pages/isolated-components/HeroPhotoPanel/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
     ".codeyam/isolation-props/HitDirectoryTeaser.ts::__file_root__": {
       "filePath": ".codeyam/isolation-props/HitDirectoryTeaser.ts",
       "importedBy": [
         "src/pages/isolated-components/HitDirectoryTeaser/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    ".codeyam/isolation-props/InlineLinkText.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/InlineLinkText.ts",
+      "importedBy": [
+        "src/pages/isolated-components/InlineLinkText/[...state].astro::__file_root__"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -64,6 +120,22 @@
       "imports": [],
       "name": "__file_root__"
     },
+    ".codeyam/isolation-props/MomentumHero.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/MomentumHero.ts",
+      "importedBy": [
+        "src/pages/isolated-components/MomentumHero/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    ".codeyam/isolation-props/NarrativeCta.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/NarrativeCta.ts",
+      "importedBy": [
+        "src/pages/isolated-components/NarrativeCta/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
     ".codeyam/isolation-props/VolunteerProjectBackdrop.ts::__file_root__": {
       "filePath": ".codeyam/isolation-props/VolunteerProjectBackdrop.ts",
       "importedBy": [
@@ -88,15 +160,57 @@
       ],
       "imports": []
     },
+    ".codeyam/isolation-props/CloseActions.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/CloseActions/[...state].astro"
+      ],
+      "imports": []
+    },
     ".codeyam/isolation-props/EventCardMedia.ts": {
       "importedBy": [
         "src/pages/isolated-components/EventCardMedia/[...state].astro"
       ],
       "imports": []
     },
+    ".codeyam/isolation-props/FiscalSponsorshipNote.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/FiscalSponsorshipNote/[...state].astro"
+      ],
+      "imports": []
+    },
+    ".codeyam/isolation-props/GiftPillarPhotos.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/GiftPillarPhotos/[...state].astro"
+      ],
+      "imports": []
+    },
+    ".codeyam/isolation-props/HeroActions.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/HeroActions/[...state].astro"
+      ],
+      "imports": []
+    },
+    ".codeyam/isolation-props/HeroDonateForm.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/HeroDonateForm/[...state].astro"
+      ],
+      "imports": []
+    },
+    ".codeyam/isolation-props/HeroPhotoPanel.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/HeroPhotoPanel/[...state].astro"
+      ],
+      "imports": []
+    },
     ".codeyam/isolation-props/HitDirectoryTeaser.ts": {
       "importedBy": [
         "src/pages/isolated-components/HitDirectoryTeaser/[...state].astro"
+      ],
+      "imports": []
+    },
+    ".codeyam/isolation-props/InlineLinkText.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/InlineLinkText/[...state].astro"
       ],
       "imports": []
     },
@@ -127,6 +241,18 @@
     ".codeyam/isolation-props/MissionStatement.ts": {
       "importedBy": [
         "src/pages/isolated-components/MissionStatement/[...state].astro"
+      ],
+      "imports": []
+    },
+    ".codeyam/isolation-props/MomentumHero.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/MomentumHero/[...state].astro"
+      ],
+      "imports": []
+    },
+    ".codeyam/isolation-props/NarrativeCta.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/NarrativeCta/[...state].astro"
       ],
       "imports": []
     },

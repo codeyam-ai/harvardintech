@@ -35,7 +35,8 @@
     "src/content/config.ts::chapters": {
       "filePath": "src/content/config.ts",
       "importedBy": [
-        "src/content/config.ts::communities"
+        "src/content/config.ts::communities",
+        "src/content/config.ts::pillars"
       ],
       "imports": [
         "src/content/config.ts::collectionGlob",
@@ -139,7 +140,8 @@
       ],
       "imports": [
         "src/content/config.ts::collectionGlob",
-        "src/content/config.ts::pillars"
+        "src/content/config.ts::pillars",
+        "src/lib/previewFieldsSchema.ts::__file_root__"
       ],
       "name": "momentumSections"
     },
@@ -178,6 +180,7 @@
       ],
       "imports": [
         "src/content/config.ts::accomplishments",
+        "src/content/config.ts::chapters",
         "src/content/config.ts::collectionGlob"
       ],
       "name": "pillars"

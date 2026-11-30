@@ -1,0 +1,24 @@
+{
+  "entities": {
+    "src/pages/isolated-components/GiftPillarPhotos/[...state].astro::__file_root__": {
+      "filePath": "src/pages/isolated-components/GiftPillarPhotos/[...state].astro",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/isolation-props/GiftPillarPhotos.ts::__file_root__",
+        "src/components/donate/GiftPillarPhotos.astro::__file_root__",
+        "src/styles/tokens.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    }
+  },
+  "files": {
+    "src/pages/isolated-components/GiftPillarPhotos/[...state].astro": {
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GiftPillarPhotos.astro",
+        ".codeyam/isolation-props/GiftPillarPhotos.ts",
+        "src/styles/tokens.css"
+      ]
+    }
+  }
+}

@@ -760,6 +760,57 @@
       ],
       "name": "{ isDeclaredErrorMock, unmockedRouteFrom }"
     },
+    ".codeyam/scenario-content-probe.js::__file_root__": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::{\n  collectContentState,\n  collectVisibleTextLength,\n  probeCanvasDominated,\n  probeCanvasTextMiss,\n}"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
+    ".codeyam/scenario-content-probe.js::collectCanvasGeometry": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [
+        ".codeyam/scenario-content-probe.js::probeCanvasTextMiss"
+      ],
+      "imports": [],
+      "name": "collectCanvasGeometry"
+    },
+    ".codeyam/scenario-content-probe.js::collectContentState": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [
+        ".codeyam/scenario-content-probe.js::probeCanvasDominated"
+      ],
+      "imports": [],
+      "name": "collectContentState"
+    },
+    ".codeyam/scenario-content-probe.js::probeCanvasDominated": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [
+        ".codeyam/scenario-content-probe.js::probeCanvasTextMiss"
+      ],
+      "imports": [
+        ".codeyam/scenario-content-probe.js::collectContentState"
+      ],
+      "name": "probeCanvasDominated"
+    },
+    ".codeyam/scenario-content-probe.js::probeCanvasTextMiss": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-content-probe.js::collectCanvasGeometry",
+        ".codeyam/scenario-content-probe.js::probeCanvasDominated"
+      ],
+      "name": "probeCanvasTextMiss"
+    },
+    ".codeyam/scenario-content-probe.js::{ isCanvasDominated, canvasCoversViewport }": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-metrics.js::__file_root__"
+      ],
+      "name": "{ isCanvasDominated, canvasCoversViewport }"
+    },
     ".codeyam/scenario-dom-fingerprint.js::__file_root__": {
       "filePath": ".codeyam/scenario-dom-fingerprint.js",
       "importedBy": [
@@ -1285,7 +1336,8 @@
         ".codeyam/capture.js::{\n  isCanvasDominated,\n  frameHasVisualContent,\n  frameContentStats,\n  buildSettleAdvisory,\n  stripStateSelector,\n  collectCssRuleMatches,\n}",
         ".codeyam/scenario-check-run.js::{ hasRenderableContent, describeBlankReason }",
         ".codeyam/scenario-issues.js::{ findScenarioError, SCENARIO_ERROR_MARKER }",
-        ".codeyam/scenario-playwright.js::{\n  hasLoadingMarkers,\n  isCanvasDominated,\n  shouldStopWaitingForImages,\n}"
+        ".codeyam/scenario-content-probe.js::{ isCanvasDominated, canvasCoversViewport }",
+        ".codeyam/scenario-playwright.js::{\n  hasLoadingMarkers,\n  shouldStopWaitingForImages,\n}"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1476,6 +1528,7 @@
       "importedBy": [],
       "imports": [
         ".codeyam/scenario-playwright.js::componentManifestPath",
+        ".codeyam/scenario-playwright.js::isolateMissingComponent",
         ".codeyam/scenario-playwright.js::isolateMissingComponentMessage",
         ".codeyam/scenario-playwright.js::servedBuildMissingComponent",
         ".codeyam/scenario-playwright.js::servedBuildMissingComponentMessage"
@@ -1492,6 +1545,24 @@
       ],
       "name": "componentManifestPath"
     },
+    ".codeyam/scenario-playwright.js::deadInteractionSequenceMessage": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteractionSequence"
+      ],
+      "imports": [
+        ".codeyam/scenario-playwright.js::describeInteractionStep"
+      ],
+      "name": "deadInteractionSequenceMessage"
+    },
+    ".codeyam/scenario-playwright.js::describeInteractionStep": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::deadInteractionSequenceMessage"
+      ],
+      "imports": [],
+      "name": "describeInteractionStep"
+    },
     ".codeyam/scenario-playwright.js::fs": {
       "filePath": ".codeyam/scenario-playwright.js",
       "importedBy": [
@@ -1500,6 +1571,22 @@
       ],
       "imports": [],
       "name": "fs"
+    },
+    ".codeyam/scenario-playwright.js::isCanvasInteraction": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteractionSequence"
+      ],
+      "imports": [],
+      "name": "isCanvasInteraction"
+    },
+    ".codeyam/scenario-playwright.js::isolateMissingComponent": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::assertIsolatedComponentResolved"
+      ],
+      "imports": [],
+      "name": "isolateMissingComponent"
     },
     ".codeyam/scenario-playwright.js::isolateMissingComponentMessage": {
       "filePath": ".codeyam/scenario-playwright.js",
@@ -1527,6 +1614,56 @@
       "imports": [],
       "name": "net"
     },
+    ".codeyam/scenario-playwright.js::performInteraction": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteractionSequence"
+      ],
+      "imports": [
+        ".codeyam/scenario-playwright.js::performKeyboardInteraction",
+        ".codeyam/scenario-playwright.js::resolveInteractionTarget",
+        ".codeyam/scenario-playwright.js::waitForPredicate"
+      ],
+      "name": "performInteraction"
+    },
+    ".codeyam/scenario-playwright.js::performInteractionSequence": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-playwright.js::deadInteractionSequenceMessage",
+        ".codeyam/scenario-playwright.js::isCanvasInteraction",
+        ".codeyam/scenario-playwright.js::performInteraction",
+        ".codeyam/scenario-playwright.js::pixelSnapshot",
+        ".codeyam/scenario-playwright.js::samePixels",
+        ".codeyam/scenario-playwright.js::waitForPixelStable"
+      ],
+      "name": "performInteractionSequence"
+    },
+    ".codeyam/scenario-playwright.js::performKeyboardInteraction": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteraction"
+      ],
+      "imports": [],
+      "name": "performKeyboardInteraction"
+    },
+    ".codeyam/scenario-playwright.js::pixelSnapshot": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteractionSequence",
+        ".codeyam/scenario-playwright.js::waitForPixelStable"
+      ],
+      "imports": [],
+      "name": "pixelSnapshot"
+    },
+    ".codeyam/scenario-playwright.js::resolveInteractionTarget": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteraction"
+      ],
+      "imports": [],
+      "name": "resolveInteractionTarget"
+    },
     ".codeyam/scenario-playwright.js::resolveTcpTarget": {
       "filePath": ".codeyam/scenario-playwright.js",
       "importedBy": [
@@ -1534,6 +1671,15 @@
       ],
       "imports": [],
       "name": "resolveTcpTarget"
+    },
+    ".codeyam/scenario-playwright.js::samePixels": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteractionSequence",
+        ".codeyam/scenario-playwright.js::waitForPixelStable"
+      ],
+      "imports": [],
+      "name": "samePixels"
     },
     ".codeyam/scenario-playwright.js::servedBuildMissingComponent": {
       "filePath": ".codeyam/scenario-playwright.js",
@@ -1551,6 +1697,25 @@
       "imports": [],
       "name": "servedBuildMissingComponentMessage"
     },
+    ".codeyam/scenario-playwright.js::waitForPixelStable": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteractionSequence"
+      ],
+      "imports": [
+        ".codeyam/scenario-playwright.js::pixelSnapshot",
+        ".codeyam/scenario-playwright.js::samePixels"
+      ],
+      "name": "waitForPixelStable"
+    },
+    ".codeyam/scenario-playwright.js::waitForPredicate": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::performInteraction"
+      ],
+      "imports": [],
+      "name": "waitForPredicate"
+    },
     ".codeyam/scenario-playwright.js::{\n  candidateLabelSummary,\n  canvasTextWaitGuidance,\n  pageOf,\n  targetBox,\n  pointIn,\n  devicePixelRatioOf,\n  outsideTargetMessage,\n  outsideTargetError,\n  pointerGeometry,\n  locatorPointGeometry,\n  stepTimeoutMs,\n  pointerOptionsFor,\n  locateInteractionTarget,\n}": {
       "filePath": ".codeyam/scenario-playwright.js",
       "importedBy": [],
@@ -1559,13 +1724,29 @@
       ],
       "name": "{\n  candidateLabelSummary,\n  canvasTextWaitGuidance,\n  pageOf,\n  targetBox,\n  pointIn,\n  devicePixelRatioOf,\n  outsideTargetMessage,\n  outsideTargetError,\n  pointerGeometry,\n  locatorPointGeometry,\n  stepTimeoutMs,\n  pointerOptionsFor,\n  locateInteractionTarget,\n}"
     },
-    ".codeyam/scenario-playwright.js::{\n  hasLoadingMarkers,\n  isCanvasDominated,\n  shouldStopWaitingForImages,\n}": {
+    ".codeyam/scenario-playwright.js::{\n  collectContentState,\n  collectVisibleTextLength,\n  probeCanvasDominated,\n  probeCanvasTextMiss,\n}": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-content-probe.js::__file_root__"
+      ],
+      "name": "{\n  collectContentState,\n  collectVisibleTextLength,\n  probeCanvasDominated,\n  probeCanvasTextMiss,\n}"
+    },
+    ".codeyam/scenario-playwright.js::{\n  hasLoadingMarkers,\n  shouldStopWaitingForImages,\n}": {
       "filePath": ".codeyam/scenario-playwright.js",
       "importedBy": [],
       "imports": [
         ".codeyam/scenario-metrics.js::__file_root__"
       ],
-      "name": "{\n  hasLoadingMarkers,\n  isCanvasDominated,\n  shouldStopWaitingForImages,\n}"
+      "name": "{\n  hasLoadingMarkers,\n  shouldStopWaitingForImages,\n}"
+    },
+    ".codeyam/scenario-playwright.js::{\n  scrollThroughDocument,\n  forceFinalVisualState,\n  centerCaptureWrapper,\n}": {
+      "filePath": ".codeyam/scenario-playwright.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-visual-state.js::__file_root__"
+      ],
+      "name": "{\n  scrollThroughDocument,\n  forceFinalVisualState,\n  centerCaptureWrapper,\n}"
     },
     ".codeyam/scenario-targeting.js::__file_root__": {
       "filePath": ".codeyam/scenario-targeting.js",
@@ -1702,6 +1883,14 @@
       ],
       "imports": [],
       "name": "targetBox"
+    },
+    ".codeyam/scenario-visual-state.js::__file_root__": {
+      "filePath": ".codeyam/scenario-visual-state.js",
+      "importedBy": [
+        ".codeyam/scenario-playwright.js::{\n  scrollThroughDocument,\n  forceFinalVisualState,\n  centerCaptureWrapper,\n}"
+      ],
+      "imports": [],
+      "name": "__file_root__"
     },
     ".codeyam/seed-adapter.ts::__file_root__": {
       "filePath": ".codeyam/seed-adapter.ts",
@@ -2132,6 +2321,14 @@
         ".codeyam/scenario-dom-fingerprint.js"
       ]
     },
+    ".codeyam/scenario-content-probe.js": {
+      "importedBy": [
+        ".codeyam/scenario-playwright.js"
+      ],
+      "imports": [
+        ".codeyam/scenario-metrics.js"
+      ]
+    },
     ".codeyam/scenario-dom-fingerprint.js": {
       "importedBy": [
         ".codeyam/scenario-check-run.js"
@@ -2186,6 +2383,7 @@
         ".codeyam/capture.js",
         ".codeyam/scenario-check-run.js",
         ".codeyam/scenario-issues.js",
+        ".codeyam/scenario-content-probe.js",
         ".codeyam/scenario-playwright.js"
       ],
       "imports": []
@@ -2210,12 +2408,20 @@
       ],
       "imports": [
         ".codeyam/scenario-metrics.js",
-        ".codeyam/scenario-targeting.js"
+        ".codeyam/scenario-content-probe.js",
+        ".codeyam/scenario-targeting.js",
+        ".codeyam/scenario-visual-state.js"
       ]
     },
     ".codeyam/scenario-targeting.js": {
       "importedBy": [
         ".codeyam/capture.js",
+        ".codeyam/scenario-playwright.js"
+      ],
+      "imports": []
+    },
+    ".codeyam/scenario-visual-state.js": {
+      "importedBy": [
         ".codeyam/scenario-playwright.js"
       ],
       "imports": []
