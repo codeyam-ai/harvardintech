@@ -45,6 +45,11 @@ const PROPER = new Set([
   'Luma',
   // "Board of Directors" is the board's formal name (owner, 2026-11-16).
   'Directors',
+  // "Leadership for Good Initiative" is the fiscally sponsored program's formal
+  // name (the /donate fiscal-sponsorship note, and the HIT Fundraising Page doc).
+  'Leadership',
+  'Good',
+  'Initiative',
 ]);
 
 /**
