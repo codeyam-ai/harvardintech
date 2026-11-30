@@ -1,8 +1,12 @@
 ---
 kind: mission
-kicker: Our mission
-title: Helping exceptional people *go further together.*
+kicker: Our Mission
+title: Building a global alumni community to *inspire and steward the future of tech.*
 order: 1
 ---
 
-Harvard Alumni in Tech exists to turn a shared credential into a working community — one where a founder in Berlin, an operator in Austin, and a student in Cambridge can find each other, help each other, and build something none of them would have built alone. The Momentum Fund is how we pay for that to keep happening.
+Founded in 2013 as Harvard University’s official alumni organization for technology, Harvard Alumni in Tech’s mission is to build a global alumni community to inspire and steward the future of technology. We do so by:
+
+- Develop thought leaders and ethical stewards of the broader tech community
+- Build a network of alumni who give back and support each other’s impact
+- Produce high-quality events, resources, and connections

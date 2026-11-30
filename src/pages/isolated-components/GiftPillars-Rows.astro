@@ -1,0 +1,65 @@
+---
+import Component from "../../../src/components/donate/GiftPillars.astro";
+import "../../../src/styles/tokens.css";
+
+// Isolation page for the gift band in its `rows` layout — how /donate draws
+// "What your gift powers" after the board's fundraising page doc: each card a
+// full-width row, copy on the left and its three event photos on the right
+// (one large frame beside two stacked), caption centered beneath.
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated: GiftPillars-Rows</title>
+    <style is:global>
+      #codeyam-capture {
+        width: 1200px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="codeyam-capture">
+      <Component
+        kicker="What your gift powers"
+        title="Three ways your support moves the Harvard Alumni in Tech community forward."
+        layout="rows"
+        pillars={[
+          {
+            title: 'Create conversations that matter',
+            body: 'Support events, roundtables, and gatherings that foster important conversations about the future stewardship of technology and discover new opportunities. Your contributions will allow us to more than double the capacity of our event production beyond just a handful of events a year.',
+            linkLabel: 'Check out our past events',
+            linkUrl: '/events',
+            photos: [
+              '/images/events/sf-engineering-panel-2026/sf-engineering-panel-2026-01.webp',
+              '/images/events/sf-engineering-panel-2026/sf-engineering-panel-2026-02.webp',
+              '/images/events/sf-engineering-panel-2026/sf-engineering-panel-2026-03.webp',
+            ],
+            photoCaption: 'Connections at community gatherings',
+          },
+          {
+            title: 'Expand access to knowledge',
+            body: 'Power industry leading content, mentorship, and conversations that support mission-driven founders, innovators, and technologists.',
+            photos: [
+              '/images/events/alumni-day-2026/alumni-day-2026-01.webp',
+              '/images/events/alumni-day-2026/alumni-day-2026-02.webp',
+              '/images/events/alumni-day-2026/alumni-day-2026-03.webp',
+            ],
+            photoCaption: 'Learning through expert discussions',
+          },
+          {
+            title: 'Strengthen the network',
+            body: 'Build the infrastructure, volunteer resources, and city chapters needed to serve more alumni and sustain the community.',
+            photos: [
+              '/images/events/london-mixer-2026/london-mixer-2026-01.webp',
+              '/images/events/london-mixer-2026/london-mixer-2026-02.webp',
+              '/images/events/london-mixer-2026/london-mixer-2026-03.webp',
+            ],
+            photoCaption: 'The people behind our community',
+          },
+        ]}
+      />
+    </div>
+  </body>
+</html>

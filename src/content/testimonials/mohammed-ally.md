@@ -1,5 +1,5 @@
 ---
-quote: Colorado did not have a chapter. We started with six people in a co-working space on a Saturday afternoon. What the fund pays for is the part nobody sees — the space, the coffee, the follow-up that turns a one-time afternoon into something people plan their month around.
+quote: Colorado did not have a chapter. We started with six people in a co-working space on a Saturday afternoon. What the fund pays for is the part nobody sees — the space, the coffee, the follow-ups that turn a one-time afternoon into something people plan their month around.
 name: Mohammed Ally
 affiliation: Harvard Extension School Alumni · Class of 2023
 role: HIT Colorado Co-Event Lead

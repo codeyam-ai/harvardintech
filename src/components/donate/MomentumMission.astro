@@ -19,14 +19,16 @@ import { emphasizedHeading } from '../../lib/campaignCopy';
 interface Props {
   kicker?: string;
   title?: string;
+  /** Anchor for in-page links — the hero's "Learn More" jumps to `#mission`. */
+  id?: string;
 }
-const { kicker, title } = Astro.props as Props;
+const { kicker, title, id } = Astro.props as Props;
 
 const heading = emphasizedHeading(title);
 ---
 
-<section class="mission">
-  <div class="inner">
+<section class="mission" id={id}>
+  <div class="wrap">
     {kicker ? <p class="kick">{kicker}</p> : null}
     {
       heading ? (
@@ -49,12 +51,11 @@ const heading = emphasizedHeading(title);
      it is not what decides the colour here. */
   .mission {
     background: var(--momentum-gold);
-    padding: 84px 24px;
+    padding: 84px 0;
+    scroll-margin-top: 72px;
   }
-  .inner {
-    max-width: 900px;
-    margin: 0 auto;
-  }
+  /* `.wrap` (tokens.css) gives the band the site's one content column, so its
+     left edge matches every other band; only line lengths are capped below. */
   .kick {
     margin: 0 0 18px;
   }
@@ -65,7 +66,7 @@ const heading = emphasizedHeading(title);
     letter-spacing: -0.02em;
     color: var(--momentum-navy);
     margin: 0 0 28px;
-    max-width: 760px;
+    max-width: 880px;
   }
   /* Same weight as the rest of the sentence, not italic — the accent is a colour
      shift, so making it lighter or slanted would read as a quotation instead of
@@ -89,10 +90,34 @@ const heading = emphasizedHeading(title);
   .prose :global(p:last-child) {
     margin-bottom: 0;
   }
+  /* A markdown list reads as a row of three short points, each under a crimson
+     rule — the same treatment the homepage mission band gives its goals, so
+     the two mission bands on the site look like one design. Stacks on a phone. */
+  .prose :global(ul) {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .prose :global(li) {
+    border-top: 2px solid var(--crimson);
+    padding-top: 14px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--momentum-navy);
+  }
 
   @media (max-width: 900px) {
     .mission {
-      padding: 60px 24px;
+      padding: 60px 0;
+    }
+  }
+  @media (max-width: 720px) {
+    .prose :global(ul) {
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
   }
 </style>

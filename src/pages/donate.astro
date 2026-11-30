@@ -22,6 +22,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MomentumFundPage from '../components/MomentumFundPage.astro';
 import { donatePage, settings } from '../lib/site';
 import { publishedEntries } from '../lib/drafts';
+import { loadIntegrations } from '../lib/integrationsContent';
+import { heroDonateFormId } from '../lib/givebutter';
 import { INCLUDE_DRAFTS } from '../lib/draftVisibility';
 import { loadMomentumSections } from '../lib/momentumSectionsContent';
 import { SECTION_KINDS, goalMetersMissingWidgetId } from '../lib/momentumSections';
@@ -87,12 +89,17 @@ if (metersMissingId.length > 0) {
 const accomplishments = await loadAccomplishments();
 const pillars = await loadPillars();
 
+const frame = await loadDonateFrame(donatePage);
+const { givebutterAccountId } = await loadIntegrations(settings);
 const copy = {
   ...donatePage,
-  ...(await loadDonateFrame(donatePage)),
+  ...frame,
   accomplishments,
   pillars,
   donateUrl: await loadDonateUrl(donatePage.donateUrl),
+  // The hero's Givebutter donation form — only when Givebutter's script will
+  // actually load to draw it (see `heroDonateFormId`).
+  heroDonateWidgetId: heroDonateFormId(frame.heroDonateWidgetId, givebutterAccountId),
 };
 
 // The third advisory on this page, same shape as the two above: a published
@@ -114,6 +121,7 @@ if (sectionsWithEmptyGroups.length > 0) {
 
 <BaseLayout
   noindex
+  headerCta="donate"
   title={donatePage.campaignName}
   description="Support Harvard Alumni in Tech. Your monthly gift powers the events, mentorship, and city chapters that help alumni find one another and move further together."
 >

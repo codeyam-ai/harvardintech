@@ -72,12 +72,23 @@ function isDraft(text: string): boolean {
 
 describe('no public giving copy makes a legal or tax claim', () => {
   // The audit's L1-L4 and L12: tax-deductibility, 501(c)(6) status, and
-  // charitable framing. Givebutter's own checkout carries whatever legal text a
-  // gift needs; this site says none of it. Drafted and preview entries are
-  // exempt because the public build never renders them, so a claim can be held
-  // back in a draft until it is true (the old 501(c)(6) priority was deleted
-  // on 2026-11-16; a real filing comes back as a new entry).
+  // charitable framing. Drafted and preview entries are exempt because the
+  // public build never renders them, so a claim can be held back in a draft
+  // until it is true (the old 501(c)(6) priority was deleted on 2026-11-16; a
+  // real filing comes back as a new entry).
+  //
+  // ONE claim is now true (owner, 2026-11-30): gifts are tax-deductible
+  // THROUGH the fiscal sponsor, the Do Good Foundation, per the board's
+  // fundraising page doc. So copy may make a tax claim only where it names the
+  // fiscal sponsorship the claim rests on. A tax claim with no sponsor beside it
+  // reads as Harvard Alumni in Tech's own status, which it still is not.
   const LEGAL_CLAIM = /501\(c\)|tax[- ]deductib|tax adviser|charitable/i;
+  const NAMES_FISCAL_SPONSOR = /fiscal(?:ly)? sponsor/i;
+  // The organization's OWN exempt status — never true yet, sponsor or not.
+  const OWN_STATUS_CLAIM = /501\(c\)\s*\(?6\)?/i;
+
+  const unsupportedClaim = (text: string) =>
+    LEGAL_CLAIM.test(text) && (!NAMES_FISCAL_SPONSOR.test(text) || OWN_STATUS_CLAIM.test(text));
 
   // The assertion that actually protects a reader: nothing the public build
   // renders on a giving or sponsorship surface may claim a tax treatment or a
@@ -85,9 +96,20 @@ describe('no public giving copy makes a legal or tax claim', () => {
   // gone; this keeps them gone.
   it('is absent from every PUBLISHED giving entry', () => {
     const offenders = givingContentFiles()
-      .filter(({ text }) => !isDraft(text) && !isPreview(text) && LEGAL_CLAIM.test(text))
+      .filter(({ text }) => !isDraft(text) && !isPreview(text) && unsupportedClaim(text))
       .map(({ file }) => file);
     expect(offenders).toEqual([]);
+  });
+
+  // The fiscal-sponsor exemption must not swallow the guard: a tax claim on its
+  // own still fails, and the organization's own 501(c)(6) status fails even
+  // beside the sponsor.
+  it('exempts a tax claim only when it names the fiscal sponsor', () => {
+    expect(unsupportedClaim('All donations are tax-deductible.')).toBe(true);
+    expect(
+      unsupportedClaim('Gifts are tax-deductible through our fiscal sponsor, the Do Good Foundation.'),
+    ).toBe(false);
+    expect(unsupportedClaim('Fiscally sponsored; we are a 501(c)(6).')).toBe(true);
   });
 
   // Where the old wording does survive, it must be held back by one of the two
@@ -95,7 +117,7 @@ describe('no public giving copy makes a legal or tax claim', () => {
   // having linked to it. Publishing such an entry unedited fails the assertion
   // above, which is the point of keeping both.
   it('survives only in drafted or preview entries', () => {
-    const carriers = givingContentFiles().filter(({ text }) => LEGAL_CLAIM.test(text));
+    const carriers = givingContentFiles().filter(({ text }) => unsupportedClaim(text));
     for (const { file, text } of carriers) {
       expect(
         isDraft(text) || isPreview(text),
@@ -111,39 +133,40 @@ describe('no public giving copy makes a legal or tax claim', () => {
   it.each(['src/data/donatePage.json', 'src/data/sponsorPage.json', 'src/data/settings.json'])(
     'is absent from %s',
     (file) => {
-      expect(LEGAL_CLAIM.test(fs.readFileSync(file, 'utf8'))).toBe(false);
+      expect(unsupportedClaim(fs.readFileSync(file, 'utf8'))).toBe(false);
     },
   );
 });
 
-describe('the goal meter states the real pre-launch figures', () => {
+describe('the goal meter states the board-approved figures', () => {
   const meter = fs.readFileSync('src/content/momentumSections/goal-meter.md', 'utf8');
 
-  // The campaign has not opened, so nothing has been raised. The page used to
-  // claim $20 of $100,000, which was invented.
-  it('shows nothing raised', () => {
-    expect(meter).toMatch(/^raised:\s*'\$0'\s*$/m);
+  // The figures from the board's fundraising page doc (owner, 2026-11-30):
+  // $1,636 raised. The page once claimed $20 of $100,000, which was invented, so
+  // a change here must come from the board, not from a placeholder.
+  it('shows the 1,636 dollars raised', () => {
+    expect(meter).toMatch(/^raised:\s*'\$1,636'\s*$/m);
   });
 
-  // The 2026 goal the owner set, replacing a $100,000 figure nobody had agreed.
-  it('shows the 2026 goal of 10,000 dollars', () => {
-    expect(meter).toMatch(/^goal:\s*'\$10,000'\s*$/m);
+  // The 2026 goal moved from $10,000 to $25,000 in the same doc.
+  it('shows the 2026 goal of 25,000 dollars', () => {
+    expect(meter).toMatch(/^goal:\s*'\$25,000'\s*$/m);
   });
 
   // The bar is drawn to `percent` directly — it is NOT derived from the two
-  // figures above, so a non-zero value here would draw progress against $0.
-  it('draws the bar at zero', () => {
-    expect(meter).toMatch(/^percent:\s*0\s*$/m);
+  // figures above — so it is pinned to what they give: 1,636 / 25,000 = 6.5%.
+  it('draws the bar at the share the two figures give', () => {
+    expect(meter).toMatch(/^percent:\s*6\.5\s*$/m);
+    expect(Math.round((1636 / 25000) * 1000) / 10).toBeCloseTo(6.5, 1);
   });
 });
 
-describe('the donate page shows one 2026 priority', () => {
-  // What the $10,000 pays for has not been agreed, so the three old priorities
-  // — the 501(c)(6) filing, annual software, chapter programming — were deleted
-  // (owner's decision, 2026-11-16) and one goal-shaped priority stands in their
-  // place. More than one published here means someone added a priority the
-  // organization has not committed to.
-  it('publishes exactly one priorities pillar', () => {
+describe('the donate page shows the board doc milestones', () => {
+  // The board's fundraising page doc (owner, 2026-11-30) replaced the single
+  // "raise $10,000" priority with three milestones: $25,000, then $75,000, then
+  // $150,000+. Any other published priority is one the board has not committed
+  // to, which is why the list is pinned exactly.
+  it('publishes exactly the three milestone pillars', () => {
     const published = contentFiles().filter(
       ({ file, text }) =>
         file.startsWith(path.join(CONTENT_ROOT, 'pillars') + path.sep) &&
@@ -151,9 +174,13 @@ describe('the donate page shows one 2026 priority', () => {
         !isDraft(text) &&
         !isPreview(text),
     );
-    expect(published.map(({ file }) => file)).toEqual([
-      path.join(CONTENT_ROOT, 'pillars', 'launch-the-2026-fundraising-campaign.md'),
-    ]);
+    expect(published.map(({ file }) => file).sort()).toEqual(
+      [
+        'launching-leadership-for-good.md',
+        'laying-the-foundation.md',
+        'sustaining-organizational-momentum.md',
+      ].map((name) => path.join(CONTENT_ROOT, 'pillars', name)),
+    );
   });
 });
 

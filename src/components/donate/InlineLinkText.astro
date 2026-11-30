@@ -1,0 +1,30 @@
+---
+// One line of editable copy that may link a phrase with markdown —
+// `[label](href)` — rendered as text and `<a>` elements, never as HTML, so the
+// CMS field never accepts markup (see `inlineLinks`).
+//
+// Renders no wrapper element: the caller owns the paragraph and its styling
+// (style the links with `:global(a)` from there). A site path picks up the
+// deploy's base prefix; an outside site opens in a new tab so the reader does
+// not lose the giving page — the site-wide rule in `externalLink`.
+import { inlineLinks } from '../../lib/inlineLinks';
+import { externalLinkAttrs } from '../../lib/externalLink';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  text?: string;
+}
+const { text } = Astro.props as Props;
+
+const segments = inlineLinks(text);
+---
+
+{
+  segments.map((s) =>
+    s.kind === 'link' ? (
+      <a href={withBase(s.href)} {...externalLinkAttrs(s.href, Astro.url.origin)}>{s.text}</a>
+    ) : (
+      s.text
+    ),
+  )
+}

@@ -1,11 +1,11 @@
 ---
 kind: pillars
-kicker: Immediate priorities
-title: Our 2026 priority
+kicker: What’s next
+title: Our 2026 - 2027 priorities
 group: priorities
 layout: list
-ctaLabel: Become a Founding Supporter
-order: 3
+ctaLabel: Donate Now
+order: 4
 ---
 
 The numbered priorities list that sits directly under The Momentum Network. It is

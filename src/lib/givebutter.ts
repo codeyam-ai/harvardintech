@@ -37,3 +37,17 @@ export function givebutterScriptSrc(accountId?: string): string | undefined {
   if (!trimmed) return undefined;
   return `${LOADER_ORIGIN}?acct=${encodeURIComponent(trimmed)}&p=other`;
 }
+
+/**
+ * The donation-form widget id the /donate hero should embed, or `undefined`
+ * when it should show none.
+ *
+ * Both halves are required. A form id with no account id would emit a
+ * `<givebutter-widget>` that no script ever defines — a blank box beside the
+ * headline — so the hero keeps its no-form layout until the account is set.
+ */
+export function heroDonateFormId(widgetId?: string, accountId?: string): string | undefined {
+  const id = widgetId?.trim();
+  if (!id || !givebutterScriptSrc(accountId)) return undefined;
+  return id;
+}

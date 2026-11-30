@@ -13,7 +13,7 @@
 import { splitParagraphs } from '../../lib/campaignCopy';
 import { altFor } from '../../lib/media';
 import { withBase } from '../../lib/url';
-import GiveButton from './GiveButton.astro';
+import CloseActions from './CloseActions.astro';
 
 interface Props {
   kicker?: string;
@@ -71,18 +71,12 @@ const paragraphs = splitParagraphs(body);
       {kicker ? <p class="kick kick--teal">{kicker}</p> : null}
       <h2>{title}</h2>
       {paragraphs.map((p) => <p class="body">{p}</p>)}
-      {/* Crimson (the default), not `navy`. The navy variant exists for this
-          band while it was PALE; on the near-black ground it now sits on,
-          navy-on-black is the same low-contrast pairing the heading just moved
-          off. Crimson is also what the hero's rail uses, so the page's first
-          ask and its last are visibly the same button. */}
-      <GiveButton
-        label={ctaLabel}
+      <CloseActions
+        ctaLabel={ctaLabel}
         donateUrl={donateUrl}
         email={email}
         campaignName={campaignName}
-        glyph
-        onDark
+        centered={!image}
       />
       {tagline ? <p class="tagline">{tagline}</p> : null}
     </div>
@@ -120,7 +114,6 @@ const paragraphs = splitParagraphs(body);
     margin: 0 auto;
     text-align: center;
   }
-
   .photo {
     position: relative;
     min-height: 520px;
@@ -141,8 +134,10 @@ const paragraphs = splitParagraphs(body);
     align-items: center;
     padding: 84px 56px;
   }
+  /* Wide enough that the heading sits on one line on a laptop and none of the
+     three short closing paragraphs strands its last word alone. */
   .copy-in {
-    max-width: 52ch;
+    max-width: 680px;
   }
   .copy-in .kick {
     margin: 0 0 16px;
@@ -157,6 +152,9 @@ const paragraphs = splitParagraphs(body);
        near-black ground is the same unreadable pairing the supporter roll had. */
     color: #fff;
     margin: 0 0 22px;
+    /* When it does wrap (tablet, phone), the two lines come out even rather
+       than "Become part of the / foundation." */
+    text-wrap: balance;
   }
   .body {
     font-family: var(--font-serif);
@@ -164,6 +162,8 @@ const paragraphs = splitParagraphs(body);
     line-height: 1.6;
     color: rgba(255, 255, 255, 0.8);
     margin: 0 0 18px;
+    /* No single word left alone on a paragraph's last line. */
+    text-wrap: pretty;
   }
   .body:last-of-type {
     margin-bottom: 32px;
@@ -175,6 +175,7 @@ const paragraphs = splitParagraphs(body);
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--momentum-gold);
+    text-wrap: balance;
   }
 
   /* The sample badge. Deliberately WORDLESS apart from its standing line: bars

@@ -19,8 +19,9 @@ interface Props {
    *  `navy` is the campaign page's closing button, which sits on a PALE band
    *  where both the crimson and the white variant lose their footing. */
   variant?: 'crimson' | 'light' | 'navy';
-  /** Appends the campaign design's ↗ glyph. Decorative and `aria-hidden`, so
-   *  the link still reads as its label alone to a screen reader. */
+  /** Vestigial: the ↗ glyph it appended is gone, because the site's pill
+   *  carries no arrow (tokens.css button system). Accepted and ignored so
+   *  existing callers keep compiling. */
   glyph?: boolean;
   /** Set on the dark bands so the closed-campaign note inverts to white. The
    *  button itself does not need this — a crimson pill reads on both — but
@@ -42,7 +43,6 @@ const {
   email,
   campaignName,
   variant = 'crimson',
-  glyph = false,
   onDark = false,
   messageAlreadyShown = false,
 } = Astro.props as Props;
@@ -60,11 +60,16 @@ const href = open ? resolveGiveHref({ donateUrl, email, campaignName }) : undefi
 {
   open ? (
     <a
-      class:list={['give', variant === 'light' && 'give--light', variant === 'navy' && 'give--navy']}
+      class:list={[
+        'btn',
+        'give',
+        variant === 'light' ? 'btn-light' : 'btn-solid',
+        variant === 'navy' && 'give--navy',
+      ]}
       href={href}
       rel="noopener"
     >
-      {label}{glyph ? <span class="glyph" aria-hidden="true">↗</span> : null}
+      {label}
     </a>
   ) : (
     <GivingSoonNote onDark={onDark} showMessage={!messageAlreadyShown} />
@@ -72,38 +77,20 @@ const href = open ? resolveGiveHref({ donateUrl, email, campaignName }) : undefi
 }
 
 <style>
+  /* The site's shared pill (`.btn` + `.btn-solid` / `.btn-light` in
+     tokens.css), not a campaign-only one: the Atlas button system has one
+     action pill everywhere, and no arrow in its label (owner, 2026-10-14).
+     Only the hover lift is added here. */
   .give {
-    display: inline-block;
-    background: var(--crimson);
-    color: #fff;
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    padding: 18px 42px;
-    border-radius: 999px;
-    text-decoration: none;
     transition: background 0.15s ease, transform 0.15s ease;
   }
   .give:hover {
-    background: var(--crimson-deep);
-    text-decoration: none;
     transform: translateY(-1px);
-  }
-  .give--light {
-    background: #fff;
-    color: var(--crimson);
-  }
-  .give--light:hover {
-    background: rgba(255, 255, 255, 0.9);
   }
   .give--navy {
     background: var(--momentum-navy);
-    color: #fff;
   }
   .give--navy:hover {
     background: var(--momentum-navy-2);
-  }
-  .glyph {
-    margin-left: 10px;
   }
 </style>

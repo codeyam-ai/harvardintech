@@ -1,0 +1,243 @@
+---
+// Momentum Fund hero: a full-bleed event photo, the personalized headline, the
+// supporting line, and the giving CTA.
+//
+// PERSONALIZATION lives here rather than in the page so the headline element
+// and the script that fills it stay in one file. The site is statically built,
+// so the headline ships in its GENERIC form and is upgraded in the browser when
+// the visitor arrived from the email with `?name=`. Generic-first (rather than
+// blank) means the majority with no name in the link see no flash, and a
+// visitor with JS disabled still gets a complete headline.
+//
+// THE OPTIONAL VIDEO is a backdrop, not a player: muted, looping, controlless,
+// `aria-hidden`, with the headline and Give button unchanged on top of it. A
+// hero that became a player would push the campaign's one call to action below
+// the fold and put a sound control in front of it.
+//
+// `image` does not step aside when `video` is set. It stays as the section's
+// CSS background AND becomes the video's poster, which is what makes every
+// failure path land on the current page rather than a black rectangle: a video
+// that 404s, a browser that refuses to autoplay, and a visitor on
+// `prefers-reduced-motion` all reveal the photo, and none of those three needs
+// any JavaScript to do it.
+//
+// RESTORED (2026-11-29) from `e4233246^`, where it was deleted when the
+// Momentum Network became the page's opening frame. The board's fundraising
+// page doc struck that band's copy and asked for the group photo back, so the
+// photo hero opens /donate again. Two additions over the original: the subhead
+// may link one phrase with markdown (`([details](#fiscal-sponsorship))`), and a
+// smaller "Learn More" text link sits beside the giving button.
+import { initialHeadline as pickInitialHeadline } from '../../lib/personalize';
+import HeroActions from './HeroActions.astro';
+import HeroDonateForm from './HeroDonateForm.astro';
+import HeroPhotoPanel from './HeroPhotoPanel.astro';
+import InlineLinkText from './InlineLinkText.astro';
+
+interface Props {
+  /** The uppercase eyebrow above the headline, naming the campaign. */
+  kicker?: string;
+  /** Contains a `{name}` placeholder, filled client-side. */
+  headlineNamed: string;
+  headlineGeneric: string;
+  subhead?: string;
+  image?: string;
+  /** Optional moving backdrop — a path under `public/videos/`. Blank renders
+   *  today's photo hero. `image` remains its poster and its fallback. */
+  video?: string;
+  ctaLabel?: string;
+  /** The smaller text link beside the giving button. Needs both halves to
+   *  render — a label pointing nowhere is worse than no link. */
+  learnMoreLabel?: string;
+  learnMoreHref?: string;
+  donateUrl?: string;
+  email: string;
+  campaignName?: string;
+  /** Scenario hook: pin the personalized headline server-side so the state is
+   *  capturable in a screenshot (the live page fills it in the browser). */
+  previewName?: string;
+  /** Givebutter donation-form widget id. When set, the form sits beside the
+   *  copy (like apexforyouth.org/donate) and the photo moves to a full-width
+   *  band under the hero. The page passes it only when the Givebutter script
+   *  will load (`heroDonateFormId`). */
+  donateWidgetId?: string;
+}
+const {
+  kicker,
+  headlineNamed,
+  headlineGeneric,
+  subhead,
+  image,
+  video,
+  ctaLabel,
+  learnMoreLabel,
+  learnMoreHref,
+  donateUrl,
+  email,
+  campaignName,
+  previewName,
+  donateWidgetId,
+} = Astro.props as Props;
+
+const initialHeadline = pickInitialHeadline(headlineNamed, headlineGeneric, previewName);
+const withForm = Boolean(donateWidgetId?.trim());
+---
+
+<section class:list={['hero', { 'hero--form': withForm }]}>
+  {withForm ? null : <HeroPhotoPanel image={image} video={video} />}
+  <div class="wrap hero-in">
+    <div class="copy">
+    {kicker ? <p class="kick kick--light">{kicker}</p> : null}
+    <h1
+      class="headline"
+      data-named={headlineNamed}
+      data-generic={headlineGeneric}
+      data-preview={previewName ? 'true' : undefined}
+    >
+      {initialHeadline}
+    </h1>
+    {
+      subhead?.trim() ? (
+        <p class="sub">
+          <InlineLinkText text={subhead} />
+        </p>
+      ) : null
+    }
+    <HeroActions
+      ctaLabel={ctaLabel}
+      learnMoreLabel={learnMoreLabel}
+      learnMoreHref={learnMoreHref}
+      donateUrl={donateUrl}
+      email={email}
+      campaignName={campaignName}
+    />
+    </div>
+    {withForm ? <HeroDonateForm widgetId={donateWidgetId!.trim()} /> : null}
+  </div>
+</section>
+{withForm ? <HeroPhotoPanel image={image} video={video} variant="band" /> : null}
+
+<script>
+  // Upgrade the generic headline to the personalized one when the visitor
+  // arrived from the email campaign with `?name=`. `sanitizeFirstName` inside
+  // heroGreeting rejects anything that isn't plausibly a first name, and the
+  // value is written with textContent (never innerHTML), so a hostile `?name=`
+  // degrades to the generic headline instead of injecting markup.
+  import { heroGreeting, nameFromSearch } from '../../lib/personalize';
+
+  const el = document.querySelector<HTMLElement>('.headline[data-named]');
+  // `data-preview` means a scenario pinned the headline server-side; leave it.
+  if (el && el.dataset.preview !== 'true') {
+    el.textContent = heroGreeting(
+      el.dataset.named ?? '',
+      el.dataset.generic ?? '',
+      nameFromSearch(window.location.search),
+    );
+  }
+</script>
+
+<style>
+  /* WIDE (above 1100px): copy on the navy field on the left, the photo filling
+     the right ~55% of the band. The two only meet inside the photo's fade, so
+     no face sits under a word. No side padding: the copy sits in the site's
+     `.wrap` column, so its left edge matches every band below it. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--momentum-navy);
+    /* A faint warm light from the lower left — the goal meter band's gold glow —
+       so the copy sits on a lit field rather than a flat navy slab. */
+    background-image: radial-gradient(
+      ellipse 70% 90% at 0% 100%,
+      rgba(246, 199, 104, 0.14),
+      transparent 65%
+    );
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 96px 0;
+  }
+  /* The photo panel's own layout (absolute on the right, stacked when narrow)
+     lives in HeroPhotoPanel. */
+  /* `.wrap` supplies the width, centring and responsive gutters; the copy is
+     capped so it ends before the photo's faces begin. */
+  .hero-in {
+    position: relative;
+    width: 100%;
+    z-index: 2;
+  }
+  .hero-in > * {
+    max-width: 540px;
+  }
+  .hero-in .kick {
+    margin: 0 0 18px;
+  }
+  /* The campaign design's serif headline, at its scale. Departs from the
+     homepage hero's 800-weight sans deliberately — this page's whole type
+     register is the serif sentence-heading. */
+  .headline {
+    font-family: var(--font-title);
+    /* A SOFTER face than the 700 / -0.03em cut this band launched with: the
+       same brand serif at its 600 weight, with looser tracking and a touch more
+       leading, so the invitation reads warm rather than shouted. */
+    font-size: clamp(40px, 4.6vw, 62px);
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    line-height: 1.08;
+    color: #fff;
+    margin: 0 0 22px;
+  }
+  .sub {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 58ch;
+    margin: 0 0 34px;
+  }
+  /* `:global` because InlineLinkText renders the link, out of this file's
+     scope. */
+  .sub :global(a) {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* NARROWER (tablet and phone): there is no room beside the copy, so the
+     photo stacks ABOVE it at full width, fading into the navy at its foot, and
+     the copy runs beneath on plain navy — still never over a face. */
+  @media (max-width: 1100px) {
+    .hero {
+      display: block;
+      min-height: 0;
+      padding: 0 0 56px;
+    }
+    .hero-in {
+      padding-top: 28px;
+    }
+    .hero-in > * {
+      max-width: 680px;
+    }
+  }
+
+  /* WITH THE DONATION FORM (apexforyouth.org/donate's arrangement): copy on the
+     left, Givebutter's form card on the right, both on the navy field; the
+     photo has moved to a full-width band under the hero. Narrower, the form
+     stacks under the copy. */
+  .hero--form .hero-in {
+    display: grid;
+    grid-template-columns: minmax(0, 540px) minmax(300px, 440px);
+    justify-content: space-between;
+    align-items: center;
+    gap: 48px;
+  }
+  @media (max-width: 1100px) {
+    .hero.hero--form {
+      padding: 48px 0 56px;
+    }
+    .hero--form .hero-in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      padding-top: 0;
+    }
+  }
+</style>

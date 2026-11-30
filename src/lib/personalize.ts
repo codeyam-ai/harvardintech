@@ -68,6 +68,22 @@ export function heroGreeting(
   return named.replace(/\{name\}/g, name);
 }
 
+/**
+ * The headline the hero SHIPS with, before any script runs. Generic, unless a
+ * scenario pinned `previewName` server-side so the personalized state can be
+ * captured in a screenshot (the live page fills the name in the browser).
+ * A `named` template with no `{name}` placeholder falls back to generic too.
+ */
+export function initialHeadline(
+  named: string,
+  generic: string,
+  previewName?: string,
+): string {
+  return previewName && named.includes('{name}')
+    ? named.replace(/\{name\}/g, previewName)
+    : generic;
+}
+
 /** Pull the `name` parameter out of a full URL or a bare query string. */
 export function nameFromSearch(search: string | null | undefined): string | null {
   if (typeof search !== 'string' || search.length === 0) return null;

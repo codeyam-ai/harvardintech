@@ -68,9 +68,11 @@ export const SECTION_LAYOUTS = ['image-left', 'image-right', 'text-only', 'colum
 export type SectionLayout = (typeof SECTION_LAYOUTS)[number];
 
 /** The layouts a `pillars` section can use. `list` stacks the cards as
- *  full-width rows with the ordinal in its own column; absent keeps the
+ *  full-width text rows with the ordinal in its own column; `rows` stacks them
+ *  as full-width rows with the copy on the left and the card's photos beside
+ *  it on the right (the "what your gift powers" band); absent keeps the
  *  three-across bordered grid the band has always drawn. */
-export const PILLAR_LAYOUTS = ['list'] as const;
+export const PILLAR_LAYOUTS = ['list', 'rows'] as const;
 
 /**
  * Every value the CMS's Layout dropdown offers, across every kind that reads

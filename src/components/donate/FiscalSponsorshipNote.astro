@@ -1,0 +1,79 @@
+---
+// The fiscal-sponsorship note that closes the Momentum Fund page: who the
+// sponsor is, that gifts are tax-deductible, and who to contact about a
+// donor-advised fund.
+//
+// Part of the page's FIXED FRAME, after the closing ask — the board placed it
+// "at the end of the page centered below the last CTA". It carries
+// `id="fiscal-sponsorship"` because the hero's "(details)" link jumps here, which
+// is how the note is also reachable from the top of the page.
+//
+// The body may link a phrase with markdown (`[contact us](mailto:…)`), rendered
+// as text segments rather than HTML so the CMS field never accepts markup.
+import { splitParagraphs } from '../../lib/campaignCopy';
+import InlineLinkText from './InlineLinkText.astro';
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+const { title, body } = Astro.props as Props;
+
+const paragraphs = splitParagraphs(body);
+---
+
+{
+  title || paragraphs.length > 0 ? (
+    <section class="fiscal" id="fiscal-sponsorship">
+      <div class="inner">
+        {title ? <h2>{title}</h2> : null}
+        {paragraphs.map((paragraph) => (
+          <p>
+            <InlineLinkText text={paragraph} />
+          </p>
+        ))}
+      </div>
+    </section>
+  ) : null
+}
+
+<style>
+  .fiscal {
+    background: var(--paper-2);
+    border-top: 1px solid var(--line);
+    padding: 56px 24px 64px;
+    text-align: center;
+    /* The hero's "(details)" link lands here; leave room for the sticky header
+       so the heading is not hidden under it. */
+    scroll-margin-top: 96px;
+  }
+  .inner {
+    max-width: 68ch;
+    margin: 0 auto;
+  }
+  h2 {
+    font-family: var(--font-title);
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--momentum-navy);
+    margin: 0 0 14px;
+  }
+  p {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    margin: 0 0 12px;
+  }
+  p:last-child {
+    margin-bottom: 0;
+  }
+  /* `:global` because the links are rendered by InlineLinkText, which scoped
+     styles from this file do not reach. */
+  p :global(a) {
+    color: var(--crimson);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

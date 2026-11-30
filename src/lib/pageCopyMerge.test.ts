@@ -362,10 +362,15 @@ describe('mergeDonateFrame', () => {
       'ctaTitle',
       'donorTiers',
       'donorsEmptyMessage',
+      'fiscalSponsorshipBody',
+      'fiscalSponsorshipTitle',
+      'heroCtaLabel',
+      'heroDonateWidgetId',
       'heroHeadlineGeneric',
       'heroHeadlineNamed',
       'heroImage',
       'heroKicker',
+      'heroLearnMoreLabel',
       'heroSubhead',
       'heroVideo',
       'networkCountLabel',
@@ -539,6 +544,18 @@ describe('mergeDonateFrame', () => {
   it('clears the video when the editor empties the box', () => {
     expect(mergeDonateFrame(DONATE, { heroVideo: '' }).heroVideo).toBeUndefined();
     expect(mergeDonateFrame(DONATE, { heroVideo: '   ' }).heroVideo).toBeUndefined();
+  });
+
+  // The hero donation form id the editor pasted from Givebutter reaches the page.
+  it('takes the hero donation form id the editor pasted', () => {
+    expect(mergeDonateFrame(DONATE, { heroDonateWidgetId: 'abc123' }).heroDonateWidgetId).toBe('abc123');
+  });
+
+  // Like the video, emptying the box removes the form — no JSON value comes back.
+  it('clears the hero donation form when the editor empties the box', () => {
+    expect(mergeDonateFrame(DONATE, { heroDonateWidgetId: '' }).heroDonateWidgetId).toBeUndefined();
+    expect(mergeDonateFrame(DONATE, { heroDonateWidgetId: '  ' }).heroDonateWidgetId).toBeUndefined();
+    expect(mergeDonateFrame(DONATE, { ctaTitle: 'Give' }).heroDonateWidgetId).toBeUndefined();
   });
 
   // The production state: no video has ever been set. The key is present and

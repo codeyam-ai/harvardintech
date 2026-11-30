@@ -1,0 +1,38 @@
+---
+import Component from "../../../../src/components/donate/MomentumHero.astro";
+import { scenarios, captureWidth } from "../../../../.codeyam/isolation-props/MomentumHero.ts";
+import "../../../../src/styles/tokens.css";
+import type { ComponentProps } from "astro/types";
+
+// GENERATED isolation page for MomentumHero — do not edit, and do not commit it.
+// The scenario data lives in `.codeyam/isolation-props/MomentumHero.ts`; edit that file instead. This page
+// is rebuilt from it by `codeyam-editor editor isolate --all`.
+//
+// One page is prerendered per scenario key: `Default` at
+// /isolated-components/MomentumHero, every other key at
+// /isolated-components/MomentumHero/<Scenario>.
+export function getStaticPaths() {
+  return Object.keys(scenarios).map((name) => ({
+    params: { state: name === "Default" ? undefined : name },
+    props: { name },
+  }));
+}
+
+const { name } = Astro.props;
+// The props module is loosely typed; every entry supplies the required props.
+const props = (scenarios[name] ?? scenarios.Default) as ComponentProps<typeof Component>;
+const widthStyle = captureWidth === undefined ? "" : `width: 100%; max-width: ${captureWidth}px;`;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated: MomentumHero — {name}</title>
+  </head>
+  <body style="margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div id="codeyam-capture" style={`padding: var(--space-lg); ${widthStyle}`}>
+      <Component {...props} />
+    </div>
+  </body>
+</html>

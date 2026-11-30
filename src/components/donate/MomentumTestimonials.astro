@@ -31,9 +31,11 @@ const quotes = sortByOrder(testimonials);
 {
   quotes.length > 0 ? (
     <section class="quotes">
-      <div class="inner">
+      <div class="wrap">
         <div class="head">
-          {kicker ? <p class="kick kick--teal">{kicker}</p> : null}
+          {/* Default crimson, not `kick--teal`: teal on this pale aqua band
+              measured 2.8:1, under the 4.5:1 floor for 12px text. */}
+          {kicker ? <p class="kick">{kicker}</p> : null}
           <h2>{title}</h2>
           {/* The lede, written in the section entry's markdown body. Slotted
               rather than a prop because it is prose an editor formats. */}
@@ -66,12 +68,9 @@ const quotes = sortByOrder(testimonials);
 <style>
   .quotes {
     background: var(--momentum-aqua);
-    padding: 86px 24px;
+    padding: 86px 0;
   }
-  .inner {
-    max-width: 1120px;
-    margin: 0 auto;
-  }
+  /* Width, centring and gutters come from `.wrap`, the site's content column. */
   .head {
     margin-bottom: 56px;
     max-width: 760px;

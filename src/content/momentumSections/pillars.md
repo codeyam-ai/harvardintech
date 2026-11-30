@@ -1,8 +1,9 @@
 ---
 kind: pillars
 kicker: What your gift powers
-title: Three ways support moves the Harvard Alumni in Tech community forward.
-order: 7
+title: Three ways your support moves the Harvard Alumni in Tech community forward.
+layout: rows
+order: 8
 ---
 
 The "what your gift powers" cards. Their titles, copy, and links are edited in

@@ -26,8 +26,9 @@ import MomentumNarrative from './donate/MomentumNarrative.astro';
 import MomentumMission from './donate/MomentumMission.astro';
 import GiftPillars from './donate/GiftPillars.astro';
 import MomentumTestimonials from './donate/MomentumTestimonials.astro';
-import MomentumNetwork from './donate/MomentumNetwork.astro';
+import MomentumHero from './donate/MomentumHero.astro';
 import MomentumClose from './donate/MomentumClose.astro';
+import FiscalSponsorshipNote from './donate/FiscalSponsorshipNote.astro';
 import type { TestimonialLike } from './donate/MomentumTestimonials.astro';
 import ComingSoon from './ComingSoon.astro';
 import { SECTION_LABELS, sectionHeading, sectionKicker, tintedFlags, type SectionKind, type SectionLike } from '../lib/momentumSections';
@@ -70,35 +71,25 @@ const {
   testimonials = [],
   donors = [],
   email = 'ben@harvardintech.com',
-  // Read again: the network band is the hero now, and it carries the `?name=`
-  // greeting the photo hero used to. A scenario pins the name here because a
-  // static build has none — the value arrives in the browser, from the URL.
+  // A scenario pins the name here because a static build has none — the value
+  // arrives in the browser, from the URL.
   previewName,
 } = Astro.props as Props;
 
-// The Momentum Network is the page's HERO now — it opens /donate in place of
-// the photo hero, at the team's explicit direction.
+// The PHOTO HERO opens /donate again (2026-11-29). The board's fundraising page
+// doc struck every line of the Momentum Network band's copy and chose the group
+// photo with "Help Us Build the Next Chapter" in its place. With no donors yet
+// the network was an empty grid, so it leaves the page for now:
 //
-// Two consequences, both deliberate:
-//
-// - The `donors` entry is pulled OUT of the reorderable flow and rendered in the
-//   fixed frame instead. Order and Draft therefore no longer move or hide it,
-//   the same contract the hero and the closing ask already had, and for the same
-//   stated reason: a page whose hero can be dragged to the bottom is a page an
-//   editor can break. Its Kicker and Heading still drive the band, so the copy
-//   stays editable — only the position is now fixed. `momentumSections/donors.md`
-//   says so in the editor's own words.
-// - `MomentumHero` is no longer rendered here. The component and its three
-//   isolated-component scenarios are untouched and still pass; it is this PAGE
-//   that stopped using it. The `?name=` greeting it carried was NOT dropped
-//   with it: `heroHeadlineNamed` now feeds the network band, which renders it
-//   as an additive line above its own headline rather than swapping the
-//   headline out, so a subscriber arriving from the campaign email is still
-//   greeted by name over the grid. See `MomentumNetwork`'s greeting note.
-//   Still inert, and still wanting removal or relabelling in Page settings:
-//   `heroSubhead`, `heroImage` and `heroVideo`. Leaving an editor a field that
-//   changes nothing is its own bug, and those three are NOT fixed here.
-const heroSection = sections.find((section) => section.kind === 'donors');
+// - `donors` stays filtered OUT of the reorderable flow, so the band renders
+//   nowhere. `MomentumNetwork.astro` and `momentumSections/donors.md` stay in
+//   the tree, so bringing it back once donors exist is a placement decision,
+//   not a rebuild.
+// - The hero is a FIXED frame, like the closing ask: a page whose hero could be
+//   dragged to the bottom is a page an editor can break. Its words are Page
+//   settings fields (`heroHeadline*`, `heroSubhead`, `heroImage`, `heroCtaLabel`,
+//   `heroLearnMoreLabel`), and it carries the `?name=` greeting from the
+//   campaign email by swapping its headline for `heroHeadlineNamed`.
 const flowSections = sections.filter((section) => section.kind !== 'donors');
 
 // Which sections sit on the tinted band — computed up front from the whole
@@ -107,28 +98,23 @@ const flowSections = sections.filter((section) => section.kind !== 'donors');
 const tinted = tintedFlags(flowSections);
 ---
 
-{/* The hero. Rendered unconditionally — an absent or drafted `donors` entry
-    leaves the page with no opening frame at all, which is worse than showing
-    the band with its defaults, so the entry supplies COPY here rather than
-    deciding existence. */}
-<MomentumNetwork
-  kicker={heroSection ? sectionKicker(heroSection) : undefined}
-  title={heroSection ? sectionHeading(heroSection, copy.donorsTitle) : copy.donorsTitle}
-  networkTitle={copy.networkTitle}
-  tagline={copy.networkTagline}
-  searchTitle={copy.networkSearchTitle}
-  countLabel={copy.networkCountLabel}
-  railCtaLabel={copy.networkCtaLabel}
-  emptyMessage={copy.donorsEmptyMessage}
-  donors={donors}
-  tiers={copy.donorTiers ?? []}
-  ctaLabel={copy.ctaLabel}
+{/* The hero. Rendered unconditionally — the opening frame is not content an
+    editor can remove, only reword. "Learn More" jumps to the mission band. */}
+<MomentumHero
+  kicker={copy.heroKicker}
+  headlineNamed={copy.heroHeadlineNamed}
+  headlineGeneric={copy.heroHeadlineGeneric}
+  subhead={copy.heroSubhead}
+  image={copy.heroImage}
+  video={copy.heroVideo}
+  ctaLabel={copy.heroCtaLabel ?? copy.ctaLabel}
+  learnMoreLabel={copy.heroLearnMoreLabel}
+  learnMoreHref="#mission"
   donateUrl={copy.donateUrl}
   email={email}
   campaignName={copy.campaignName}
-  shareTemplate={copy.shareMessage}
-  greetingNamed={copy.heroHeadlineNamed}
   previewName={previewName}
+  donateWidgetId={copy.heroDonateWidgetId}
 />
 
 {
@@ -157,6 +143,10 @@ const tinted = tintedFlags(flowSections);
             layout={section.layout}
             image={section.image}
             tinted={tinted[index]}
+            ctaLabel={section.ctaLabel}
+            donateUrl={copy.donateUrl}
+            email={email}
+            campaignName={copy.campaignName}
           >
             {Body ? <Body /> : null}
           </MomentumNarrative>
@@ -165,7 +155,11 @@ const tinted = tintedFlags(flowSections);
       // heading, and body — so it takes no `donatePage.json` fallback.
       case 'mission':
         return (
-          <MomentumMission kicker={sectionKicker(section)} title={sectionHeading(section)}>
+          <MomentumMission
+            id="mission"
+            kicker={sectionKicker(section)}
+            title={sectionHeading(section)}
+          >
             {Body ? <Body /> : null}
           </MomentumMission>
         );
@@ -207,6 +201,7 @@ const tinted = tintedFlags(flowSections);
             pillars={cardsInGroup(copy.pillars ?? [], section.group)}
             layout={section.layout}
             ctaLabel={section.ctaLabel}
+            ctaOnlyWhenOpen
             donateUrl={copy.donateUrl}
             email={email}
             campaignName={copy.campaignName}
@@ -222,9 +217,9 @@ const tinted = tintedFlags(flowSections);
             {Body ? <Body /> : null}
           </MomentumTestimonials>
         );
-      // No `case 'donors'`: `flowSections` filters that kind out, because the
-      // network is the hero above and rendering it here too would draw the band
-      // twice. The filter is the single place that decides this.
+      // No `case 'donors'`: `flowSections` filters that kind out, so the network
+      // band renders nowhere until donors exist and it is placed again. The
+      // filter is the single place that decides this.
       case 'stats':
         return <MomentumStats stats={copy.stats} />;
       // Unreachable in practice — `orderedSections` drops unknown kinds before
@@ -247,3 +242,5 @@ const tinted = tintedFlags(flowSections);
   email={email}
   campaignName={copy.campaignName}
 />
+
+<FiscalSponsorshipNote title={copy.fiscalSponsorshipTitle} body={copy.fiscalSponsorshipBody} />

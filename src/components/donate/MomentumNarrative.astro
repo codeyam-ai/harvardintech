@@ -13,8 +13,15 @@
 // `MomentumStory` and `MomentumWhy` had, now reachable from the CMS editor.
 import { altFor } from '../../lib/media';
 import { resolveLayout } from '../../lib/momentumSections';
+import NarrativeCta from './NarrativeCta.astro';
 
 interface Props {
+  /** Renders a giving button under the prose. Blank renders none — the same
+   *  opt-in `pillars` bands use, so only the bands that ask for one get one. */
+  ctaLabel?: string;
+  donateUrl?: string;
+  email?: string;
+  campaignName?: string;
   kicker?: string;
   title?: string;
   /** `image-left` | `image-right` | `text-only` | `columns`; anything else
@@ -25,7 +32,17 @@ interface Props {
    *  section broke up the page. Alternated by the page, not by the editor. */
   tinted?: boolean;
 }
-const { kicker, title, layout, image, tinted = false } = Astro.props as Props;
+const {
+  kicker,
+  title,
+  layout,
+  image,
+  tinted = false,
+  ctaLabel,
+  donateUrl,
+  email,
+  campaignName,
+} = Astro.props as Props;
 
 // A two-column PHOTO layout with no photo would render a blank column, so an
 // absent image falls back to full-width prose regardless of what the editor
@@ -37,7 +54,7 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
 ---
 
 <section class:list={['narrative', { tinted }]}>
-  <div class:list={['inner', mode]}>
+  <div class:list={['wrap', 'inner', mode]}>
     {
       mode !== 'text-only' && mode !== 'columns' && image ? (
         <div class="figure">
@@ -58,22 +75,23 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
       <div class="body">
         <slot />
       </div>
+      <NarrativeCta ctaLabel={ctaLabel} donateUrl={donateUrl} email={email} campaignName={campaignName} />
     </div>
   </div>
 </section>
 
 <style>
   .narrative {
-    padding: 76px 24px;
+    padding: 80px 0;
   }
   .tinted {
     background: var(--paper-2);
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
+  /* Width, centring and gutters come from `.wrap` (tokens.css), the site's one
+     content column, so this band's left edge matches every other band. */
   .inner {
-    max-width: 1120px;
-    margin: 0 auto;
     display: grid;
     gap: 56px;
     /* Stretch, not center. These sections run long — "Why Support Harvard in
@@ -83,9 +101,13 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
        editor writes. */
     align-items: stretch;
   }
+  /* Text-only keeps the column's LEFT edge and caps the reading measure,
+     rather than centring a narrow block that starts somewhere of its own. */
   .inner.text-only {
-    max-width: 68ch;
     grid-template-columns: 1fr;
+  }
+  .inner.text-only .prose {
+    max-width: var(--text-width);
   }
   /* `columns` runs the FULL band width — the prose is what splits in two, not
      the grid — so it deliberately does not take text-only's reading-width cap. */
@@ -150,7 +172,7 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
   /* The markdown body arrives through the slot, so its elements are styled by
      descendant selectors rather than by class. `is:global` is required — scoped
      styles do not reach slotted content. */
-  .prose :global(p) {
+  .body :global(p) {
     font-family: var(--font-serif);
     font-size: 17px;
     line-height: 1.65;
@@ -162,27 +184,27 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
      `:first-of-type`: a section that opens with a `###` subhead is a list of
      titled blocks, where enlarging the first block's first paragraph would read
      as a mistake rather than as a lede. */
-  .prose :global(p:first-child) {
+  .body :global(p:first-child) {
     font-size: 21px;
     line-height: 1.6;
     margin-bottom: 32px;
   }
-  .prose :global(p:last-child) {
+  .body :global(p:last-child) {
     margin-bottom: 0;
   }
-  .prose :global(h3) {
+  .body :global(h3) {
     font-size: 20px;
     font-weight: 800;
     letter-spacing: -0.01em;
     margin: 36px 0 14px;
   }
-  .prose :global(h3:first-child) {
+  .body :global(h3:first-child) {
     margin-top: 0;
   }
   /* The campaign design's pull quote: a white card standing off the band rather
      than an inline rule in the text flow. It sits well below the prose because
      in `columns` it spans both columns and closes the band. */
-  .prose :global(blockquote) {
+  .body :global(blockquote) {
     font-family: var(--font-serif);
     font-size: clamp(20px, 2.2vw, 26px);
     line-height: 1.4;
@@ -192,7 +214,7 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
     padding: 28px 32px;
     margin: 48px 0 0;
   }
-  .prose :global(blockquote p) {
+  .body :global(blockquote p) {
     font-size: inherit;
     line-height: inherit;
     color: inherit;
@@ -203,7 +225,7 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
      on a phone, where "left" and "right" have no meaning. */
   @media (max-width: 900px) {
     .narrative {
-      padding: 56px 24px;
+      padding: 56px 0;
     }
     .inner.image-left,
     .inner.image-right {

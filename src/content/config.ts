@@ -654,6 +654,14 @@ const pillars = defineCollection({
     // formatter onto values that are really editorial copy. The grid layout
     // ignores it, so adding one to an ungrouped card changes nothing.
     amount: z.string().optional(),
+    // Up to three photos under the card's copy, in the arrangement the board's
+    // fundraising doc used as its reference (one wide frame over two smaller
+    // ones), with `photoCaption` centred beneath. Objects with an `image` key,
+    // matching the chapters `photos` list, so the CMS renders it as an image
+    // list. The `list` layout ignores both fields; no photos renders the card
+    // exactly as it was.
+    photos: z.array(z.object({ image: z.string() })).optional(),
+    photoCaption: z.string().optional(),
     // Which band this card belongs to. See `accomplishments` above and
     // `src/lib/sectionGroups.ts` for the matching rule.
     group: z.string().optional(),
@@ -695,8 +703,18 @@ const pageCopy = defineCollection({
     // frame's counterpart to a section's `kicker` — the hero is deliberately not
     // a section, so it needs its own field rather than borrowing one.
     heroKicker: z.string().optional(),
+    // May link one phrase with markdown — `([details](#fiscal-sponsorship))` —
+    // rendered as text segments, never as HTML.
     heroSubhead: z.string().optional(),
     heroImage: z.string().optional(),
+    // The hero's big giving button (falls back to `ctaLabel`) and the smaller
+    // "Learn More" text link beside it, which jumps to the mission band.
+    heroCtaLabel: z.string().optional(),
+    heroLearnMoreLabel: z.string().optional(),
+    // The note after the closing ask, and the target of the hero's "(details)"
+    // link. The body may link a phrase with markdown, like `heroSubhead`.
+    fiscalSponsorshipTitle: z.string().optional(),
+    fiscalSponsorshipBody: z.string().optional(),
     // The hero's optional MOVING backdrop: a path like `/videos/momentum.mp4`
     // for a file committed under `public/videos/`. Blank leaves the hero exactly
     // as `heroImage` renders it today.
@@ -707,6 +725,10 @@ const pageCopy = defineCollection({
     // a visitor on `prefers-reduced-motion`) degrade to the current page instead
     // of a black rectangle, with no JavaScript on any of those paths.
     heroVideo: z.string().optional(),
+    // Givebutter donation-form widget id for the hero (the board doc asked for
+    // a donate widget at the top, like apexforyouth.org/donate). Blank, or no
+    // Givebutter account id in Site settings, leaves the hero as it is.
+    heroDonateWidgetId: z.string().optional(),
     // The closing ask at the bottom of the page.
     ctaKicker: z.string().optional(),
     ctaTitle: z.string().optional(),

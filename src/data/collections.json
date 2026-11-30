@@ -886,13 +886,14 @@
           "label": "Layout",
           "type": "select",
           "optional": true,
-          "hint": "Narrative sections: where the photo sits — choose “columns” to set the text in two newspaper-style columns with no photo at all, or leave as none to run the text full width. Gift pillar sections: choose “list” to stack the cards as full-width numbered rows instead of the three-across grid; leave as none for the grid. A value that does not apply to the section's type is ignored.",
+          "hint": "Narrative sections: where the photo sits — choose “columns” to set the text in two newspaper-style columns with no photo at all, or leave as none to run the text full width. Gift pillar sections: choose “list” to stack the cards as full-width numbered rows of text, or “rows” for full-width rows with each card's photos beside its text, instead of the three-across grid; leave as none for the grid. A value that does not apply to the section's type is ignored.",
           "options": [
             "image-left",
             "image-right",
             "text-only",
             "columns",
-            "list"
+            "list",
+            "rows"
           ]
         },
         {
@@ -949,7 +950,7 @@
           "label": "Giving button under this band",
           "type": "text",
           "optional": true,
-          "hint": "Gift pillar sections only. The wording of a giving button shown beneath this band \u2014 for example \"Become a Founding Supporter\". Blank shows no button, which is how every band reads unless it asks for one: a page with a CTA after every section reads as nagging rather than inviting."
+          "hint": "Gift pillar and narrative sections. The wording of a giving button shown beneath this band \u2014 for example \"Donate Now\". Blank shows no button, which is how every band reads unless it asks for one: a page with a CTA after every section reads as nagging rather than inviting."
         },
         {
           "name": "order",
@@ -1201,6 +1202,27 @@
           "hint": "What this line costs, printed under the description — “$5,000”, “$12,000 / year”, “Funded”. Free text, so ranges and annual figures are fine. It only shows on a band whose Layout is “list”; the three-across grid ignores it. Leave blank to print nothing."
         },
         {
+          "name": "photos",
+          "label": "Photos",
+          "type": "list",
+          "optional": true,
+          "hint": "Up to three photos under the card's text: the first runs wide, the next two sit side by side beneath it. Extra photos are ignored. Leave empty for a card with no pictures. Only the three-across grid shows them; a “list” band ignores them.",
+          "fields": [
+            {
+              "name": "image",
+              "label": "Photo",
+              "type": "image"
+            }
+          ]
+        },
+        {
+          "name": "photoCaption",
+          "label": "Photo caption",
+          "type": "text",
+          "optional": true,
+          "hint": "A short line centered under the photos. Shows only when the card has photos."
+        },
+        {
           "name": "group",
           "label": "Group",
           "type": "text",
@@ -1260,21 +1282,56 @@
           "label": "Hero text",
           "type": "textarea",
           "optional": true,
-          "hint": "The line under the headline."
+          "hint": "The line under the headline. To link a phrase, write it as [phrase](link) — for example ([details](#fiscal-sponsorship)) jumps to the fiscal sponsorship note at the bottom of the page."
         },
         {
           "name": "heroImage",
           "label": "Hero image",
           "type": "image",
           "optional": true,
-          "hint": "Full-bleed photo behind the headline."
+          "hint": "The photo beside the headline (above it on a phone)."
         },
         {
           "name": "heroVideo",
           "label": "Hero video",
           "type": "text",
           "optional": true,
-          "hint": "Optional moving backdrop. Paste a path like /videos/momentum.mp4 for a video file committed under public/videos/. It plays silently on a loop with no controls, the hero image above is used as its first frame and as the fallback if it cannot play, and clearing this box brings the photo back. Keep it to a few megabytes \u2014 every visitor downloads it."
+          "hint": "Optional moving backdrop. Paste a path like /videos/momentum.mp4 for a video file committed under public/videos/. It plays silently on a loop with no controls, the hero image above is used as its first frame and as the fallback if it cannot play, and clearing this box brings the photo back. Keep it to a few megabytes — every visitor downloads it."
+        },
+        {
+          "name": "heroCtaLabel",
+          "label": "Hero button label",
+          "type": "text",
+          "optional": true,
+          "hint": "The big giving button in the hero. Blank uses the Give button label below."
+        },
+        {
+          "name": "heroLearnMoreLabel",
+          "label": "Hero “Learn More” link",
+          "type": "text",
+          "optional": true,
+          "hint": "The smaller text link beside the hero button. It jumps down to Our mission. Blank hides it."
+        },
+        {
+          "name": "heroDonateWidgetId",
+          "label": "Hero donation form ID",
+          "type": "text",
+          "optional": true,
+          "hint": "Shows a Givebutter donation form beside the hero headline, so a visitor can give without leaving the page. Paste the id= value from Givebutter (Dashboard → your campaign → Sharing → Widgets → Form → Embed). Needs the Givebutter account ID in Site settings too. Blank shows no form, and the hero looks as it does today."
+        },
+        {
+          "name": "fiscalSponsorshipTitle",
+          "label": "Fiscal sponsorship heading",
+          "type": "text",
+          "optional": true,
+          "hint": "The heading of the note at the very bottom of the page, below the closing ask. The hero's “(details)” link jumps here."
+        },
+        {
+          "name": "fiscalSponsorshipBody",
+          "label": "Fiscal sponsorship text",
+          "type": "textarea",
+          "optional": true,
+          "hint": "Who the fiscal sponsor is and how gifts are tax-deductible. To link a phrase, write it as [phrase](link) — for example [contact us](mailto:donations@harvardintech.com)."
         },
         {
           "name": "ctaKicker",

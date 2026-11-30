@@ -44,4 +44,14 @@ const { calendarUrl } = Astro.props as Props;
     margin-left: 0.5em;
     white-space: nowrap;
   }
+  /* The link's one unbroken line is ~339px of mono caps — wider than a 320px
+     phone, which gave /events a sideways scroll on the smallest screens. There
+     it may wrap, and drops the indent it only needs when it follows the
+     sentence on the same line. */
+  @media (max-width: 400px) {
+    a {
+      white-space: normal;
+      margin-left: 0;
+    }
+  }
 </style>

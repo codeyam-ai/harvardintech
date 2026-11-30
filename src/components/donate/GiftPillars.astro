@@ -3,6 +3,7 @@
 import GiftPillarCard from './GiftPillarCard.astro';
 import GiveButton from './GiveButton.astro';
 import { giftOrdinal } from '../../lib/momentumSections';
+import { showGiveCta } from '../../lib/giving';
 import type { DonatePageCopy } from '../../lib/site';
 
 type Pillar = NonNullable<DonatePageCopy['pillars']>[number];
@@ -31,6 +32,9 @@ interface Props {
    *  or the enquiry email. Without it the button resolves to `/give` — which on
    *  /give itself is a link to the page you are already reading. */
   checkout?: boolean;
+  /** Set on /donate: render the CTA only while giving is OPEN, because the
+   *  page's hero and closing ask already carry the closed-campaign note. */
+  ctaOnlyWhenOpen?: boolean;
 }
 const {
   kicker,
@@ -42,15 +46,22 @@ const {
   email = 'ben@harvardintech.com',
   campaignName,
   checkout = false,
+  ctaOnlyWhenOpen = false,
 } = Astro.props as Props;
 
-const isList = layout?.trim().toLowerCase() === 'list';
+const layoutKey = layout?.trim().toLowerCase();
+const isList = layoutKey === 'list';
+// `rows`: the cards stacked as full-width horizontal rows, copy left and
+// photos right, so each card's photo set has room to read. Same card, same
+// numbering as the grid — only the card's orientation changes.
+const isRows = layoutKey === 'rows';
+const showCta = showGiveCta(ctaLabel, donateUrl, ctaOnlyWhenOpen);
 ---
 
 {
   pillars.length > 0 ? (
     <section class="pillars">
-      <div class="inner">
+      <div class="wrap">
         <div class="head">
           {kicker ? <p class="kick">{kicker}</p> : null}
           <h2>{title}</h2>
@@ -81,14 +92,17 @@ const isList = layout?.trim().toLowerCase() === 'list';
             ))}
           </ol>
         ) : (
-          <div class="grid">
+          <div class:list={['grid', { 'grid--rows': isRows }]}>
             {pillars.map((p, index) => (
               <GiftPillarCard
+                horizontal={isRows}
                 number={giftOrdinal(index)}
                 title={p.title}
                 body={p.body}
                 linkLabel={p.linkLabel}
                 linkUrl={p.linkUrl}
+                photos={p.photos}
+                photoCaption={p.photoCaption}
               />
             ))}
           </div>
@@ -98,7 +112,7 @@ const isList = layout?.trim().toLowerCase() === 'list';
             does my money go" — the ask only earns its place once that has been
             read, which is why this sits below the rows rather than beside the
             heading. */}
-        {ctaLabel ? (
+        {showCta ? (
           <div class="cta">
             <GiveButton
               label={ctaLabel}
@@ -117,12 +131,10 @@ const isList = layout?.trim().toLowerCase() === 'list';
 <style>
   .pillars {
     background: var(--momentum-cream);
-    padding: 86px 24px;
+    padding: 86px 0;
   }
-  .inner {
-    max-width: 1180px;
-    margin: 0 auto;
-  }
+  /* Width, centring and gutters come from `.wrap` — the site's one content
+     column — so this band lines up with every band around it. */
   .head {
     margin-bottom: 48px;
     max-width: 860px;
@@ -250,10 +262,18 @@ const isList = layout?.trim().toLowerCase() === 'list';
   }
   @media (max-width: 560px) {
     .pillars {
-      padding: 60px 24px;
+      padding: 60px 0;
     }
     .grid {
       grid-template-columns: 1fr;
     }
+  }
+  /* `rows`: one card per row at every width — the card itself switches
+     between side-by-side and stacked (GiftPillarCard's `horizontal`). */
+  .grid.grid--rows {
+    grid-template-columns: 1fr;
+  }
+  .grid.grid--rows > :global(:last-child:nth-child(odd)) {
+    grid-column: auto;
   }
 </style>

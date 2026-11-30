@@ -1,21 +1,22 @@
 ---
 kind: goal-meter
 kicker: Launching soon
-title: 'Our 2026 goal: raise $10,000.'
+title: 'Our 2026 goal: raise $25,000'
 linkLabel: View the campaign
 linkUrl: ''
-raised: '$0'
-goal: '$10,000'
-percent: 0
-order: 5
+raised: '$1,636'
+goal: '$25,000'
+percent: 6.5
+order: 6
 ---
 
 The fundraising progress band, and the one place on this page carrying figures
 somebody has to maintain by hand.
 
-THE NUMBERS BELOW ARE REAL AS OF 2026-09-14: the campaign has not launched, so
-$0 has been raised against a 2026 goal of $10,000, and the bar is drawn at 0%.
-They replaced placeholder figures ($20 of $100,000) that were never true.
+THE NUMBERS BELOW ARE AS OF 2026-11-29, taken from the board's "HIT Fundraising
+Page" doc: $1,636 raised against a 2026 goal of $25,000, with the bar drawn at
+6.5%. The goal moved from $10,000 to $25,000 in that doc. CONFIRM $1,636 IS
+CURRENT before the page is relisted.
 Keep them true or clear all three — an empty band is honest, a wrong one is not.
 
 There are two ways this band can draw itself, and they never both apply:

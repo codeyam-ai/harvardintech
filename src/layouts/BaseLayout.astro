@@ -16,7 +16,9 @@ import BrandMark from '../components/BrandMark.astro';
 import UtilityBar from '../components/nav/UtilityBar.astro';
 import PrimaryNav from '../components/nav/PrimaryNav.astro';
 import SocialLinks from '../components/ui/SocialLinks.astro';
-import { settings, nav, siteLinks } from '../lib/site';
+import { settings, nav, siteLinks, donatePage } from '../lib/site';
+import { loadDonateUrl } from '../lib/donatePageContent';
+import { headerCtaLink } from '../lib/headerCta';
 import {
   chapterNavItems,
   withChapterGroup,
@@ -44,9 +46,12 @@ interface Props {
    * See the prop's own documentation there for why the PreviewGate's noindex is
    * not enough on its own. */
   noindex?: boolean;
+  /** Which pill sits top-right in the header. `subscribe` (default) is the
+   *  newsletter; `donate` is used on the giving pages (/donate, /sponsor). */
+  headerCta?: 'subscribe' | 'donate';
 }
 
-const { title, description, image, noindex } = Astro.props;
+const { title, description, image, noindex, headerCta = 'subscribe' } = Astro.props;
 
 // The Chapters dropdown is derived from the collection, not hand-listed in
 // `nav.json` — publishing a chapter is the only step needed to put it in the
@@ -89,6 +94,15 @@ const navItems = withoutHiddenSections(
 const utilCities = chapterItems.map((c) => c.label);
 
 const subscribeUrl = siteLinks().mailingList;
+
+// The header pill: Subscribe everywhere, Donate on the giving pages — see
+// `headerCtaLink`. The donation link is only loaded where it is used.
+const cta = headerCtaLink({
+  kind: headerCta,
+  subscribeUrl,
+  donateUrl: headerCta === 'donate' ? await loadDonateUrl(donatePage.donateUrl) : undefined,
+  donateFallbackHref: withBase('/donate#give'),
+});
 ---
 
 <html lang="en">
@@ -132,9 +146,9 @@ const subscribeUrl = siteLinks().mailingList;
         <span class="brand-word">Harvard Alumni in Tech</span>
       </a>
 
-      <PrimaryNav items={navItems} subscribeUrl={subscribeUrl} />
+      <PrimaryNav items={navItems} subscribeUrl={cta.href} ctaLabel={cta.label} />
 
-      <a class="btn btn-solid nav-cta" href={subscribeUrl} rel="noopener">Subscribe</a>
+      <a class="btn btn-solid nav-cta" href={cta.href} rel="noopener">{cta.label}</a>
     </header>
 
     <main>
@@ -332,6 +346,19 @@ const subscribeUrl = siteLinks().mailingList;
         }
         .foot-in {
           padding: 28px 16px;
+        }
+      }
+      /* The smallest phones (320px: the first iPhone SE, small Androids). The
+         wordmark (196px) + 24px gap + Menu button (91px) needs ~343px with the
+         16px gutters, so at 320 the button wrapped onto a second line under the
+         logo. A tighter gap and a slightly smaller wordmark keep the row whole;
+         PrimaryNav trims the button's side padding at the same width. */
+      @media (max-width: 360px) {
+        .site-nav {
+          column-gap: 10px;
+        }
+        .brand-word {
+          font-size: 15px;
         }
       }
     </style>

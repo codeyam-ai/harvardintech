@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
+  initialHeadline,
   sanitizeFirstName,
   heroGreeting,
   nameFromSearch,
@@ -130,5 +131,31 @@ describe('nameFromSearch', () => {
     expect(nameFromSearch('?utm_source=email')).toBeNull();
     expect(nameFromSearch('')).toBeNull();
     expect(nameFromSearch(null)).toBeNull();
+  });
+});
+
+describe('initialHeadline', () => {
+  const NAMED = '{name}, help us build the next chapter';
+  const GENERIC = 'Help Us Build the Next Chapter';
+
+  // With no pinned preview name the hero ships its generic headline.
+  it('ships the generic headline without a preview name', () => {
+    expect(initialHeadline(NAMED, GENERIC)).toBe(GENERIC);
+    expect(initialHeadline(NAMED, GENERIC, '')).toBe(GENERIC);
+  });
+
+  // A pinned preview name fills the placeholder server-side.
+  it('fills the placeholder with a pinned preview name', () => {
+    expect(initialHeadline(NAMED, GENERIC, 'Nicole')).toBe('Nicole, help us build the next chapter');
+  });
+
+  // Every placeholder occurrence is filled, not just the first.
+  it('fills every placeholder occurrence', () => {
+    expect(initialHeadline('{name}! Yes, {name}.', GENERIC, 'Ben')).toBe('Ben! Yes, Ben.');
+  });
+
+  // A named template with no placeholder cannot be personalized, so generic wins.
+  it('falls back to generic when the template has no placeholder', () => {
+    expect(initialHeadline('Welcome back', GENERIC, 'Nicole')).toBe(GENERIC);
   });
 });

@@ -1,0 +1,95 @@
+---
+// A gift card's photo set: up to three photos and an optional centred caption,
+// in the arrangement the board's fundraising doc used as its reference — one
+// wide frame over two smaller ones. `horizontal` (the band's `rows` layout)
+// turns that on its side on wide screens: one large frame beside two stacked
+// smaller ones. Renders nothing when no photo survives `shownPillarPhotos`.
+import { altFor } from '../../lib/media';
+import { shownPillarPhotos } from '../../lib/pillarPhotos';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  photos?: string[];
+  caption?: string;
+  /** Alt-text fallback when neither the file name nor the caption gives one —
+   *  the card's title. */
+  altFallback: string;
+  horizontal?: boolean;
+}
+const { photos, caption, altFallback, horizontal = false } = Astro.props as Props;
+
+const shown = shownPillarPhotos(photos);
+---
+
+{
+  shown.length > 0 ? (
+    <figure class:list={['photos', `photos--${shown.length}`, { 'photos--row': horizontal }]}>
+      {shown.map((src) => (
+        <img src={withBase(src)} alt={altFor(src, caption ?? altFallback)} loading="lazy" />
+      ))}
+      {caption ? <figcaption>{caption}</figcaption> : null}
+    </figure>
+  ) : null
+}
+
+<style>
+  /* Pushed to the card's foot so the three cards' photo blocks line up across
+     the row however long each description runs. */
+  .photos {
+    margin: auto 0 0;
+    padding-top: 26px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .photos img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  /* The first frame spans the row: one wide photo over two smaller ones. */
+  .photos img:first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+  }
+  /* Two photos: side by side, neither spanning. */
+  .photos--2 img:first-child {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+  figcaption {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+    margin-top: 6px;
+  }
+
+  /* ROW (wide screens): one large frame beside two stacked smaller ones, the
+     doc's one-plus-two grouping turned on its side. */
+  @media (min-width: 900px) {
+    .photos--row {
+      margin: 0;
+      padding-top: 0;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .photos--row img,
+    .photos--row img:first-child {
+      grid-column: auto;
+      aspect-ratio: auto;
+      height: 100%;
+    }
+    .photos--row img:first-child {
+      grid-row: 1 / 3;
+      aspect-ratio: 4 / 3;
+    }
+    .photos--row.photos--2 img:first-child {
+      grid-row: auto;
+    }
+  }
+</style>

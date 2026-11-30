@@ -75,7 +75,7 @@ const pct = Math.max(0, Math.min(100, percent ?? 0));
 {
   showStatic ? (
     <section class="goal-meter">
-      <div class="gm-head">
+      <div class="wrap gm-head">
         <div class="gm-title">
           {kicker ? <p class="kick kick--gold">{kicker}</p> : null}
           {title ? <h2>{title}</h2> : null}
@@ -87,7 +87,7 @@ const pct = Math.max(0, Math.min(100, percent ?? 0));
         ) : null}
       </div>
 
-      <div class="gm-static">
+      <div class="wrap gm-static">
         <div class="gm-figures">
           {raised ? (
             <p class="gm-raised">
@@ -118,7 +118,7 @@ const pct = Math.max(0, Math.min(100, percent ?? 0));
 {
   id ? (
     <section class="goal-meter is-collapsed" data-goal-meter>
-      <div class="gm-head">
+      <div class="wrap gm-head">
         <div class="gm-title">
           {kicker ? <p class="kick kick--gold">{kicker}</p> : null}
           {title ? <h2>{title}</h2> : null}
@@ -166,15 +166,16 @@ const pct = Math.max(0, Math.min(100, percent ?? 0));
       rgba(246, 199, 104, 0.18),
       transparent 62%
     );
-    padding: 78px 24px;
+    padding: 78px 0;
   }
+  /* `.wrap` on the head and the bar puts both in the site's one content column
+     (tokens.css), so the band's left edge matches every band around it. */
   .gm-head {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 24px;
-    max-width: 900px;
-    margin: 0 auto 36px;
+    margin-bottom: 36px;
   }
   .gm-title {
     min-width: 0;
@@ -201,8 +202,7 @@ const pct = Math.max(0, Math.min(100, percent ?? 0));
      heading rather than running the full width of the band while the words
      above it stay in the column. */
   .gm-static {
-    max-width: 900px;
-    margin: 34px auto 0;
+    margin-top: 34px;
   }
 
   .gm-figures {
@@ -297,7 +297,7 @@ const pct = Math.max(0, Math.min(100, percent ?? 0));
      band a right-aligned link and a wrapping serif heading fight for the row. */
   @media (max-width: 720px) {
     .goal-meter {
-      padding: 56px 24px;
+      padding: 56px 0;
     }
     .gm-head {
       flex-direction: column;

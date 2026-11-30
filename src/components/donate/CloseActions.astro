@@ -1,0 +1,49 @@
+---
+// The closing ask's buttons — the board doc's own pair: Donate Now with
+// "Other ways to help" beside it. While no donation link is set there is no
+// Donate Now, and the band adds no stand-in sentence: the closing body already
+// states the goal. "Other ways to help" always shows, so the band never ends
+// without a next step.
+import { isGivingOpen } from '../../lib/giving';
+import { withBase } from '../../lib/url';
+import GiveButton from './GiveButton.astro';
+
+interface Props {
+  ctaLabel?: string;
+  donateUrl?: string;
+  email: string;
+  campaignName?: string;
+  /** Centre the row — set when the band has no photo and its copy is centred. */
+  centered?: boolean;
+}
+const { ctaLabel, donateUrl, email, campaignName, centered = false } = Astro.props as Props;
+
+const open = isGivingOpen(donateUrl);
+---
+
+<div class:list={['actions', { centered }]}>
+  {
+    open ? (
+      <GiveButton
+        label={ctaLabel}
+        donateUrl={donateUrl}
+        email={email}
+        campaignName={campaignName}
+        onDark
+      />
+    ) : null
+  }
+  <a class="btn btn-out on-dark" href={withBase('/volunteer')}>Other ways to help</a>
+</div>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .centered {
+    justify-content: center;
+  }
+</style>

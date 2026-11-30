@@ -158,9 +158,17 @@ export interface DonatePageCopy {
    *  frame's counterpart to a section's `kicker` — the hero is deliberately not
    *  a section, so it carries its own field rather than borrowing one. */
   heroKicker?: string;
+  /** May link one phrase with markdown: `([details](#fiscal-sponsorship))`. */
   heroSubhead?: string;
   /** Full-bleed background photo behind the hero. */
   heroImage?: string;
+  /** The hero's giving button. Falls back to `ctaLabel`. */
+  heroCtaLabel?: string;
+  /** The smaller text link beside the hero button, jumping to the mission. */
+  heroLearnMoreLabel?: string;
+  /** The note after the closing ask; the hero's "(details)" link lands on it. */
+  fiscalSponsorshipTitle?: string;
+  fiscalSponsorshipBody?: string;
   /** Optional moving backdrop for the hero — a path to a video committed under
    *  `public/videos/`. Blank leaves the hero as `heroImage` renders it. When set,
    *  `heroImage` does not step aside: it becomes the video's poster and remains
@@ -168,6 +176,10 @@ export interface DonatePageCopy {
    *  fall back to the photo. Deliberately absent from `donatePage.json` — see
    *  `mergeDonateFrame`, which is what lets an editor clear it. */
   heroVideo?: string;
+  /** Givebutter donation-form widget id shown beside the hero copy. Blank shows
+   *  no form. Like `heroVideo`, absent from `donatePage.json` so it can be
+   *  cleared from /admin. */
+  heroDonateWidgetId?: string;
   /** Figures for the stats band. Not seeded as a section today — the campaign
    *  review removed the band from under the hero — but the renderer and this
    *  copy stay, so re-adding a `stats` section in the CMS brings it back with no
@@ -191,6 +203,9 @@ export interface DonatePageCopy {
     linkUrl?: string;
     /** What this line costs, shown beside it in the `list` layout only. */
     amount?: string;
+    /** Up to three photo paths under the card's copy (grid layout only). */
+    photos?: string[];
+    photoCaption?: string;
     /** Which band shows this card. Carried down to the page component, which
      *  selects per section — see `src/lib/sectionGroups.ts`. */
     group?: string;

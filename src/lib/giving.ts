@@ -47,13 +47,30 @@ export function isGivingOpen(donateUrl?: string): boolean {
 }
 
 /**
+ * Does a band render its giving button?
+ *
+ * Only when the editor gave it a label. A band marked `onlyWhenOpen` (the
+ * /donate bands below the hero) also hides it while giving is closed, because
+ * the hero and the closing ask already say the campaign is coming and the
+ * page should not repeat that note under every band.
+ */
+export function showGiveCta(
+  ctaLabel: string | undefined,
+  donateUrl: string | undefined,
+  onlyWhenOpen = false,
+): boolean {
+  if (!ctaLabel?.trim()) return false;
+  return !onlyWhenOpen || isGivingOpen(donateUrl);
+}
+
+/**
  * What the site says in place of a giving button while giving is closed.
  *
  * It lives here, beside `isGivingOpen`, so the message and the condition that
  * shows it cannot drift apart.
  */
 export const GIVING_SOON_MESSAGE =
-  'Our first fundraising campaign opens soon — our 2026 goal is $10,000.';
+  'Our first fundraising campaign opens soon — our 2026 goal is $25,000.';
 
 /**
  * Where a giving CTA on a CAMPAIGN page points, or `undefined` when giving is

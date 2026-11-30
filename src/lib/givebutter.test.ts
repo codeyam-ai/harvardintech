@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { givebutterScriptSrc } from './givebutter';
+import { givebutterScriptSrc, heroDonateFormId } from './givebutter';
 
 // The one decision this module makes is whether the site loads Givebutter's code
 // at all. That matters more than it looks: the "no account configured" answer is
@@ -53,5 +53,24 @@ describe('givebutterScriptSrc', () => {
     expect(givebutterScriptSrc('a#b')).toBe(
       'https://widgets.givebutter.com/latest.umd.cjs?acct=a%23b&p=other',
     );
+  });
+});
+
+describe('heroDonateFormId', () => {
+  // With both ids set, the hero embeds the form, trimmed of pasted whitespace.
+  it('returns the trimmed form id when the account is configured', () => {
+    expect(heroDonateFormId(' g8Lk2 ', 'acct1')).toBe('g8Lk2');
+  });
+
+  // No form id, or a blank one, means no form.
+  it('returns undefined when no form id is set', () => {
+    expect(heroDonateFormId(undefined, 'acct1')).toBeUndefined();
+    expect(heroDonateFormId('   ', 'acct1')).toBeUndefined();
+  });
+
+  // Without an account id the script never loads, so the form would be an empty box.
+  it('returns undefined when the Givebutter account is not configured', () => {
+    expect(heroDonateFormId('g8Lk2', undefined)).toBeUndefined();
+    expect(heroDonateFormId('g8Lk2', '  ')).toBeUndefined();
   });
 });

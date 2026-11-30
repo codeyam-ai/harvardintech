@@ -60,12 +60,15 @@ export async function loadPillars(group?: string): Promise<Pillar[]> {
   );
 
   return sortByOrder(selectGroup(entries, group)).map(
-    ({ title, description, linkLabel, linkUrl, amount, group: cardGroup }) => ({
+    ({ title, description, linkLabel, linkUrl, amount, photos, photoCaption, group: cardGroup }) => ({
       title,
       body: description,
       linkLabel,
       linkUrl,
       amount,
+      // The CMS stores an image list as `{ image }` objects; the card wants paths.
+      photos: photos?.map((photo) => photo.image),
+      photoCaption,
       group: cardGroup,
     }),
   );

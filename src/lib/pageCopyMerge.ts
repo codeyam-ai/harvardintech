@@ -209,7 +209,12 @@ export interface DonateFrameEntry {
   heroKicker?: string;
   heroSubhead?: string;
   heroImage?: string;
+  heroCtaLabel?: string;
+  heroLearnMoreLabel?: string;
+  fiscalSponsorshipTitle?: string;
+  fiscalSponsorshipBody?: string;
   heroVideo?: string;
+  heroDonateWidgetId?: string;
   ctaKicker?: string;
   ctaTitle?: string;
   ctaBody?: string;
@@ -261,6 +266,10 @@ export function mergeDonateFrame(
     heroKicker: preferText(entry.heroKicker, fallback.heroKicker),
     heroSubhead: preferText(entry.heroSubhead, fallback.heroSubhead),
     heroImage: preferText(entry.heroImage, fallback.heroImage),
+    heroCtaLabel: preferText(entry.heroCtaLabel, fallback.heroCtaLabel),
+    heroLearnMoreLabel: preferText(entry.heroLearnMoreLabel, fallback.heroLearnMoreLabel),
+    fiscalSponsorshipTitle: preferText(entry.fiscalSponsorshipTitle, fallback.fiscalSponsorshipTitle),
+    fiscalSponsorshipBody: preferText(entry.fiscalSponsorshipBody, fallback.fiscalSponsorshipBody),
     // The one frame field whose fallback is expected to be `undefined`:
     // `donatePage.json` deliberately carries no `heroVideo`. Every other field
     // here falls back to the JSON when the CMS box is blank, which is right for
@@ -269,6 +278,9 @@ export function mergeDonateFrame(
     // resurrect the JSON value. The inverse of `inquiryFormUrl` in
     // `mergeSponsorCopy`, and the reason the key is absent from the JSON.
     heroVideo: preferText(entry.heroVideo, fallback.heroVideo),
+    // Same exception as `heroVideo`, for the same reason: absent from the JSON,
+    // so clearing the box removes the donation form instead of resurrecting it.
+    heroDonateWidgetId: preferText(entry.heroDonateWidgetId, fallback.heroDonateWidgetId),
     ctaKicker: preferText(entry.ctaKicker, fallback.ctaKicker),
     ctaTitle: preferText(entry.ctaTitle, fallback.ctaTitle),
     ctaBody: preferText(entry.ctaBody, fallback.ctaBody),

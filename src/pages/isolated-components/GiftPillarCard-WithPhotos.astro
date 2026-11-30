@@ -1,0 +1,35 @@
+---
+import Component from "../../../src/components/donate/GiftPillarCard.astro";
+import "../../../src/styles/tokens.css";
+
+// Isolation page for one gift card carrying photos, at a grid cell's width:
+// the copy, then one wide photo over two smaller ones pushed to the card's
+// foot, with the caption centered beneath.
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated: GiftPillarCard-WithPhotos</title>
+  </head>
+  <body>
+    <div id="codeyam-capture">
+      <div style="max-width: 380px;">
+        <Component
+          number="01"
+          title="Create conversations that matter"
+          body="Support events, roundtables, and gatherings that foster important conversations about the future stewardship of technology and discover new opportunities."
+          linkLabel="Check out our past events"
+          linkUrl="/events"
+          photos={[
+            '/images/events/sf-engineering-panel-2026/sf-engineering-panel-2026-01.webp',
+            '/images/events/sf-engineering-panel-2026/sf-engineering-panel-2026-02.webp',
+            '/images/events/sf-engineering-panel-2026/sf-engineering-panel-2026-03.webp',
+          ]}
+          photoCaption="Connections at community gatherings"
+        />
+      </div>
+    </div>
+  </body>
+</html>

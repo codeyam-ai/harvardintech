@@ -1,0 +1,33 @@
+---
+// The giving button under a narrative band's prose. Opt-in per band (its
+// `ctaLabel`, the same field `pillars` bands use), and only once giving is
+// OPEN: while it is closed the hero and the closing ask already carry the
+// "opens soon" note, and repeating it under every band would turn the page
+// into a column of the same sentence. Renders nothing otherwise.
+import { showGiveCta } from '../../lib/giving';
+import GiveButton from './GiveButton.astro';
+
+interface Props {
+  ctaLabel?: string;
+  donateUrl?: string;
+  /** Only reached by GiveButton's mailto fallback, which an OPEN campaign
+   *  (the one state this renders in) never uses — so blank is safe. */
+  email?: string;
+  campaignName?: string;
+}
+const { ctaLabel, donateUrl, email = '', campaignName } = Astro.props as Props;
+---
+
+{
+  showGiveCta(ctaLabel, donateUrl, true) ? (
+    <div class="cta">
+      <GiveButton label={ctaLabel} donateUrl={donateUrl} email={email} campaignName={campaignName} />
+    </div>
+  ) : null
+}
+
+<style>
+  .cta {
+    margin-top: 36px;
+  }
+</style>

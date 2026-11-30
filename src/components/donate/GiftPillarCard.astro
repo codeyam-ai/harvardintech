@@ -7,7 +7,14 @@
 // than derived here, because the number a card shows is a fact about its
 // position in its band — which only the band knows, and which is why a grouped
 // second gift band starts again at 01.
+//
+// PHOTOS (optional, up to three) sit under the copy in the arrangement the
+// board's fundraising doc used as its reference: one wide frame over two
+// smaller ones, with a centred caption beneath. A card with no photos renders
+// exactly as it did before the field existed.
+import { shownPillarPhotos } from '../../lib/pillarPhotos';
 import { withBase } from '../../lib/url';
+import GiftPillarPhotos from './GiftPillarPhotos.astro';
 
 interface Props {
   number?: string;
@@ -15,19 +22,40 @@ interface Props {
   body: string;
   linkLabel?: string;
   linkUrl?: string;
+  photos?: string[];
+  photoCaption?: string;
+  /** Lay the card out as a full-width ROW: copy on the left, photos on the
+   *  right (one large frame beside two stacked smaller ones). Set by the band's
+   *  `rows` layout; stacks back to copy-over-photos on narrow screens. */
+  horizontal?: boolean;
 }
-const { number, title, body, linkLabel, linkUrl } = Astro.props as Props;
+const {
+  number,
+  title,
+  body,
+  linkLabel,
+  linkUrl,
+  photos = [],
+  photoCaption,
+  horizontal = false,
+} = Astro.props as Props;
+
+// A row with no photo to put beside the copy stays an ordinary card.
+const isRow = horizontal && shownPillarPhotos(photos).length > 0;
 ---
 
-<article class="pil">
-  {number ? <span class="num">{number}</span> : null}
-  <h3>{title}</h3>
-  <p>
-    {body}
-    {/* Kept on one line: a newline before the period renders as a space,
-        giving "past events ." in the card copy. */}
-    {linkLabel && linkUrl ? (<Fragment> <a href={withBase(linkUrl)} rel="noopener">{linkLabel}</a>.</Fragment>) : null}
-  </p>
+<article class:list={['pil', { 'pil--row': isRow }]}>
+  <div class="copy">
+    {number ? <span class="num">{number}</span> : null}
+    <h3>{title}</h3>
+    <p>
+      {body}
+      {/* Kept on one line: a newline before the period renders as a space,
+          giving "past events ." in the card copy. */}
+      {linkLabel && linkUrl ? (<Fragment> <a href={withBase(linkUrl)} rel="noopener">{linkLabel}</a>.</Fragment>) : null}
+    </p>
+  </div>
+  <GiftPillarPhotos photos={photos} caption={photoCaption} altFallback={title} horizontal={isRow} />
 </article>
 
 <style>
@@ -65,5 +93,22 @@ const { number, title, body, linkLabel, linkUrl } = Astro.props as Props;
     line-height: 1.55;
     color: var(--ink-2);
     margin: 0;
+  }
+  /* The photo set's own arrangement lives in GiftPillarPhotos. */
+
+  /* ROW layout (wide screens): copy on the left at a reading measure, the
+     photo set on the right (GiftPillarPhotos' `horizontal`). */
+  @media (min-width: 900px) {
+    .pil--row {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 48px;
+      align-items: center;
+      min-height: 0;
+      padding: 40px 40px 40px;
+    }
+    .pil--row .copy {
+      max-width: 46ch;
+    }
   }
 </style>

@@ -1,0 +1,146 @@
+---
+// The Momentum Fund hero's photo panel, with its optional backdrop video.
+//
+// The photo is its OWN panel, not a backdrop under the copy: a group photo
+// behind a left-aligned headline put the text across people's faces. On a wide
+// screen it fills the right of the band and fades into the navy the copy sits
+// on; narrower, it stacks above the copy.
+//
+// THE OPTIONAL VIDEO is a backdrop, not a player: muted, looping, controlless,
+// with the headline and Give button unchanged beside it. `image` does not step
+// aside when `video` is set. It stays as the panel's CSS background AND becomes
+// the video's poster, which is what makes every failure path land on the photo
+// rather than a black rectangle: a video that 404s, a browser that refuses to
+// autoplay, and a visitor on `prefers-reduced-motion` all reveal the photo, and
+// none of those three needs any JavaScript to do it.
+//
+// Positioned against the hero `<section>` (which is `position: relative`), so
+// it must be rendered as that section's direct child.
+import { withBase } from '../../lib/url';
+
+interface Props {
+  /** A path under `public/`. Blank renders no panel at all. */
+  image?: string;
+  /** Optional moving backdrop — a path under `public/videos/`. */
+  video?: string;
+  /** `panel` (default): the hero's right-hand photo panel. `band`: a
+   *  full-width photo strip under the hero, used when the donation form takes
+   *  the panel's place beside the copy. */
+  variant?: 'panel' | 'band';
+}
+const { image, video, variant = 'panel' } = Astro.props as Props;
+
+const heroImage = image ? withBase(image) : null;
+// Through the same `withBase` as the photo, so the src survives the project
+// subpath the GitHub Pages deploy is served under.
+const heroVideo = video ? withBase(video) : null;
+---
+
+{
+  heroImage ? (
+    <div
+      class:list={['photo', { 'photo--band': variant === 'band' }]}
+      style={`--hero-img:url('${heroImage}')`}
+      aria-hidden="true"
+    >
+      {heroVideo ? (
+        <video
+          class="hero-video"
+          src={heroVideo}
+          poster={heroImage}
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        />
+      ) : null}
+    </div>
+  ) : null
+}
+
+<style>
+  /* WIDE (above 1100px): the photo fills the band from just past the copy to
+     the right edge. Its left edge is DERIVED from the copy column rather than a
+     fixed share of the band: the copy starts at the site `.wrap` column's
+     inner edge (its centring margin + 48px gutter) and is capped at 540px
+     (MomentumHero), so starting 40px past that is what guarantees no line of
+     the headline, subhead or buttons ever sits over the photo — at a laptop's
+     1280px a flat 55% put the subhead ~40px into it, over faces. */
+  .photo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: calc(max(0px, (100% - var(--content-width)) / 2) + 48px + 540px + 40px);
+    background-color: var(--momentum-navy);
+    background-image: var(--hero-img);
+    background-size: cover;
+    /* Slightly above centre: keeps the standing row's faces in frame when the
+       panel crops the photo's top and bottom. */
+    background-position: 50% 35%;
+  }
+  /* The photo's left edge dissolves into the navy, so the band reads as one
+     piece rather than a box beside a box. Over the video too (z-index). Kept
+     short now that no text sits over it, so the left-most faces stay visible. */
+  .photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      var(--momentum-navy) 0%,
+      rgba(3, 26, 54, 0.45) 10%,
+      rgba(3, 26, 54, 0) 24%
+    );
+  }
+  /* The video sits in the photo panel and covers it rather than replacing it:
+     the background image is still painted underneath, so a src that 404s, a
+     refused autoplay, or reduced motion simply shows the photo. */
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  /* Reduced motion: hide the video entirely, revealing the background photo
+     that was underneath it all along. A media query rather than a script, so it
+     holds on a static page with JavaScript disabled. */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-video {
+      display: none;
+    }
+  }
+
+  /* BAND: the same photo as a full-width strip under the hero (the donation
+     form has the right-hand column). It fades out of the hero's navy at its
+     top, so hero and photo still read as one opening. */
+  .photo.photo--band {
+    position: relative;
+    left: auto;
+    width: 100%;
+    height: clamp(240px, 34vw, 520px);
+    background-position: 50% 40%;
+  }
+  .photo.photo--band::after {
+    background: linear-gradient(180deg, var(--momentum-navy) 0%, rgba(3, 26, 54, 0) 22%);
+  }
+
+  /* NARROWER (tablet and phone): the photo stacks ABOVE the copy at full
+     width, fading into the navy at its foot. */
+  @media (max-width: 1100px) {
+    .photo {
+      position: relative;
+      left: auto;
+      width: 100%;
+      height: clamp(220px, 48vw, 440px);
+      background-position: 50% 40%;
+    }
+    .photo::after {
+      background: linear-gradient(180deg, rgba(3, 26, 54, 0) 60%, var(--momentum-navy) 100%);
+    }
+  }
+</style>

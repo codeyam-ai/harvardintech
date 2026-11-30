@@ -1,0 +1,61 @@
+---
+// The Givebutter donation form beside the /donate headline — the board doc's
+// "donate now widget at the top like apexforyouth.org/donate", where an
+// embedded checkout sits next to the campaign copy so a visitor can give
+// without leaving the page.
+//
+// The form itself is Givebutter's `<givebutter-widget>` custom element, drawn
+// by the widgets script `GivebutterWidgets` loads site-wide when an account id
+// is set. The page only renders this card when BOTH ids are set
+// (`heroDonateFormId`), so the element always has a script to define it.
+//
+// The card reserves height while the script loads, so the copy beside it does
+// not jump when the form appears.
+
+interface Props {
+  /** The Givebutter widget id — the `id=` value from its embed code. */
+  widgetId: string;
+}
+const { widgetId } = Astro.props as Props;
+---
+
+<div class="donate-form">
+  {/* Written open/close: a custom element is not a void element, so a
+      self-closing tag would be parsed as an open one. */}
+  <givebutter-widget id={widgetId}></givebutter-widget>
+  {/* Shown only until Givebutter's script defines the widget, so a slow
+      network shows a reserved, labelled card rather than an empty white box. */}
+  <p class="loading" aria-hidden="true">Loading secure donation form…</p>
+</div>
+
+<style>
+  .donate-form {
+    width: 100%;
+    max-width: 440px;
+    min-height: 460px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+    padding: 8px;
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+  }
+  .loading {
+    margin: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .donate-form:has(givebutter-widget:defined) .loading {
+    display: none;
+  }
+  @media (max-width: 1100px) {
+    .donate-form {
+      max-width: 560px;
+      min-height: 420px;
+    }
+  }
+</style>

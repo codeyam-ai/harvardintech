@@ -1,0 +1,36 @@
+---
+import Component from "../../../../src/components/donate/HeroDonateForm.astro";
+import { scenarios, captureWidth } from "../../../../.codeyam/isolation-props/HeroDonateForm.ts";
+import "../../../../src/styles/tokens.css";
+import type { ComponentProps } from "astro/types";
+
+// GENERATED isolation page for HeroDonateForm (custom body via `isolate --content`).
+// The scenario data lives in `.codeyam/isolation-props/HeroDonateForm.ts`; edit that file instead.
+// The component is drawn for the campaign's NAVY bands (white and outline pills,
+// or a photo that fades into navy), so it is captured on that ground rather
+// than on a white page where it would vanish.
+export function getStaticPaths() {
+  return Object.keys(scenarios).map((name) => ({
+    params: { state: name === "Default" ? undefined : name },
+    props: { name },
+  }));
+}
+
+const { name } = Astro.props;
+// The props module is loosely typed; every entry supplies the required props.
+const props = (scenarios[name] ?? scenarios.Default) as ComponentProps<typeof Component>;
+const widthStyle = captureWidth === undefined ? "" : `width: 100%; max-width: ${captureWidth}px;`;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated: HeroDonateForm — {name}</title>
+  </head>
+  <body style="margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;">
+    <div id="codeyam-capture" style={`background: var(--momentum-navy); padding: 40px; ${widthStyle}`}>
+      <Component {...props} />
+    </div>
+  </body>
+</html>

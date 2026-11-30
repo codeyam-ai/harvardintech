@@ -43,8 +43,11 @@ interface Props {
    * absent on a phone.
    */
   subscribeUrl?: string;
+  /** The label for that link — "Subscribe" everywhere except the giving
+   *  pages, where the header asks for a gift ("Donate"). */
+  ctaLabel?: string;
 }
-const { items, subscribeUrl } = Astro.props as Props;
+const { items, subscribeUrl, ctaLabel = 'Subscribe' } = Astro.props as Props;
 ---
 
 {/* The shell is `display: contents` — a wrapper that keeps the button and the
@@ -118,7 +121,7 @@ const { items, subscribeUrl } = Astro.props as Props;
     }
       {subscribeUrl ? (
         <a class="nav-menu-cta btn btn-solid" href={subscribeUrl} rel="noopener">
-          Subscribe
+          {ctaLabel}
         </a>
       ) : null}
     </nav>
@@ -172,6 +175,14 @@ const { items, subscribeUrl } = Astro.props as Props;
     font-weight: 600;
     color: var(--ink);
     cursor: pointer;
+  }
+  /* Smallest phones: a little less side padding so the button stays on the
+     wordmark's row (see the 360px rule in BaseLayout). Still 44px tall. */
+  @media (max-width: 360px) {
+    .nav-shell :global(.nav-toggle) {
+      padding-inline: 10px;
+      gap: 7px;
+    }
   }
   /* One element, three bars: the middle is the box, the outer two its shadows. */
   .nav-shell :global(.nav-toggle-bars) {

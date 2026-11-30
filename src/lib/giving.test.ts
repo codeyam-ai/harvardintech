@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { resolveGiveHref, resolveGiveCtaHref, isGivingOpen } from './giving';
+import { resolveGiveHref, resolveGiveCtaHref, isGivingOpen, showGiveCta } from './giving';
 
 const EMAIL = 'ben@harvardintech.com';
 
@@ -119,5 +119,32 @@ describe('resolveGiveCtaHref', () => {
   it('agrees with resolveGiveHref once a platform is configured', () => {
     const donateUrl = 'https://givebutter.com/hit';
     expect(resolveGiveCtaHref({ donateUrl })).toBe(resolveGiveHref({ donateUrl, email: EMAIL }));
+  });
+});
+
+describe('showGiveCta', () => {
+  const OPEN = 'https://givebutter.com/hit';
+
+  // A band with no button label never renders a button.
+  it('hides the button when no label is set', () => {
+    expect(showGiveCta(undefined, OPEN)).toBe(false);
+    expect(showGiveCta('  ', OPEN, true)).toBe(false);
+  });
+
+  // A labelled band without the open-only flag always shows its button.
+  it('shows a labelled button regardless of giving state by default', () => {
+    expect(showGiveCta('Donate Now', undefined)).toBe(true);
+    expect(showGiveCta('Donate Now', OPEN)).toBe(true);
+  });
+
+  // An open-only band hides its button while no donation link is set.
+  it('hides an open-only button while giving is closed', () => {
+    expect(showGiveCta('Donate Now', undefined, true)).toBe(false);
+    expect(showGiveCta('Donate Now', '', true)).toBe(false);
+  });
+
+  // An open-only band shows its button once the donation link is set.
+  it('shows an open-only button once giving opens', () => {
+    expect(showGiveCta('Donate Now', OPEN, true)).toBe(true);
   });
 });
