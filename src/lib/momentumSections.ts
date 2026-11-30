@@ -121,6 +121,9 @@ export interface SectionLike {
   ctaLabel?: string;
   /** `primary` (solid, default) or `secondary` (outline) giving pill. */
   ctaStyle?: string;
+  /** `narrative` only: show the Givebutter donation form beside the prose, in
+   *  place of the giving button and photo. Needs the site-wide form id. */
+  donateForm?: boolean;
   /** Which set of cards a SLOT band shows. Blank matches the ungrouped cards,
    *  which is the page as it renders today. The matching rule lives in
    *  `./sectionGroups.ts` because both card loaders need the identical one. */
@@ -167,6 +170,24 @@ export function unknownSectionKinds(sections: readonly SectionLike[]): string[] 
     if (!known.has(section.kind)) seen.add(section.kind);
   }
   return [...seen];
+}
+
+/**
+ * Does any section put the inline donation form on the page?
+ *
+ * A narrative switched to `donateForm`, and actually drawn: a drafted band is
+ * not rendered and a coming-soon one is replaced by its placeholder, so neither
+ * puts a form on the page. The route asks this to decide whether the page needs
+ * Givebutter's connections warmed in its <head>.
+ */
+export function showsDonateForm(sections: readonly SectionLike[]): boolean {
+  return sections.some(
+    (section) =>
+      section.kind === 'narrative' &&
+      section.donateForm === true &&
+      section.draft !== true &&
+      section.comingSoon !== true,
+  );
 }
 
 /**

@@ -36,6 +36,7 @@ import { cardsInGroup } from '../lib/sectionGroups';
 import { resolveVisibility } from '../lib/homeSections';
 import type { DonorLike } from '../lib/donors';
 import type { DonatePageCopy } from '../lib/site';
+import type { DonateFormConfig } from '../lib/givebutter';
 
 export type { TestimonialLike };
 
@@ -64,6 +65,11 @@ interface Props {
   /** Scenario/testing hook: pre-fill the headline as if `?name=` were present.
    *  The real page fills it client-side. */
   previewName?: string;
+  /** The Givebutter donation form, resolved by the route (`donateFormConfig`):
+   *  undefined unless the account id, the site-wide form id and the donation
+   *  link are all set. Drawn only in narrative sections switched to
+   *  `donateForm`; every other section ignores it. */
+  donateForm?: DonateFormConfig;
 }
 const {
   copy,
@@ -74,6 +80,7 @@ const {
   // A scenario pins the name here because a static build has none — the value
   // arrives in the browser, from the URL.
   previewName,
+  donateForm,
 } = Astro.props as Props;
 
 // The PHOTO HERO opens /donate again (2026-11-29). The board's fundraising page
@@ -148,6 +155,7 @@ const tinted = tintedFlags(flowSections);
             donateUrl={copy.donateUrl}
             email={email}
             campaignName={copy.campaignName}
+            donateForm={section.donateForm ? donateForm : undefined}
           >
             {Body ? <Body /> : null}
           </MomentumNarrative>

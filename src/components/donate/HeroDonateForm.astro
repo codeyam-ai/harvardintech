@@ -12,13 +12,11 @@
 // The card reserves height while the script loads, so the copy beside it does
 // not jump when the form appears.
 //
-// `id="donate-form"` is the card's stable anchor. While the form is on the page,
-// the other Donate buttons on /donate (every `GiveButton`, marked
-// `data-give-button`) scroll here instead of leaving for Givebutter — but only
-// once Givebutter's script has drawn the form (`shouldScrollToDonateForm`).
-// Their `href` stays the Givebutter page, so a blocked script, no JS, or a
-// cmd-click all still reach a working checkout. The site header's Donate is not
-// a `GiveButton` and is untouched.
+// NOT IN USE: the owner turned the in-hero form off (Page settings → Hero
+// donation form ID is blank). Donate buttons now open the site-wide pop-up
+// instead (`DonateModal`), so this card no longer has a click->scroll script of
+// its own; it is kept only so the hero field still works if it is filled in.
+// `id="donate-form"` remains the card's stable anchor.
 import type { GivebutterFrequency } from '../../lib/givebutter';
 
 interface Props {
@@ -56,34 +54,6 @@ const { widgetId, amount, frequency, donateUrl } = Astro.props as Props;
     }
   </div>
 </div>
-
-<script>
-  import { shouldScrollToDonateForm } from '../../lib/givebutter';
-
-  const form = document.getElementById('donate-form');
-  document.addEventListener('click', (event) => {
-    const target = event.target as Element | null;
-    const link = target?.closest?.('a[data-give-button]');
-    if (!link) return;
-    const go = shouldScrollToDonateForm({
-      formPresent: Boolean(form),
-      widgetDefined: Boolean(window.customElements?.get('givebutter-widget')),
-      button: event.button,
-      metaKey: event.metaKey,
-      ctrlKey: event.ctrlKey,
-      shiftKey: event.shiftKey,
-      altKey: event.altKey,
-      defaultPrevented: event.defaultPrevented,
-    });
-    if (!go || !form) return;
-    event.preventDefault();
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    // Move focus with the view, so keyboard and screen-reader users land in the
-    // form too; preventScroll keeps the smooth scroll above in charge.
-    form.focus({ preventScroll: true });
-  });
-</script>
 
 <style>
   .donate-form {

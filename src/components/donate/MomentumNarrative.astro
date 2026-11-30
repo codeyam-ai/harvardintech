@@ -14,8 +14,16 @@
 import { altFor } from '../../lib/media';
 import { resolveLayout } from '../../lib/momentumSections';
 import NarrativeCta from './NarrativeCta.astro';
+import DonateFormCard from './DonateFormCard.astro';
+import type { DonateFormConfig } from '../../lib/givebutter';
 
 interface Props {
+  /** The Givebutter donation form to show beside the prose (the section's
+   *  `donateForm` switch, resolved by the page against the site-wide form id).
+   *  When set it takes the place of the giving button AND the photo: the band
+   *  becomes copy on the left, form card on the right — the
+   *  apexforyouth.org/donate pattern the owner asked for. */
+  donateForm?: DonateFormConfig;
   /** Renders a giving button under the prose. Blank renders none — the same
    *  opt-in `pillars` bands use, so only the bands that ask for one get one. */
   ctaLabel?: string;
@@ -45,6 +53,7 @@ const {
   donateUrl,
   email,
   campaignName,
+  donateForm,
 } = Astro.props as Props;
 
 // A two-column PHOTO layout with no photo would render a blank column, so an
@@ -52,14 +61,21 @@ const {
 // chose. `columns` is exempt: its two columns are both prose, so it is the one
 // multi-column layout that is correct precisely when there is no image.
 const resolved = resolveLayout(layout);
-const mode = image || resolved === 'columns' ? resolved : 'text-only';
+// The donation form outranks every layout: a photo AND a form beside the prose
+// would be three columns, and two-column prose beside a form would be a measure
+// a few words wide.
+const mode = donateForm
+  ? 'with-form'
+  : image || resolved === 'columns'
+    ? resolved
+    : 'text-only';
 const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
 ---
 
 <section class:list={['narrative', { tinted }]}>
   <div class:list={['wrap', 'inner', mode]}>
     {
-      mode !== 'text-only' && mode !== 'columns' && image ? (
+      (mode === 'image-left' || mode === 'image-right') && image ? (
         <div class="figure">
           <img src={image} alt={alt} loading="lazy" />
         </div>
@@ -78,14 +94,25 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
       <div class="body">
         <slot />
       </div>
-      <NarrativeCta
-        ctaLabel={ctaLabel}
-        ctaStyle={ctaStyle}
-        donateUrl={donateUrl}
-        email={email}
-        campaignName={campaignName}
-      />
+      {
+        donateForm ? null : (
+          <NarrativeCta
+            ctaLabel={ctaLabel}
+            ctaStyle={ctaStyle}
+            donateUrl={donateUrl}
+            email={email}
+            campaignName={campaignName}
+          />
+        )
+      }
     </div>
+    {
+      donateForm ? (
+        <div class="form-col">
+          <DonateFormCard config={donateForm} />
+        </div>
+      ) : null
+    }
   </div>
 </section>
 
@@ -126,6 +153,22 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
   .inner.image-left,
   .inner.image-right {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  /* Copy left, donation form right, both top-aligned. The form is ~890px tall
+     and fixed (the full form must show, never a scrolling box), while three
+     paragraphs run shorter at this width — so the text column is STICKY: it
+     rides alongside as the reader scrolls past the form, rather than leaving an
+     empty half-column beside the form's lower half. */
+  .inner.with-form {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    column-gap: 72px;
+    align-items: start;
+  }
+  .inner.with-form .prose {
+    max-width: var(--text-width);
+    position: sticky;
+    /* Clear the pinned site header (63px row) with room to breathe. */
+    top: 104px;
   }
   /* Source order is figure-then-prose, so image-left needs no reordering and
      image-right swaps the two columns on wide screens only. */
@@ -246,6 +289,18 @@ const alt = image ? altFor(image, title ?? 'Harvard Alumni in Tech') : '';
     }
     .figure img {
       max-height: 320px;
+    }
+    /* Phones and tablets: the form stacks UNDER the copy (read, then give),
+       and the text column stops being sticky — there is nothing beside it. */
+    .inner.with-form {
+      grid-template-columns: 1fr;
+      row-gap: 40px;
+    }
+    .inner.with-form .prose {
+      position: static;
+    }
+    .form-col {
+      max-width: 520px;
     }
   }
 

@@ -315,6 +315,7 @@ export function mergeDonateFrame(
 export interface SiteIntegrations {
   googleAnalyticsId?: string;
   givebutterAccountId?: string;
+  givebutterDonateWidgetId?: string;
   customHeadHtml?: string;
   customBodyHtml?: string;
 }
@@ -333,7 +334,11 @@ export interface SiteIntegrations {
 export function mergeIntegrations(
   fallback: Pick<
     SiteSettings,
-    'googleAnalyticsId' | 'givebutterAccountId' | 'customHeadHtml' | 'customBodyHtml'
+    | 'googleAnalyticsId'
+    | 'givebutterAccountId'
+    | 'givebutterDonateWidgetId'
+    | 'customHeadHtml'
+    | 'customBodyHtml'
   >,
   entry?: SiteIntegrations,
 ): SiteIntegrations {
@@ -344,6 +349,12 @@ export function mergeIntegrations(
     // the meter simply stops rendering, and the band collapses to nothing — so
     // falling back to the committed settings matters here too.
     givebutterAccountId: preferText(entry?.givebutterAccountId, fallback.givebutterAccountId),
+    // And again for the donation form: a cleared box falls back rather than
+    // silently turning every Donate pop-up back into a trip to Givebutter.
+    givebutterDonateWidgetId: preferText(
+      entry?.givebutterDonateWidgetId,
+      fallback.givebutterDonateWidgetId,
+    ),
     customHeadHtml: preferText(entry?.customHeadHtml, fallback.customHeadHtml),
     customBodyHtml: preferText(entry?.customBodyHtml, fallback.customBodyHtml),
   };

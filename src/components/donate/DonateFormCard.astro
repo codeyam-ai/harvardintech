@@ -1,0 +1,197 @@
+---
+// Givebutter's full donation form, with a placeholder that holds its place
+// while it loads. Shared by the inline form a /donate section can opt into
+// (`donateForm` on a narrative section) and the site-wide pop-up (DonateModal),
+// so both look and load the same way.
+//
+// LOADING. The form is Givebutter's `<givebutter-widget>`, which their loader
+// script upgrades into an iframe. Until it reports itself drawn (it sets
+// `data-ready` once the iframe has rendered and been sized), a light skeleton
+// in the shape of the form covers the card — a toggle bar, a grid of amount
+// tiles and a button — so the space reads as "a form is arriving", not as an
+// empty box or a spinner. The card RESERVES the form's measured height, so
+// nothing on the page moves when it arrives.
+//
+// If the form never draws (Givebutter blocked by an extension, no JavaScript,
+// a network failure), a "Donate on Givebutter" link fades in over the skeleton
+// after a few seconds. Pure CSS, so it works with JavaScript off too, and the
+// visitor always has a way to give.
+import type { DonateFormConfig } from '../../lib/givebutter';
+
+interface Props {
+  config: DonateFormConfig;
+  /** `card` (default): the white, bordered card that sits beside page copy.
+   *  `bare`: no frame of its own, for inside the pop-up, which is the frame. */
+  variant?: 'card' | 'bare';
+}
+const { config, variant = 'card' } = Astro.props as Props;
+---
+
+<div class:list={['gb-form', `gb-form--${variant}`]}>
+  {/* Written open/close: a custom element is not a void element.
+      `amount`/`frequency` are Givebutter's documented widget attributes;
+      undefined omits them. */}
+  <givebutter-widget id={config.widgetId} amount={config.amount} frequency={config.frequency}
+  ></givebutter-widget>
+  <div class="gb-skeleton" aria-hidden="true">
+    <span class="sk sk-title"></span>
+    <span class="sk sk-toggle"></span>
+    <span class="sk-grid">
+      <span class="sk sk-tile"></span><span class="sk sk-tile"></span>
+      <span class="sk sk-tile"></span><span class="sk sk-tile"></span>
+      <span class="sk sk-tile"></span><span class="sk sk-tile"></span>
+      <span class="sk sk-tile"></span><span class="sk sk-tile"></span>
+      <span class="sk sk-tile"></span><span class="sk sk-tile"></span>
+    </span>
+    <span class="sk sk-field"></span>
+    <span class="sk sk-field sk-field--short"></span>
+    <span class="sk sk-field"></span>
+    <span class="sk sk-button"></span>
+  </div>
+  <p class="gb-fallback">
+    <a href={config.donateUrl} rel="noopener">Donate on Givebutter</a>
+  </p>
+</div>
+
+<style>
+  .gb-form {
+    position: relative;
+    width: 100%;
+    /* The drawn form's measured height (877px at 440–520px wide), reserved so
+       the section does not grow when it arrives. */
+    min-height: 877px;
+  }
+  /* Givebutter draws its own hairline border and rounded corners inside the
+     iframe, so the card adds only the lift (shadow) and matches their corner —
+     a second border and padding around theirs read as a card inside a card. */
+  .gb-form--card {
+    max-width: 440px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: 0 22px 50px -26px rgba(3, 26, 54, 0.5);
+    overflow: hidden;
+  }
+  givebutter-widget {
+    display: block;
+  }
+
+  /* --- Placeholder ------------------------------------------------------- */
+  .gb-skeleton {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 40px 32px;
+    background: var(--white);
+    border: 1px solid #e6e2df;
+    border-radius: 16px;
+    transition: opacity 0.25s ease;
+  }
+  .sk {
+    display: block;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #f1eeec 0%, #f8f6f4 40%, #f1eeec 80%);
+    background-size: 300% 100%;
+    animation: gb-shimmer 1.4s ease-in-out infinite;
+  }
+  .sk-title {
+    width: 46%;
+    height: 22px;
+    margin: 0 auto 8px;
+  }
+  .sk-toggle {
+    height: 46px;
+  }
+  .sk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .sk-tile {
+    height: 71px;
+  }
+  .sk-field {
+    height: 48px;
+  }
+  .sk-field--short {
+    width: 60%;
+  }
+  .sk-button {
+    height: 48px;
+    margin-top: 8px;
+  }
+  @keyframes gb-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sk {
+      animation: none;
+    }
+  }
+
+  /* The form has drawn: its own height rules from here, so a width where the
+     reservation overshoots leaves no blank strip under it. */
+  .gb-form:has(givebutter-widget[data-ready]) {
+    min-height: 0;
+  }
+  /* ...and the placeholder fades away and stops catching clicks. */
+  .gb-form:has(givebutter-widget[data-ready]) .gb-skeleton {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gb-form:has(givebutter-widget[data-ready]) .gb-fallback {
+    display: none;
+  }
+
+  /* --- The way out if the form never arrives -------------------------------
+     Invisible for the first few seconds of an ordinary load, so a normal
+     visitor never sees it flash. */
+  .gb-fallback {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 96px;
+    margin: 0;
+    text-align: center;
+    opacity: 0;
+    animation: gb-reveal 0.3s ease 6s forwards;
+    pointer-events: none;
+  }
+  .gb-fallback a {
+    display: inline-block;
+    padding: 10px 16px;
+    background: var(--white);
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    color: var(--crimson);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  @keyframes gb-reveal {
+    to {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  /* Phones: the form wraps its frequency toggle onto two rows and grows —
+     947px measured at 358px wide (a 390px phone); within ~20px across phone
+     widths, so at worst the section shifts a hair rather than a screenful. */
+  @media (max-width: 520px) {
+    .gb-form {
+      min-height: 947px;
+    }
+    .gb-form--card {
+      max-width: none;
+    }
+    .gb-skeleton {
+      padding: 32px 20px;
+    }
+  }
+</style>

@@ -1771,6 +1771,12 @@
     }
   },
   {
+    "description": "Decides whether the Givebutter donation form (pop-up and inline) can render: needs the account id, form id and an open donation link; returns the id plus $100/one-time defaults.",
+    "filePath": "src/lib/givebutter.ts",
+    "name": "donateFormConfig",
+    "testFile": "src/lib/givebutter.test.ts"
+  },
+  {
     "description": "Whether a donor card stays visible under the chosen chip. Reads the tier the SERVER already resolved onto the card's data-tier, rather than re-deriving grouping in the browser, so the filtered view and the rendered view cannot disagree. The all-donors chip shows everything, which is also the state the server ships — so the page never visibly reshuffles when the script arrives.",
     "filePath": "src/lib/donorFilter.ts",
     "name": "donorCardVisible",
@@ -2271,6 +2277,12 @@
     "testFile": "src/lib/givebutter.test.ts"
   },
   {
+    "description": "The preload/preconnect hints that make the inline Givebutter form load faster on /donate.",
+    "filePath": "src/lib/givebutter.ts",
+    "name": "givebutterWarmupLinks",
+    "testFile": "src/lib/givebutter.test.ts"
+  },
+  {
     "description": "The slugs of goal-meter sections carrying no widget id, for an advisory console.warn at build time. This state needs naming precisely because it is SILENT: a meter section with no id renders nothing at all, which is the designed behaviour and also exactly what a section an editor forgot looks like. unknownSectionKinds covers the mistyped-kind case; this covers the right-kind-wrong-field one, and the slug is what makes it diagnosable. Blank and whitespace-only count as missing, matching the component, since both render nothing. Advisory and never build-failing, the same contract its sibling carries.",
     "filePath": "src/lib/momentumSections.ts",
     "name": "goalMetersMissingWidgetId",
@@ -2532,6 +2544,12 @@
     "filePath": "src/lib/cutoverProgress.ts",
     "name": "isDecisionAnswered",
     "testFile": "src/lib/cutoverProgress.test.ts"
+  },
+  {
+    "description": "Whether a link points at the Givebutter donate page (ignoring query, hash and trailing slash), so clicking it opens the donation pop-up.",
+    "filePath": "src/lib/givebutter.ts",
+    "name": "isDonateHref",
+    "testFile": "src/lib/givebutter.test.ts"
   },
   {
     "description": "Whether a page load is the CMS entry editor's live preview pane rather than a reader, decided by the presence of the cms-embed flag in a location.search string. Exists because @codeyam/cms 0.14.0 embeds an entry's real page beside the editing form, so every third-party tag in that page's head now fires once per entry an editor opens: Google Analytics records the team's own editing as site traffic, and Givebutter loads a live donation form inside an editing tool. Parses the query string rather than searching it as text, so a parameter that merely contains the flag name does not match. Keys on the flag being present rather than on its value, because the failure modes are asymmetric - a missed embed corrupts analytics permanently while a false positive costs one uncounted visit. Pure and DOM-free; the flag is duplicated as a literal rather than imported so the site's public pages never depend on the admin package, which ships only on the gated review track.",
@@ -3895,16 +3913,16 @@
     "testFile": "src/lib/momentumNetwork.test.ts"
   },
   {
+    "description": "Whether a Donate click opens the pop-up (plain click, form script loaded) or follows the Givebutter link.",
+    "filePath": "src/lib/givebutter.ts",
+    "name": "shouldOpenDonateModal",
+    "testFile": "src/lib/givebutter.test.ts"
+  },
+  {
     "description": "Whether a node's activation sound should play right now. Pure so the overlap guard is testable without a browser or a clock — the caller passes the current time rather than the function reading it, which is what lets a test assert that two activations 30ms apart produce one sound. Sweeping a pointer across a dense network crosses a dozen nodes in well under a second, and without a floor that is a dozen overlapping tones: the loud chime the direction rules out, produced by a sound that is individually correct.",
     "filePath": "src/lib/networkSound.ts",
     "name": "shouldPlayActivation",
     "testFile": "src/lib/networkSound.test.ts"
-  },
-  {
-    "description": "Decides whether a Donate click on /donate scrolls to the embedded form (plain click, form loaded) or follows the Givebutter link.",
-    "filePath": "src/lib/givebutter.ts",
-    "name": "shouldScrollToDonateForm",
-    "testFile": "src/lib/givebutter.test.ts"
   },
   {
     "description": "Whether the wall is worth putting filter chips on. One band means the chips would read 'All donors / Leadership Circle' over a list already on screen — a control that filters nothing, which is worse than no control. Chips earn their place only once there is somewhere else to go.",
@@ -3930,6 +3948,12 @@
       "donate"
     ],
     "testFile": "src/lib/pillarPhotos.test.ts"
+  },
+  {
+    "description": "Whether a /donate section shows the Givebutter form beside its copy (its donateForm switch is on and the form is configured).",
+    "filePath": "src/lib/momentumSections.ts",
+    "name": "showsDonateForm",
+    "testFile": "src/lib/momentumSections.test.ts"
   },
   {
     "description": "Keys of a committed JSON page singleton that the CMS renders no editor input for. The third drift direction, and the one nothing guarded until the Momentum Network shipped its whole copy surface — heading, tagline, search label, share message — reachable only by hand-editing donatePage.json. The registry-vs-schema checks compare COLLECTIONS to SCHEMAS and structurally cannot see this, because a singleton is not a collection: it is the fallback pageCopyMerge reads when a CMS box is blank, so a key living only there renders on the live site and is editable by nobody. The retired list is the escape hatch and is meant to sting slightly — naming a key there claims no visitor can see it, so each entry carries its reason.",

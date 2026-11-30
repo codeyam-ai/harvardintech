@@ -529,6 +529,12 @@ const momentumSections = defineCollection({
     // How that button is drawn: `primary` (solid crimson pill, the default) or
     // `secondary` (outline pill), so adjacent bands never stack two solid asks.
     ctaStyle: z.string().optional(),
+    // `narrative` sections only: show the full Givebutter donation form beside
+    // the prose (the apexforyouth.org/donate pattern), in place of the band's
+    // giving button and photo. The form id is the site-wide
+    // `givebutterDonateWidgetId`, so one form is configured once; while it, the
+    // account id, or the donation link is blank the band keeps its button.
+    donateForm: z.boolean().optional(),
     // Which set of cards a SLOT band shows. Free text for the same reason `kind`
     // and `layout` are: groups are invented by an editor as they split a band, so
     // there is no fixed list a select could offer. Blank matches the cards that
@@ -945,6 +951,11 @@ const siteIntegrations = defineCollection({
     // template-owned split as the analytics id above: an editor types a key, not
     // a <script> tag.
     givebutterAccountId: z.string().optional(),
+    // The Givebutter donation-form widget id — the `id=` value out of the form's
+    // embed code. Every Donate link that points at Givebutter opens this form in
+    // a pop-up instead of leaving the site. Needs the account id above; blank
+    // means no pop-up, and Donate links go to the Givebutter page as before.
+    givebutterDonateWidgetId: z.string().optional(),
     // Raw HTML injected verbatim into every page. The snippet runs site-wide, so
     // only trusted markup belongs here — this is the power-user escape hatch the
     // narrow, template-owned analytics field deliberately is not.

@@ -19,6 +19,7 @@ import SocialLinks from '../components/ui/SocialLinks.astro';
 import { settings, nav, siteLinks, donatePage } from '../lib/site';
 import { loadDonateUrl } from '../lib/donatePageContent';
 import { headerCtaLink } from '../lib/headerCta';
+import DonateModal from '../components/DonateModal.astro';
 import {
   chapterNavItems,
   withChapterGroup,
@@ -103,6 +104,11 @@ const cta = headerCtaLink({
   donateUrl: headerCta === 'donate' ? await loadDonateUrl(donatePage.donateUrl) : undefined,
   donateFallbackHref: withBase('/donate#give'),
 });
+// On the giving pages the pill is a Donate pill: the shared Donate size and the
+// `data-give-button` marker every GiveButton carries. Whether a click opens the
+// donation pop-up is decided by the href (`isDonateHref` in DonateModal), so
+// the closed-campaign fallback (`/donate#give`) still just navigates.
+const ctaGive = headerCta === 'donate';
 ---
 
 <html lang="en">
@@ -132,6 +138,8 @@ const cta = headerCtaLink({
       document.documentElement.setAttribute('data-js', '');
     </script>
     <HeadExtras />
+    {/* Page-specific <head> additions, e.g. /donate's Givebutter warm-up hints. */}
+    <slot name="head" />
   </head>
   <body>
     <UtilityBar cities={utilCities} />
@@ -150,13 +158,14 @@ const cta = headerCtaLink({
         items={navItems}
         subscribeUrl={cta.href}
         ctaLabel={cta.label}
-        ctaGive={headerCta === 'donate'}
+        ctaGive={ctaGive}
       />
 
       <a
-        class:list={['btn', 'btn-solid', 'nav-cta', { 'nav-cta--give': headerCta === 'donate' }]}
+        class:list={['btn', 'btn-solid', 'nav-cta', { 'nav-cta--give': ctaGive }]}
         href={cta.href}
-        rel="noopener">{cta.label}</a
+        rel="noopener"
+        data-give-button={ctaGive ? '' : undefined}>{cta.label}</a
       >
     </header>
 
@@ -388,6 +397,11 @@ const cta = headerCtaLink({
       const header = document.querySelector('.site-nav');
       if (sentinel && header) watchPinnedHeader(sentinel, header, window.IntersectionObserver);
     </script>
+
+    {/* The donation pop-up every Donate link to Givebutter opens. Renders
+        nothing unless the Givebutter account, form id and donation link are
+        all set — see DonateModal. */}
+    <DonateModal />
 
     {customBodyHtml ? <Fragment set:html={customBodyHtml} /> : null}
   </body>

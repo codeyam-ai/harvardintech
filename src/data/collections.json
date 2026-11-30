@@ -964,6 +964,13 @@
           ]
         },
         {
+          "name": "donateForm",
+          "label": "Show the donation form beside this section",
+          "type": "boolean",
+          "optional": true,
+          "hint": "Narrative sections only. Switch ON to show the full Givebutter donation form beside this section's text, so a visitor can give without leaving the page. It takes the place of this section's giving button and its photo. Uses the Givebutter donation form ID in Site settings → Analytics & embeds; while that or the donation link is blank, the section shows its giving button instead."
+        },
+        {
           "name": "order",
           "label": "Order",
           "type": "number",
@@ -1810,6 +1817,13 @@
           "type": "text",
           "optional": true,
           "hint": "The acct= value from the embed code Givebutter gives you (Dashboard \u2192 Integrations \u2192 Embeds). Leave blank and the site loads no Givebutter code at all. Required before a Goal meter section can show a meter."
+        },
+        {
+          "name": "givebutterDonateWidgetId",
+          "label": "Givebutter donation form ID",
+          "type": "text",
+          "optional": true,
+          "hint": "The id= value from your Givebutter donation form's embed code (Dashboard → your campaign → Sharing → Widgets → Form → Embed). Every Donate button that goes to Givebutter opens this form in a pop-up instead of leaving the site. Needs the Givebutter account ID above. Leave blank and Donate buttons go to the Givebutter page."
         },
         {
           "name": "customHeadHtml",

@@ -2,8 +2,11 @@ import { describe, expect, it } from 'vitest';
 import {
   givebutterFormDefaults,
   givebutterScriptSrc,
+  givebutterWarmupLinks,
   heroDonateFormId,
-  shouldScrollToDonateForm,
+  donateFormConfig,
+  isDonateHref,
+  shouldOpenDonateModal,
   type GiveClickContext,
 } from './givebutter';
 
@@ -135,12 +138,108 @@ describe('givebutterFormDefaults', () => {
   });
 });
 
-// A Donate button on /donate scrolls to the hero form only when that form is
-// really there; otherwise its href — the Givebutter page — must win.
-describe('shouldScrollToDonateForm', () => {
+// The pop-up renders only when every piece it needs is configured; any blank
+// one means no pop-up, so Donate links keep going to Givebutter.
+describe('donateFormConfig', () => {
+  const LIVE =
+    'https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once';
+
+  // The live configuration: the form id, the trimmed link, and the link's own
+  // 100 dollar one-time preset.
+  it('returns the form id and the link presets when all three are set', () => {
+    expect(
+      donateFormConfig({ accountId: 'acct1', widgetId: ' j2Ox12 ', donateUrl: ` ${LIVE} ` }),
+    ).toEqual({ widgetId: 'j2Ox12', donateUrl: LIVE, amount: '100', frequency: 'once' });
+  });
+
+  // No account id means no script, so the form would be an empty box.
+  it('returns nothing without a Givebutter account', () => {
+    expect(donateFormConfig({ widgetId: 'j2Ox12', donateUrl: LIVE })).toBeUndefined();
+    expect(donateFormConfig({ accountId: ' ', widgetId: 'j2Ox12', donateUrl: LIVE })).toBeUndefined();
+  });
+
+  // No form id means there is nothing to put in the pop-up.
+  it('returns nothing without a form id', () => {
+    expect(donateFormConfig({ accountId: 'acct1', donateUrl: LIVE })).toBeUndefined();
+    expect(donateFormConfig({ accountId: 'acct1', widgetId: '  ', donateUrl: LIVE })).toBeUndefined();
+  });
+
+  // Giving closed: no Donate link points at Givebutter, so nothing could open it.
+  it('returns nothing while the donation link is blank', () => {
+    expect(donateFormConfig({ accountId: 'acct1', widgetId: 'j2Ox12' })).toBeUndefined();
+    expect(donateFormConfig({ accountId: 'acct1', widgetId: 'j2Ox12', donateUrl: ' ' })).toBeUndefined();
+  });
+});
+
+// The head hints for pages that show the form in their layout.
+describe('givebutterWarmupLinks', () => {
+  // No account means no Givebutter code, so no hints either.
+  it('returns no hints when no account is configured', () => {
+    expect(givebutterWarmupLinks(undefined)).toEqual([]);
+    expect(givebutterWarmupLinks('  ')).toEqual([]);
+  });
+
+  // The preload must be byte-identical to the URL the loader is injected with,
+  // or the browser fetches the script twice.
+  it('preloads exactly the loader URL the site injects', () => {
+    const [first] = givebutterWarmupLinks('khqJtxj5uVUZ1eO8');
+    expect(first).toEqual({
+      rel: 'preload',
+      as: 'script',
+      href: givebutterScriptSrc('khqJtxj5uVUZ1eO8'),
+    });
+  });
+
+  // The settings fetch is CORS and the iframe is not, so givebutter.com needs a
+  // connection of each kind; the iframe's asset hosts are warmed too.
+  it('preconnects givebutter.com both ways and the form asset hosts', () => {
+    const hints = givebutterWarmupLinks('acct1').filter((l) => l.rel === 'preconnect');
+    expect(hints).toContainEqual({ rel: 'preconnect', href: 'https://givebutter.com', crossorigin: true });
+    expect(hints).toContainEqual({ rel: 'preconnect', href: 'https://givebutter.com' });
+    expect(hints.map((l) => l.href)).toEqual(
+      expect.arrayContaining(['https://givebuttercdn.com', 'https://js.stripe.com']),
+    );
+  });
+});
+
+// Which links count as "Donate on Givebutter", so body-copy links to the same
+// checkout open the pop-up too, and nothing else does.
+describe('isDonateHref', () => {
+  const DONATE = 'https://givebutter.com/campaign-x/donate?amount=100&frequency=once';
+
+  // The Donate buttons carry the exact link.
+  it('matches the donation link itself', () => {
+    expect(isDonateHref(DONATE, DONATE)).toBe(true);
+  });
+
+  // Same checkout with a different query, a hash, or a trailing slash.
+  it('ignores the query, the hash and a trailing slash', () => {
+    expect(isDonateHref('https://givebutter.com/campaign-x/donate', DONATE)).toBe(true);
+    expect(isDonateHref('https://givebutter.com/campaign-x/donate/?utm=a#top', DONATE)).toBe(true);
+  });
+
+  // Another campaign, or another site, is a different destination.
+  it('does not match a different page or host', () => {
+    expect(isDonateHref('https://givebutter.com/campaign-y/donate', DONATE)).toBe(false);
+    expect(isDonateHref('https://example.com/campaign-x/donate', DONATE)).toBe(false);
+  });
+
+  // Site-relative links and junk never open the pop-up.
+  it('does not match relative, blank or unparseable hrefs', () => {
+    expect(isDonateHref('/donate#give', DONATE)).toBe(false);
+    expect(isDonateHref('', DONATE)).toBe(false);
+    expect(isDonateHref(null, DONATE)).toBe(false);
+    expect(isDonateHref('http://[bad', DONATE)).toBe(false);
+    expect(isDonateHref(DONATE, undefined)).toBe(false);
+  });
+});
+
+// A Donate click opens the pop-up only when the pop-up is really there and the
+// form can draw; otherwise its href — the Givebutter page — must win.
+describe('shouldOpenDonateModal', () => {
   const plain: GiveClickContext = {
     widgetDefined: true,
-    formPresent: true,
+    modalPresent: true,
     button: 0,
     metaKey: false,
     ctrlKey: false,
@@ -149,31 +248,31 @@ describe('shouldScrollToDonateForm', () => {
     defaultPrevented: false,
   };
 
-  // The happy path: form loaded, ordinary click, so the visitor stays on /donate.
-  it('scrolls on a plain click once the form has rendered', () => {
-    expect(shouldScrollToDonateForm(plain)).toBe(true);
+  // The happy path: script loaded, ordinary click, so the visitor stays on the page.
+  it('opens the pop-up on a plain click once the widget is defined', () => {
+    expect(shouldOpenDonateModal(plain)).toBe(true);
   });
 
-  // Script blocked or still loading: the card is empty, so go to Givebutter.
+  // Script blocked or still loading: the form cannot draw, so go to Givebutter.
   it('follows the link while Givebutter has not defined the widget', () => {
-    expect(shouldScrollToDonateForm({ ...plain, widgetDefined: false })).toBe(false);
+    expect(shouldOpenDonateModal({ ...plain, widgetDefined: false })).toBe(false);
   });
 
-  // No form on the page means there is nothing to scroll to.
-  it('follows the link on a page with no hero form', () => {
-    expect(shouldScrollToDonateForm({ ...plain, formPresent: false })).toBe(false);
+  // No pop-up on the page means there is nothing to open.
+  it('follows the link on a page with no pop-up', () => {
+    expect(shouldOpenDonateModal({ ...plain, modalPresent: false })).toBe(false);
   });
 
   // New-tab / new-window intents keep their browser meaning.
   it('follows the link for modified or non-primary clicks', () => {
     for (const k of ['metaKey', 'ctrlKey', 'shiftKey', 'altKey'] as const) {
-      expect(shouldScrollToDonateForm({ ...plain, [k]: true })).toBe(false);
+      expect(shouldOpenDonateModal({ ...plain, [k]: true })).toBe(false);
     }
-    expect(shouldScrollToDonateForm({ ...plain, button: 1 })).toBe(false);
+    expect(shouldOpenDonateModal({ ...plain, button: 1 })).toBe(false);
   });
 
   // Never fight another script that already handled the click.
   it('leaves a click another handler already took', () => {
-    expect(shouldScrollToDonateForm({ ...plain, defaultPrevented: true })).toBe(false);
+    expect(shouldOpenDonateModal({ ...plain, defaultPrevented: true })).toBe(false);
   });
 });

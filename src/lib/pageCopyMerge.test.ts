@@ -650,6 +650,24 @@ describe('mergeIntegrations', () => {
     expect(mergeIntegrations({ ...SETTINGS, givebutterAccountId: '' }).givebutterAccountId).toBeFalsy();
   });
 
+  // The donation form id follows the same fallback rule: a cleared box keeps
+  // the committed form, and a pasted one replaces it.
+  it('keeps the committed donation form id unless the editor pastes a new one', () => {
+    const withForm = { ...SETTINGS, givebutterDonateWidgetId: 'j2Ox12' };
+    expect(mergeIntegrations(withForm).givebutterDonateWidgetId).toBe('j2Ox12');
+    expect(
+      mergeIntegrations(withForm, { givebutterDonateWidgetId: ' ' }).givebutterDonateWidgetId,
+    ).toBe('j2Ox12');
+    expect(
+      mergeIntegrations(withForm, { givebutterDonateWidgetId: 'abc123' }).givebutterDonateWidgetId,
+    ).toBe('abc123');
+  });
+
+  // With neither side set there is no pop-up, so the id must come back falsy.
+  it('leaves the donation form id falsy when neither side sets it', () => {
+    expect(mergeIntegrations(SETTINGS).givebutterDonateWidgetId).toBeFalsy();
+  });
+
   // The escape hatch working — a verification tag and an end-of-page snippet both
   // reach the page they are meant to.
   it('takes custom head and body HTML the editor added', () => {

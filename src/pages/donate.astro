@@ -23,10 +23,11 @@ import MomentumFundPage from '../components/MomentumFundPage.astro';
 import { donatePage, settings } from '../lib/site';
 import { publishedEntries } from '../lib/drafts';
 import { loadIntegrations } from '../lib/integrationsContent';
-import { heroDonateFormId } from '../lib/givebutter';
+import { donateFormConfig, heroDonateFormId } from '../lib/givebutter';
+import GivebutterWarmup from '../components/GivebutterWarmup.astro';
 import { INCLUDE_DRAFTS } from '../lib/draftVisibility';
 import { loadMomentumSections } from '../lib/momentumSectionsContent';
-import { SECTION_KINDS, goalMetersMissingWidgetId } from '../lib/momentumSections';
+import { SECTION_KINDS, goalMetersMissingWidgetId, showsDonateForm } from '../lib/momentumSections';
 import { emptyGroups } from '../lib/sectionGroups';
 import { loadDonors } from '../lib/donorsContent';
 import {
@@ -90,13 +91,26 @@ const accomplishments = await loadAccomplishments();
 const pillars = await loadPillars();
 
 const frame = await loadDonateFrame(donatePage);
-const { givebutterAccountId } = await loadIntegrations(settings);
+const { givebutterAccountId, givebutterDonateWidgetId } = await loadIntegrations(settings);
+const donateUrl = await loadDonateUrl(donatePage.donateUrl);
+// The inline Givebutter form a narrative section can opt into (`donateForm`):
+// the same site-wide form the Donate pop-up shows, on the same $100 one-time
+// preset read from the donation link. Undefined while any piece is unset, and
+// the section then keeps its Donate button.
+const donateForm = donateFormConfig({
+  accountId: givebutterAccountId,
+  widgetId: givebutterDonateWidgetId,
+  donateUrl,
+});
+// Warm Givebutter's connections in <head> only when the form is really drawn
+// in the page, so it starts loading with the page rather than after it.
+const warmGivebutter = Boolean(donateForm) && showsDonateForm(sections);
 const copy = {
   ...donatePage,
   ...frame,
   accomplishments,
   pillars,
-  donateUrl: await loadDonateUrl(donatePage.donateUrl),
+  donateUrl,
   // The hero's Givebutter donation form — only when Givebutter's script will
   // actually load to draw it (see `heroDonateFormId`).
   heroDonateWidgetId: heroDonateFormId(frame.heroDonateWidgetId, givebutterAccountId),
@@ -125,11 +139,13 @@ if (sectionsWithEmptyGroups.length > 0) {
   title={donatePage.campaignName}
   description="Support Harvard Alumni in Tech. Your monthly gift powers the events, mentorship, and city chapters that help alumni find one another and move further together."
 >
+  {warmGivebutter ? <GivebutterWarmup slot="head" /> : null}
   <MomentumFundPage
     copy={copy}
     sections={sections}
     testimonials={testimonials}
     donors={donors}
     email={settings.contactEmail}
+    donateForm={donateForm}
   />
 </BaseLayout>

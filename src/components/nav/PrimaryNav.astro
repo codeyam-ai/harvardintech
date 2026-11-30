@@ -47,7 +47,10 @@ interface Props {
    *  pages, where the header asks for a gift ("Donate"). */
   ctaLabel?: string;
   /** True on the giving pages, where that link is the Donate pill: it takes
-   *  the shared Donate pill size (at least 118px wide, label centred). */
+   *  the shared Donate pill size (at least 118px wide, label centred) and the
+   *  same `data-give-button` marker as every other Donate button. Whether a
+   *  click opens the donation pop-up is decided by its href (DonateModal), so
+   *  the closed-campaign fallback link is never swallowed. */
   ctaGive?: boolean;
 }
 const { items, subscribeUrl, ctaLabel = 'Subscribe', ctaGive = false } = Astro.props as Props;
@@ -127,6 +130,7 @@ const { items, subscribeUrl, ctaLabel = 'Subscribe', ctaGive = false } = Astro.p
           class:list={['nav-menu-cta', 'btn', 'btn-solid', { 'nav-menu-cta--give': ctaGive }]}
           href={subscribeUrl}
           rel="noopener"
+          data-give-button={ctaGive ? '' : undefined}
         >
           {ctaLabel}
         </a>

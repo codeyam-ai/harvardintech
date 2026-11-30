@@ -3,6 +3,7 @@ kind: narrative
 title: Support Harvard Alumni in Tech
 kicker: The Momentum Fund
 ctaLabel: Donate
+donateForm: true
 order: 3
 ---
 

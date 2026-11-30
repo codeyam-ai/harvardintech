@@ -2,8 +2,9 @@
 //
 // No `fs`, no Astro imports, so this unit-tests directly — the same shape as
 // `./giving.ts`, which decides where a Give button points. This module decides
-// only one thing: whether the site ships Givebutter's loader script at all, and
-// at what URL.
+// whether the site ships Givebutter's loader script at all (and at what URL),
+// what the site-wide donation pop-up shows, and when a Donate click opens that
+// pop-up instead of leaving for Givebutter.
 //
 // The split matters. Givebutter's own instructions are "paste this <script> tag
 // into your <head>", and the site has a box that would take it verbatim — the
@@ -100,12 +101,113 @@ export function givebutterFormDefaults(donateUrl?: string): GivebutterFormDefaul
   return out;
 }
 
+export interface DonateFormConfig {
+  /** The Givebutter donation-form widget id (`id=` from its embed code). */
+  widgetId: string;
+  /** Preselected amount and frequency, read from the Donate link. */
+  amount?: string;
+  frequency?: GivebutterFrequency;
+  /** The Givebutter page every Donate link points at, trimmed. */
+  donateUrl: string;
+}
+
+/**
+ * What an embedded donation form should show — the site-wide pop-up and the
+ * inline form a /donate section can opt into (`donateForm`) — or `undefined`
+ * when the page should render neither.
+ *
+ * All three are required. No account id means no script, so the form would be
+ * an empty box. No form id means there is nothing to show. No donation link
+ * means giving is closed: no Donate link points at Givebutter, so nothing could
+ * open the pop-up, and an inline form would contradict the "opens soon" note.
+ * Blank and whitespace-only count as absent, as everywhere else in this module.
+ */
+export function donateFormConfig(opts: {
+  accountId?: string;
+  widgetId?: string;
+  donateUrl?: string;
+}): DonateFormConfig | undefined {
+  const widgetId = opts.widgetId?.trim();
+  const donateUrl = opts.donateUrl?.trim();
+  if (!widgetId || !donateUrl || !givebutterScriptSrc(opts.accountId)) return undefined;
+  return { widgetId, donateUrl, ...givebutterFormDefaults(donateUrl) };
+}
+
+export interface WarmupLink {
+  rel: 'preconnect' | 'preload';
+  href: string;
+  /** `preload` only: what is being fetched. */
+  as?: 'script';
+  /** Set for connections a CORS request will use (see below). */
+  crossorigin?: boolean;
+}
+
+/**
+ * `<link>` hints that start Givebutter's critical path early on a page that
+ * shows a donation form in its layout, or `[]` when no account is configured.
+ *
+ * The path, observed on /donate: the loader script (widgets.givebutter.com),
+ * then a CORS fetch of the form's settings (givebutter.com/elements/api), then
+ * the form's iframe (givebutter.com/embed), whose own assets come from
+ * givebuttercdn.com, js.givebutter.com and js.stripe.com.
+ *
+ * - The loader is PRELOADED, not just preconnected: the site injects it from a
+ *   deferred module script (so the CMS preview pane can skip it), which means
+ *   it is otherwise discovered only after the whole page has parsed. The
+ *   preload's URL is the exact one `givebutterScriptSrc` builds, so the later
+ *   injected tag reuses the response rather than fetching it twice.
+ * - givebutter.com is preconnected twice because a CORS fetch (the settings
+ *   call) and a plain request (the iframe) cannot share one connection.
+ * - The iframe's own asset hosts are preconnected too. Browsers that partition
+ *   connections by frame (current Chrome) will not hand these to the iframe,
+ *   so there they are a few idle sockets; elsewhere they save a handshake each.
+ */
+export function givebutterWarmupLinks(accountId?: string): WarmupLink[] {
+  const src = givebutterScriptSrc(accountId);
+  if (!src) return [];
+  return [
+    { rel: 'preload', as: 'script', href: src },
+    { rel: 'preconnect', href: 'https://givebutter.com', crossorigin: true },
+    { rel: 'preconnect', href: 'https://givebutter.com' },
+    { rel: 'preconnect', href: 'https://givebuttercdn.com' },
+    { rel: 'preconnect', href: 'https://js.givebutter.com' },
+    { rel: 'preconnect', href: 'https://js.stripe.com' },
+  ];
+}
+
+/**
+ * Does this link point at the Givebutter donation page, so a click on it may
+ * open the pop-up instead?
+ *
+ * Compared on origin + path, ignoring a trailing slash, the query and the hash:
+ * the Donate buttons all carry the one `donateUrl`, but an editor pasting the
+ * same page into body copy may drop `?amount=100&frequency=once` or add a
+ * tracking parameter, and it is still the same checkout. A different path on
+ * givebutter.com (another campaign) is NOT a match. Relative or unparseable
+ * hrefs never match, so a site link can never be swallowed by the pop-up.
+ */
+export function isDonateHref(href?: string | null, donateUrl?: string): boolean {
+  const a = href?.trim();
+  const b = donateUrl?.trim();
+  if (!a || !b) return false;
+  let left: URL;
+  let right: URL;
+  try {
+    left = new URL(a);
+    right = new URL(b);
+  } catch {
+    return false;
+  }
+  const path = (u: URL) => u.pathname.replace(/\/+$/, '');
+  return left.origin === right.origin && path(left) === path(right);
+}
+
 export interface GiveClickContext {
   /** Has Givebutter's script defined `<givebutter-widget>`? Until it has, the
-   *  hero form is only a loading card and the link must go to Givebutter. */
+   *  pop-up would hold only a loading card, so the link must go to Givebutter. */
   widgetDefined: boolean;
-  /** Is the hero form on this page at all? */
-  formPresent: boolean;
+  /** Is the donation pop-up on this page at all? */
+  modalPresent: boolean;
   /** `MouseEvent.button` — only the primary button is a plain "go" click. */
   button: number;
   metaKey: boolean;
@@ -117,17 +219,17 @@ export interface GiveClickContext {
 }
 
 /**
- * Should a Donate button click on /donate scroll to the hero form instead of
- * leaving for Givebutter?
+ * Should a click on a Donate link open the donation pop-up instead of leaving
+ * for Givebutter?
  *
- * Only a plain primary click, only when the form is present AND Givebutter's
- * script has drawn it. Every other case — script blocked or still loading, a
- * cmd/ctrl/shift-click asking for a new tab or window — follows the link's real
- * `href`, the Givebutter page, so no Donate button can ever lead to an empty
- * card.
+ * Only a plain primary click, only when the pop-up is on the page AND
+ * Givebutter's script has defined the widget. Every other case — script blocked
+ * or still loading, no JavaScript at all, a cmd/ctrl/shift/middle-click asking
+ * for a new tab or window — follows the link's real `href`, the Givebutter
+ * page, so no Donate button can ever lead to an empty box.
  */
-export function shouldScrollToDonateForm(ctx: GiveClickContext): boolean {
-  if (ctx.defaultPrevented || !ctx.formPresent || !ctx.widgetDefined) return false;
+export function shouldOpenDonateModal(ctx: GiveClickContext): boolean {
+  if (ctx.defaultPrevented || !ctx.modalPresent || !ctx.widgetDefined) return false;
   if (ctx.button !== 0) return false;
   return !(ctx.metaKey || ctx.ctrlKey || ctx.shiftKey || ctx.altKey);
 }

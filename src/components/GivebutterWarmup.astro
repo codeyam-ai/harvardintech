@@ -1,0 +1,28 @@
+---
+// Head hints for a page that draws a Givebutter donation form in its layout
+// (today: /donate, whose Momentum Fund section shows the form inline). Placed
+// by the page into BaseLayout's `head` slot, and only when that form is really
+// on the page — see `givebutterWarmupLinks` for which origins and why.
+//
+// Not site-wide: on every other page the form only exists inside the Donate
+// pop-up, which loads it at idle time anyway, and a preload of a script the
+// page might not need is a wasted fetch on every page view.
+import { settings } from '../lib/site';
+import { loadIntegrations } from '../lib/integrationsContent';
+import { givebutterWarmupLinks } from '../lib/givebutter';
+
+const { givebutterAccountId } = await loadIntegrations(settings);
+const links = givebutterWarmupLinks(givebutterAccountId);
+---
+
+{
+  links.map((link) => (
+    <link
+      rel={link.rel}
+      href={link.href}
+      as={link.as}
+      crossorigin={link.crossorigin ? 'anonymous' : undefined}
+      data-givebutter-warmup
+    />
+  ))
+}

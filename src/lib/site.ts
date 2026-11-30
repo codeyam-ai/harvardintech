@@ -46,6 +46,10 @@ export interface SiteSettings {
   // with no Givebutter account emits zero third-party markup. Required before
   // any goal-meter section can render a meter.
   givebutterAccountId?: string;
+  // Givebutter donation-form widget id — the `id=` value from its embed code.
+  // The form shown in the pop-up every Donate link opens. Empty/absent = no
+  // pop-up, and Donate links go to the Givebutter page.
+  givebutterDonateWidgetId?: string;
   // Raw HTML injected verbatim into every page's <head> / before </body>
   // (verification tags, pixels, chat widgets). Power-user escape hatch — the
   // snippet runs on every page, so only trusted markup belongs here.

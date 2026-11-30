@@ -9,6 +9,7 @@ import {
   resolveLayout,
   sectionHeading,
   sectionKicker,
+  showsDonateForm,
   tintedFlags,
   unknownSectionKinds,
 } from './momentumSections';
@@ -116,6 +117,33 @@ describe('unknownSectionKinds', () => {
   // and warned about — the exact silent failure this guards.
   it('does not report the mission kind', () => {
     expect(unknownSectionKinds([{ kind: 'mission' }])).toEqual([]);
+  });
+});
+
+describe('showsDonateForm', () => {
+  // The live page: the Momentum Fund narrative carries the form.
+  it('is true when a shown narrative section asks for the form', () => {
+    expect(showsDonateForm([{ kind: 'mission' }, { kind: 'narrative', donateForm: true }])).toBe(
+      true,
+    );
+  });
+
+  // No section asks, so the page needs no Givebutter warm-up.
+  it('is false when no section asks for the form', () => {
+    expect(showsDonateForm([{ kind: 'narrative' }, { kind: 'narrative', donateForm: false }])).toBe(
+      false,
+    );
+  });
+
+  // Only narratives draw the form; the switch on another kind does nothing.
+  it('ignores the switch on a kind that cannot draw the form', () => {
+    expect(showsDonateForm([{ kind: 'pillars', donateForm: true }])).toBe(false);
+  });
+
+  // A drafted or coming-soon band is not drawn, so its form is not on the page.
+  it('ignores drafted and coming-soon sections', () => {
+    expect(showsDonateForm([{ kind: 'narrative', donateForm: true, draft: true }])).toBe(false);
+    expect(showsDonateForm([{ kind: 'narrative', donateForm: true, comingSoon: true }])).toBe(false);
   });
 });
 
