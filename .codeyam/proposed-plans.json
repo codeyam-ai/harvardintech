@@ -3088,6 +3088,11 @@
       "at": "2026-11-27T19:40:51.093804271+00:00",
       "feature": "Site components linked to the screenshots that show them",
       "notes": "Metadata-only cycle: 52 glossary entries with scenarios satisfiers for .astro components. The full suite (1981 tests) is green. Finalize and push are clean, and main is pushed. Plan #3 'Skip type checks on content-only edits (ne)' is queue…"
+    },
+    {
+      "at": "2026-11-30T06:02:11.049313270+00:00",
+      "feature": "/donate rebuilt from the board's fundraising doc",
+      "notes": "Both source commits (a574b824, b7eef945) were pushed mid-session via push --allow-deferred at the user's request, then covered by session-finalize; 5f29cf14 carries the codeyam state. Live /donate was verified against the current Google Do…"
     }
   ],
   "syntheses": [
