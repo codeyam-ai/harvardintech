@@ -1,5 +1,5 @@
 ---
-title: 'Sustain organizational momentum: $25,000 goal'
+title: 'Sustaining organizational momentum: $25,000 goal'
 description: 'Our initial fundraising goal will be used to sustain the momentum of HIT, allowing us to cover operating costs like Mailchimp fees, event production, organizational insurance, and additional service & professional fees.'
 group: priorities
 order: 1

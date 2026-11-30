@@ -1,7 +1,7 @@
 ---
 kind: pillars
 kicker: What’s next
-title: Our 2026 - 2027 priorities
+title: Our 2026 - 2027 milestones and goals
 group: priorities
 layout: list
 ctaLabel: Donate
