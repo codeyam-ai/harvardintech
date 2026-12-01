@@ -624,6 +624,22 @@ def _consume_question_bounce(project_dir, session_id):
         return False
 
 
+def _chosen_answer(event_data, question_text):
+    """The label the reader chose for `question_text`, or None.
+
+    The tool's response keys answers by question text. Recorded so the copy
+    check can see that the user already chose a direction and must not tell
+    the agent to decide it alone (`question_log::newest_user_answer`). Any
+    shape other than a string answer — no response, a typed note, a list —
+    reads as no answer rather than an error."""
+    response = event_data.get("tool_response")
+    answers = response.get("answers") if isinstance(response, dict) else None
+    if not isinstance(answers, dict):
+        return None
+    answer = answers.get(question_text)
+    return answer if isinstance(answer, str) else None
+
+
 def _log_question_copy(project_dir, event_data, in_cycle=True, injected=None):
     """Append one line per question asked, to .codeyam/logs/question-copy.jsonl.
 
@@ -700,6 +716,7 @@ def _log_question_copy(project_dir, event_data, in_cycle=True, injected=None):
                             # `_injected_answer_source`), else `user`.
                             "answerSource": "injected" if injected else "user",
                             "injectedBy": injected[0] if injected else None,
+                            "answer": _chosen_answer(event_data, text),
                         }
                     )
                     + "\n"
@@ -1350,7 +1367,41 @@ def _stale_wakeup_decision(prompt_text, check, question_open):
             return None
     if not _is_wakeup_template_only(prompt_text, tokens):
         return None
+    # A stale reminder for a step this open cycle already finished still owes
+    # the current step a turn when nothing else will wake the agent (VM-16):
+    # let it through so `_stale_wakeup_lines` can hand over the resume.
+    if _stale_wakeup_resume(prompt_text, check):
+        return None
     return _STALE_WAKEUP_BLOCK_REASON
+
+
+def _stale_wakeup_resume(prompt_text, check):
+    """The editor's resume text for the first STALE token in `prompt_text`
+    whose verdict carries one, or None. The editor decides (`wakeup-check`'s
+    `resume`): set only when the reminder's step is behind the current step of
+    an open cycle and nothing else will wake the agent."""
+    for token in _wakeup_tokens(prompt_text):
+        verdict = check(token)
+        if verdict and verdict.get("stale") is True:
+            resume = verdict.get("resume")
+            if isinstance(resume, str) and resume.strip():
+                return resume
+    return None
+
+
+def _stale_wakeup_resume_block(resume):
+    """The `<stale-wakeup-resume>` lines handing the agent the current step's
+    resume in place of a dismissal."""
+    return [
+        "",
+        "<stale-wakeup-resume>",
+        "A leftover check-in reminder fired for a step that has already finished, "
+        "but the workflow is still mid-cycle and nothing else will wake you:",
+        f"  {resume}",
+        "Do not dismiss this turn. Tell the user in one line that you are picking "
+        "the workflow back up, then do it.",
+        "</stale-wakeup-resume>",
+    ]
 
 
 def _stale_wakeup_lines(project_dir, event_data, check=None):
@@ -1358,11 +1409,18 @@ def _stale_wakeup_lines(project_dir, event_data, check=None):
 
     Only a token the editor itself judges STALE produces one; a LIVE or
     WAITING wakeup, or one the editor could not judge, passes through
-    untouched."""
+    untouched. A STALE token whose verdict carries a `resume` yields the
+    `<stale-wakeup-resume>` block instead — unless a question to the user is
+    open, where re-asking it is the turn's job and the dismissal stands. Must
+    be read before the prompt hook removes the awaiting-user marker."""
     if check is None:
         check = _wakeup_checker(project_dir)
 
     prompt_text = event_data.get("prompt")
+    if not _question_open(project_dir):
+        resume = _stale_wakeup_resume(prompt_text, check)
+        if resume:
+            return _stale_wakeup_resume_block(resume)
     return _stale_wakeup_block(
         _stale_wakeup_reasons(prompt_text, check),
         end_loop=_stale_wakeup_ends_loop(prompt_text, check),

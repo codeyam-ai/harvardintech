@@ -752,10 +752,18 @@ def _question_copy_keyed_findings(row, labels=()):
     key, and the gate does not raise it twice."""
     findings = []
     for term in row.get("terms") or []:
+        # `blocking: false` is a word the project uses in its own domain
+        # ("push a face" in a CAD app): reported by the checker, never bounced.
+        # A row from an older binary has no `blocking` key and still bounces.
+        if term.get("blocking") is False:
+            continue
+        # Every un-glossed term in the question is listed in this one bounce,
+        # and the line says to gloss in place: swapping a flagged word for
+        # another ("merge" -> "main") is what made one question bounce 7 times.
         findings.append((
             f"term:{(term.get('term') or term.get('matched') or '').lower()}",
             f"`{term.get('matched') or term.get('term')}` is stated with no gloss — "
-            f"add the outcome, e.g. ({term.get('gloss')})",
+            f"keep the word and add the outcome, e.g. ({term.get('gloss')})",
         ))
     recommended = row.get("recommended")
     if recommended:
