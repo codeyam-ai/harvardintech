@@ -48,6 +48,7 @@ const config = donateFormConfig({
       id="donate-modal"
       aria-labelledby="donate-modal-title"
       data-donate-url={config.donateUrl}
+      aria-describedby={config.note ? 'donate-modal-note' : undefined}
     >
       <div class="donate-modal__panel">
         <div class="donate-modal__bar">
@@ -64,12 +65,22 @@ const config = donateFormConfig({
             <span aria-hidden="true">×</span>
           </button>
         </div>
+        {/* The fiscal sponsor's disclosure (Site settings → "Small print under
+            the donation form"), pinned under the title bar OUTSIDE the
+            scrolling body, so it is on screen the moment the pop-up opens on
+            any device, without scrolling. It replaces the under-form copy here
+            rather than repeating it. */}
+        {config.note ? (
+          <p class="donate-modal__note" id="donate-modal-note">
+            {config.note}
+          </p>
+        ) : null}
         <div class="donate-modal__body" data-donate-modal-body></div>
       </div>
       {/* The same form card the /donate section uses, frameless here because
           the dialog is the frame. Its placeholder covers the wait. */}
       <template data-donate-modal-widget>
-        <DonateFormCard config={config} variant="bare" />
+        <DonateFormCard config={config} variant="bare" showNote={false} />
       </template>
     </dialog>
   ) : null
@@ -250,6 +261,20 @@ const config = donateFormConfig({
     outline: 2px solid var(--crimson);
     outline-offset: 2px;
   }
+  /* Fine print, but legible: 12px (the site's type floor, typeFloor.test.ts)
+     in ink-2, which reads clearly on the pale band, rather than the paler
+     ink-3, which is hard to read at this size. */
+  .donate-modal__note {
+    flex: none;
+    margin: 0;
+    padding: 8px 20px 9px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--line);
+  }
   .donate-modal__body {
     flex: 1 1 auto;
     min-height: 0;
@@ -276,6 +301,9 @@ const config = donateFormConfig({
     }
     .donate-modal__body {
       padding: 0;
+    }
+    .donate-modal__note {
+      padding: 7px 16px 8px;
     }
   }
 </style>
