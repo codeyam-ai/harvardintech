@@ -5,7 +5,7 @@ title: Building a global alumni community to *inspire and steward the future of 
 order: 1
 ---
 
-Founded in 2013 as Harvard University’s official alumni organization for technology, Harvard Alumni in Tech’s mission is to build a global alumni community to inspire and steward the future of technology. We do so by:
+Founded in 2013 as Harvard University’s official alumni organization for technology, Harvard Alumni in Tech’s mission is to build a global alumni community to inspire and steward the future of technology. We aim to:
 
 - Develop thought leaders and ethical stewards of the broader tech community
 - Build a network of alumni who give back and support each other’s impact
