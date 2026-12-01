@@ -11,7 +11,7 @@ leads:
   - name: Stefan Pagacik
     role: Investor Community Co-Lead
     photo: /images/team/stefan-pagacik.webp
-    bio: "Stefan Pagacik (Harvard College; MBA, Suffolk University) is CEO and co-founder of AMPRESTA, a climate-risk financial intelligence firm, and co-founder of AI4Impact, an AI platform for impact financial products."
+    bio: "Stefan Pagacik is the CEO and co-founder of AMPRESTA, a climate-risk financial intelligence firm, and a former head of US operations for Worldwide Generation, a sustainability software reporting company based in the UK."
   - name: Kiran Govindaraju
     role: Investor Community Co-Lead
     photo: /images/team/kiran-govindaraju.webp
