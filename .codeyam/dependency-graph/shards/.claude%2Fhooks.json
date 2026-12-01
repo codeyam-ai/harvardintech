@@ -1186,7 +1186,8 @@
       ],
       "imports": [
         ".claude/hooks/editor-pretool-hook.py::_option_keyed_findings",
-        ".claude/hooks/editor-pretool-hook.py::_option_position"
+        ".claude/hooks/editor-pretool-hook.py::_option_position",
+        ".claude/hooks/editor-pretool-hook.py::main"
       ],
       "name": "_question_copy_keyed_findings"
     },
@@ -2543,6 +2544,7 @@
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
         ".claude/hooks/editor-pretool-hook.py::_is_parent_module_file",
+        ".claude/hooks/editor-pretool-hook.py::_question_copy_keyed_findings",
         ".claude/hooks/editor-pretool-hook.py::allow",
         ".claude/hooks/editor-pretool-hook.py::included_as_test_module",
         ".claude/hooks/editor-pretool-hook.py::windowed_handoff_read_tool"
@@ -3835,6 +3837,14 @@
       ],
       "name": "_carried_user_messages"
     },
+    ".claude/hooks/editor-step-hook.py::_chosen_answer": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_log_question_copy"
+      ],
+      "imports": [],
+      "name": "_chosen_answer"
+    },
     ".claude/hooks/editor-step-hook.py::_clear_step_context_marker": {
       "filePath": ".claude/hooks/editor-step-hook.py",
       "importedBy": [
@@ -4061,6 +4071,7 @@
         ".claude/hooks/editor-step-hook.py::_observe_question_answer"
       ],
       "imports": [
+        ".claude/hooks/editor-step-hook.py::_chosen_answer",
         ".claude/hooks/editor-step-hook.py::_consume_question_bounce",
         ".claude/hooks/editor-step-hook.py::_flagged_terms",
         ".claude/hooks/editor-step-hook.py::_injected_answer_source"
@@ -4193,6 +4204,7 @@
       "filePath": ".claude/hooks/editor-step-hook.py",
       "importedBy": [
         ".claude/hooks/editor-step-hook.py::_record_turn_wait",
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_lines",
         ".claude/hooks/editor-step-hook.py::_stale_wakeup_refusal"
       ],
       "imports": [],
@@ -4433,6 +4445,8 @@
       ],
       "imports": [
         ".claude/hooks/editor-step-hook.py::_is_wakeup_template_only",
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_lines",
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_resume",
         ".claude/hooks/editor-step-hook.py::_wakeup_tokens"
       ],
       "name": "_stale_wakeup_decision"
@@ -4450,12 +4464,16 @@
     ".claude/hooks/editor-step-hook.py::_stale_wakeup_lines": {
       "filePath": ".claude/hooks/editor-step-hook.py",
       "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_decision",
         ".claude/hooks/editor-step-hook.py::main"
       ],
       "imports": [
+        ".claude/hooks/editor-step-hook.py::_question_open",
         ".claude/hooks/editor-step-hook.py::_stale_wakeup_block",
         ".claude/hooks/editor-step-hook.py::_stale_wakeup_ends_loop",
         ".claude/hooks/editor-step-hook.py::_stale_wakeup_reasons",
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_resume",
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_resume_block",
         ".claude/hooks/editor-step-hook.py::_wakeup_checker"
       ],
       "name": "_stale_wakeup_lines"
@@ -4482,6 +4500,25 @@
         ".claude/hooks/editor-step-hook.py::_wakeup_tokens"
       ],
       "name": "_stale_wakeup_refusal"
+    },
+    ".claude/hooks/editor-step-hook.py::_stale_wakeup_resume": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_decision",
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_lines"
+      ],
+      "imports": [
+        ".claude/hooks/editor-step-hook.py::_wakeup_tokens"
+      ],
+      "name": "_stale_wakeup_resume"
+    },
+    ".claude/hooks/editor-step-hook.py::_stale_wakeup_resume_block": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_lines"
+      ],
+      "imports": [],
+      "name": "_stale_wakeup_resume_block"
     },
     ".claude/hooks/editor-step-hook.py::_stamp_explains_answer": {
       "filePath": ".claude/hooks/editor-step-hook.py",
@@ -4629,7 +4666,8 @@
         ".claude/hooks/editor-step-hook.py::_stale_wakeup_decision",
         ".claude/hooks/editor-step-hook.py::_stale_wakeup_ends_loop",
         ".claude/hooks/editor-step-hook.py::_stale_wakeup_reasons",
-        ".claude/hooks/editor-step-hook.py::_stale_wakeup_refusal"
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_refusal",
+        ".claude/hooks/editor-step-hook.py::_stale_wakeup_resume"
       ],
       "imports": [],
       "name": "_wakeup_tokens"

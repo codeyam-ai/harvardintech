@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-12-01T14:09:55Z",
+  "title": "Donate mission copy: We aim to",
+  "type": "content",
+  "userRequest": "## Summary\n\nCopy edit on /donate: the yellow \"Our Mission\" band's lead-in changes from \"We do so by:\" to \"We aim to:\". The new phrasing reads correctly with the three imperative bullets below it (\"Develop…\", \"Build…\", \"Produce…\"). That resolves open item 6 (\"We do so by: Develop…\" grammar) from `launch--apply-fundraising-page-doc-feedback-to-donate`.\n\n## Status: already committed and pushed\n\nThe user needed this live immediately, so the change was committed out-of-workflow (`codeyam-editor editor commit --out-of-workflow`; static checks and the test-cache gate passed) and pushed to `main` with `editor push --allow-deferred --reason \"this is a small copy change; just make the change\"`. The pushed tip is recorded as the tested tip. The branch-wide finalize is still owed, because it covers this commit plus the earlier `chore: refresh codeyam tooling` hook changes.\n\nBuild should **not** re-apply the edit. It only needs to finalize: confirm that no test or snapshot pins the old string, then run the finalize this push deferred.\n\n## Files touched\n\n- `src/content/momentumSections/mission.md`: body text, \"We do so by:\" → \"We aim to:\"\n\n## Notes\n\n- The live preview reads content from the sandbox copy at `.codeyam/tmp/content-sandbox/content`, which was seeded before the edit. The same one-line edit was applied there so the preview showed the change. Restarting the dev server alone did not reseed it.\n- No scenarios were registered. The existing /donate page view covers it (`/donate#mission`).\n- Verified in the preview: the mission band reads \"…steward the future of technology. We aim to:\" followed by the three bullets.\n\n## Scenarios to Demonstrate\n\n- /donate, mission band: the lead-in reads \"We aim to:\" above the three bullets.",
+  "description": "Changed the /donate Our Mission band lead-in from \"We do so by:\" to \"We aim to:\" so it reads correctly with the three imperative bullets below it. The edit was committed and pushed out of workflow earlier (ea8f8983); this cycle closes it with the full check. Scope verdict: a copy edit that delivers no project deliverable and defers none. While working on it we found that the Live Preview reads a stale content snapshot (.codeyam/tmp/content-sandbox-active) after a direct src/content edit; a bug report was handed to the owner to plan separately.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/dependency-graph/index.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/.claude%2Fhooks.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/completed/donate-mission-copy-we-aim-to.md",
+      "status": "added"
+    },
+    {
+      "path": ".gitignore",
+      "status": "modified"
+    },
+    {
+      "path": "package-lock.json",
+      "status": "modified"
+    }
+  ],
+  "testResults": {
+    "total": 2051,
+    "passed": 2051,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 2051,
+        "passed": 2051
+      }
+    ]
+  }
+}
