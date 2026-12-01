@@ -730,17 +730,18 @@ describe('committed nav.json', () => {
     expect(fourthLevel).toEqual([]);
   });
 
-  // While the fundraising pages are unlisted (owner, 2026-11-16 — see
-  // src/lib/unlistedPages.ts), Get involved is a plain link to /volunteer/ and
-  // no menu item reaches /donate or /sponsor.
-  it('points Get involved straight at volunteering, with no fundraising links', () => {
+  // /donate relaunched on its own (owner, 2026-11-30) while /sponsor stays
+  // unlisted (see src/lib/unlistedPages.ts): Get involved is a dropdown of
+  // Volunteer and Donate, and no menu item reaches /sponsor.
+  it('lists Volunteer and Donate under Get involved, with no sponsorship link', () => {
     const group = nav.items.find((i) => i.label === 'Get involved');
-    expect(group?.url).toBe('/volunteer/');
-    expect(group?.children).toBeUndefined();
+    expect(group?.url).toBeUndefined();
+    expect(group?.children?.map((c) => [c.label, c.url])).toEqual([
+      ['Volunteer', '/volunteer/'],
+      ['Donate', '/donate/'],
+    ]);
 
-    const urls = JSON.stringify(nav);
-    expect(urls).not.toContain('/donate');
-    expect(urls).not.toContain('/sponsor');
+    expect(JSON.stringify(nav)).not.toContain('/sponsor');
   });
 
   // The newsletter link must reach the sign-up form everyone else on the site

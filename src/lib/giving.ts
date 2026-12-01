@@ -96,3 +96,16 @@ export function resolveGiveCtaHref({
 }: Pick<GiveHrefOptions, 'donateUrl'>): string | undefined {
   return donateUrl?.trim() || undefined;
 }
+
+/**
+ * The homepage Momentum Fund band's default body copy.
+ *
+ * Once giving is open it speaks to a gift that can be made today (owner-dictated
+ * copy, 2026-12-01). Before then it must not describe a gift as possible, so it
+ * says what the campaign will fund instead.
+ */
+export function givingBandBlurb(open: boolean): string {
+  return open
+    ? 'The Momentum Fund is Harvard Alumni in Tech’s first fundraising campaign. Your gift helps support our mission of building a global alumni community to inspire and steward the future of technology.'
+    : 'Our first fundraising campaign will fund in-person events, new chapters, and our global community, keeping Harvard Alumni in Tech free and open to every alum in technology.';
+}

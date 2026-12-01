@@ -59,7 +59,16 @@
     },
     {
       "label": "Get involved",
-      "url": "/volunteer/"
+      "children": [
+        {
+          "label": "Volunteer",
+          "url": "/volunteer/"
+        },
+        {
+          "label": "Donate",
+          "url": "/donate/"
+        }
+      ]
     }
   ]
 }

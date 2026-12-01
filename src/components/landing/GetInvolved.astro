@@ -13,17 +13,15 @@ import { withBase } from '../../lib/url';
 
 <section class="getinv" id="get-involved">
   <div class="wrap getinv-in">
-    <div>
-      <span class="kick" style="color:var(--white)">Get involved</span>
-      <h2>Bring Harvard Alumni in Tech to your city.</h2>
-      <p>
-        We're a volunteer-run community. Whether you want to speak, host, or
-        help run a chapter, there are plenty of ways to get involved and help
-        grow our network!
-      </p>
-    </div>
+    <span class="kick" style="color:var(--white)">Get involved</span>
+    <h2>Bring Harvard Alumni in Tech to your city.</h2>
+    <p>
+      We're a volunteer-run community. Whether you want to speak, host, or
+      help run a chapter, there are plenty of ways to get involved and help
+      grow our network!
+    </p>
     <div class="getinv-actions">
-      <a class="btn btn-solid" href={withBase(VOLUNTEER_PATH)}>Volunteer with us</a>
+      <a class="btn btn-light" href={withBase(VOLUNTEER_PATH)}>Volunteer with us</a>
       {/* "Sponsor or host" withdrawn while /sponsor is unlisted (owner, 2026-11-16). */}
     </div>
   </div>
@@ -35,11 +33,9 @@ import { withBase } from '../../lib/url';
     color: var(--white);
     border-bottom: 1px solid var(--line);
   }
+  /* One column (owner, 2026-12-01): the action sits under the copy, the same
+     shape as the crimson Momentum Fund band directly below it. */
   .getinv-in {
-    display: grid;
-    grid-template-columns: 1.3fr 0.7fr;
-    gap: 40px;
-    align-items: center;
     /* The band is one of two full-bleed colour fields in the page's rhythm, and
        colour needs more margin than paper does: at the old 72px the headline sat
        close enough to the edges to read as cramped against the section above. */
@@ -65,38 +61,24 @@ import { withBase } from '../../lib/url';
     max-width: 54ch;
     margin: 0;
   }
-  /* Stacked rather than side by side: the two actions are alternatives, not a
-     primary with an afterthought, so equal width reads as equal standing. The
-     column is capped and pushed right so it stays a block against the headline
-     instead of stretching across the band. */
   .getinv-actions {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-    width: 100%;
-    max-width: 300px;
-    margin-left: auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 28px;
+    margin-top: 28px;
   }
-  .getinv-actions .btn {
-    font-size: 16px;
-    padding: 18px 28px;
-    text-align: center;
-  }
-  .getinv .btn-solid {
-    background: var(--white);
+  /* Same pill as the Donate button in the band below: the shared light fill,
+     ink label on the ink band, and the Donate pill's height (1.5px border). */
+  .getinv .btn-light {
     color: var(--ink);
-  }
-  .getinv .btn-solid:hover {
-    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid transparent;
+    min-width: 118px;
+    text-align: center;
   }
   @media (max-width: 820px) {
     .getinv-in {
-      grid-template-columns: 1fr;
       padding: 56px 24px;
-    }
-    .getinv-actions {
-      margin-left: 0;
     }
   }
 </style>

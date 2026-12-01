@@ -2289,6 +2289,12 @@
     "testFile": "src/lib/givebutter.test.ts"
   },
   {
+    "description": "Default body copy for the homepage Momentum Fund band: the owner-dictated campaign sentence when giving is open, a what-it-will-fund sentence that never mentions a gift while closed.",
+    "filePath": "src/lib/giving.ts",
+    "name": "givingBandBlurb",
+    "testFile": "src/lib/giving.test.ts"
+  },
+  {
     "description": "The slugs of goal-meter sections carrying no widget id, for an advisory console.warn at build time. This state needs naming precisely because it is SILENT: a meter section with no id renders nothing at all, which is the designed behaviour and also exactly what a section an editor forgot looks like. unknownSectionKinds covers the mistyped-kind case; this covers the right-kind-wrong-field one, and the slug is what makes it diagnosable. Blank and whitespace-only count as missing, matching the component, since both render nothing. Advisory and never build-failing, the same contract its sibling carries.",
     "filePath": "src/lib/momentumSections.ts",
     "name": "goalMetersMissingWidgetId",

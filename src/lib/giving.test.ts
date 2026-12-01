@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { resolveGiveHref, resolveGiveCtaHref, isGivingOpen, showGiveCta, giveVariant } from './giving';
+import {
+  resolveGiveHref,
+  resolveGiveCtaHref,
+  isGivingOpen,
+  showGiveCta,
+  giveVariant,
+  givingBandBlurb,
+} from './giving';
 
 const EMAIL = 'ben@harvardintech.com';
 
@@ -177,5 +184,34 @@ describe('giveVariant', () => {
   it('treats an unknown style as the solid pill', () => {
     expect(giveVariant('secondry')).toBe('crimson');
     expect(giveVariant('outline')).toBe('crimson');
+  });
+});
+
+describe('givingBandBlurb', () => {
+  // Once giving is open the band carries the owner-dictated Momentum Fund copy.
+  it('names the Momentum Fund and the mission when giving is open', () => {
+    expect(givingBandBlurb(true)).toBe(
+      'The Momentum Fund is Harvard Alumni in Tech’s first fundraising campaign. Your gift helps support our mission of building a global alumni community to inspire and steward the future of technology.',
+    );
+  });
+
+  // Before launch the band must not describe a gift as possible today.
+  it('never mentions a gift while giving is closed', () => {
+    const closed = givingBandBlurb(false);
+    expect(closed.toLowerCase()).not.toContain('your gift');
+    expect(closed).toContain('will fund');
+  });
+
+  // The two states are different copy, so the switch is real.
+  it('returns different copy for open and closed', () => {
+    expect(givingBandBlurb(true)).not.toBe(givingBandBlurb(false));
+  });
+
+  // Both states read as finished sentences with no stray whitespace.
+  it('returns trimmed full sentences in both states', () => {
+    for (const s of [givingBandBlurb(true), givingBandBlurb(false)]) {
+      expect(s).toBe(s.trim());
+      expect(s.endsWith('.')).toBe(true);
+    }
   });
 });

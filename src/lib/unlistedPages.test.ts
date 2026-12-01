@@ -3,10 +3,17 @@ import { describe, it, expect } from 'vitest';
 import { isUnlistedPath, isUnlistedUrl } from './unlistedPages';
 
 describe('isUnlistedPath', () => {
-  // Both fundraising pages, with or without a trailing slash or a sub-path.
-  it('matches /donate and /sponsor in every shape', () => {
-    for (const p of ['/donate', '/donate/', '/donate/thanks/', '/sponsor', '/sponsor/', '/admin/', '/admin/blog/x/']) {
+  // The sponsorship page and the CMS, with or without a trailing slash or a sub-path.
+  it('matches /sponsor and /admin in every shape', () => {
+    for (const p of ['/sponsor', '/sponsor/', '/sponsor/x/', '/admin', '/admin/', '/admin/blog/x/']) {
       expect(isUnlistedPath(p)).toBe(true);
+    }
+  });
+
+  // /donate relaunched publicly (owner, 2026-11-30), so it is listed again.
+  it('lists /donate in every shape', () => {
+    for (const p of ['/donate', '/donate/', '/donate/thanks/']) {
+      expect(isUnlistedPath(p)).toBe(false);
     }
   });
 
@@ -21,7 +28,8 @@ describe('isUnlistedPath', () => {
 describe('isUnlistedUrl', () => {
   // The sitemap passes full URLs; on a subpath deploy the base is stripped first.
   it('reads full URLs on both the custom domain and a subpath deploy', () => {
-    expect(isUnlistedUrl('https://harvardintech.com/donate/')).toBe(true);
+    expect(isUnlistedUrl('https://harvardintech.com/sponsor/')).toBe(true);
+    expect(isUnlistedUrl('https://harvardintech.com/donate/')).toBe(false);
     expect(isUnlistedUrl('https://codeyam-ai.github.io/harvardintech/sponsor/', '/harvardintech')).toBe(true);
     expect(isUnlistedUrl('https://harvardintech.com/events/')).toBe(false);
   });

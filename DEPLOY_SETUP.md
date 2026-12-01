@@ -23,13 +23,15 @@ Change it with `gh secret set ADMIN_PASSPHRASE --repo codeyam-ai/harvardintech`
 still needs a GitHub token.
 
 **Unlisted pages.** `src/lib/unlistedPages.ts` lists pages that are built and
-reachable by URL but kept out of sight: `/admin`, `/donate`, `/sponsor`. They
-carry `noindex`, robots.txt disallows them, the sitemap omits them, and nothing
-links to them. **To bring Donate/Sponsor back:** remove them from that list,
-restore the "Get involved" dropdown in `src/data/nav.json`, untick Draft on the
-homepage "Giving campaign" band, and restore the sponsor cards/button in
-`SupportUs.astro` and `GetInvolved.astro` (each has a comment marking what was
-withdrawn).
+reachable by URL but kept out of sight: `/admin` and `/sponsor`. They carry
+`noindex`, robots.txt disallows them, the sitemap omits them, and nothing links
+to them. `/donate` relaunched publicly on 2026-11-30 (indexed, in the sitemap,
+under "Get involved" in the menu, and linked from the homepage Momentum Fund
+band). **To bring Sponsor back:** remove `/sponsor` from that list, remove
+`noindex` from `src/pages/sponsor.astro`, add a Sponsorship entry to the "Get
+involved" dropdown in `src/data/nav.json`, and restore the sponsor cards/button
+in `SupportUs.astro` and `GetInvolved.astro` (each has a comment marking what
+was withdrawn).
 
 **DNS (GoDaddy).** Apex `@` A records → `185.199.108.153`, `185.199.109.153`,
 `185.199.110.153`, `185.199.111.153`; `www` CNAME → `codeyam-ai.github.io`. The
