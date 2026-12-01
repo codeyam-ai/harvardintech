@@ -1889,10 +1889,11 @@
         "fnd-489d51ed84e3"
       ],
       "evidenceSessions": 1,
-      "ideaRank": 2,
+      "ideaRank": 3,
+      "missedPasses": 1,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 223,
+        "score": 175,
         "notVerified": true
       }
     },
@@ -1912,10 +1913,11 @@
         "fnd-cfcf884fba2b"
       ],
       "evidenceSessions": 1,
-      "ideaRank": 3,
+      "ideaRank": 4,
+      "missedPasses": 1,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 179,
+        "score": 140,
         "notVerified": true
       }
     },
@@ -1929,15 +1931,18 @@
       "status": "pending",
       "proposedAt": "2026-11-10T17:07:08.625205929+00:00",
       "kind": "tech-debt",
-      "sightings": 1,
+      "sightings": 2,
       "evidenceIds": [
-        "fnd-2e060d54d39b"
+        "fnd-2e060d54d39b",
+        "fnd-e636420a1365",
+        "fnd-937d748c3e09",
+        "fnd-1f7bd39af042"
       ],
-      "evidenceSessions": 1,
-      "ideaRank": 4,
+      "evidenceSessions": 4,
+      "ideaRank": 1,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 179,
+        "score": 404,
         "notVerified": true
       }
     },
@@ -1957,10 +1962,11 @@
         "fnd-10306959aec3"
       ],
       "evidenceSessions": 1,
-      "ideaRank": 1,
+      "ideaRank": 2,
+      "missedPasses": 1,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 235,
+        "score": 184,
         "notVerified": true
       }
     }
@@ -3093,6 +3099,11 @@
       "at": "2026-11-30T06:02:11.049313270+00:00",
       "feature": "/donate rebuilt from the board's fundraising doc",
       "notes": "Both source commits (a574b824, b7eef945) were pushed mid-session via push --allow-deferred at the user's request, then covered by session-finalize; 5f29cf14 carries the codeyam state. Live /donate was verified against the current Google Do…"
+    },
+    {
+      "at": "2026-12-01T04:04:31.645585130+00:00",
+      "feature": "Giving is open on /donate",
+      "notes": "Giving is live on /donate (still unlisted; relaunch plan launch--relaunch-donate-page-on-11-30 is ready and now notes the homepage band's /sponsor link). /sponsor stays hidden by owner decision. Givebutter form widget j2Ox12 is a site sett…"
     }
   ],
   "syntheses": [
@@ -3354,6 +3365,59 @@
         "finishing-a-change-can-be-blocked-by-a-file-the-editor-itself-just-wrote"
       ],
       "notes": "The urgent-publish-on-main friction (fnd-3c09c00b2af8, fnd-295d9bc6eeee, plus this session) and the capture/dev-server reload race (fnd-e0b11615133b plus this session) now span multiple sessions. Their fix lives in codeyam-editor source, not this repo, so it can't be stated as a buildable change here; left as findings for the CodeYam team."
+    },
+    {
+      "at": "2026-12-01T04:04:31.645585130+00:00",
+      "consumedIds": [
+        "obs-4d38f73c5aa7",
+        "obs-12630fa0e6c9",
+        "obs-1a5cd34d380c",
+        "obs-e0e9ca691f0e",
+        "obs-d180cefdd005",
+        "obs-5514da1b4b4b",
+        "obs-b75c908714f4",
+        "obs-0a6c73721325",
+        "obs-1949a201aaa2"
+      ],
+      "notes": "No app idea clears the bar: the recurring evidence (obs-4d38f73c5aa7, obs-1a5cd34d380c, obs-e0e9ca691f0e) is about wanting content live before the editor's checks finish, which is CodeYam workflow friction, not an app feature."
+    },
+    {
+      "at": "2026-12-01T04:04:31.645585130+00:00",
+      "lane": "app",
+      "consumedIds": [
+        "fnd-5235644a714b",
+        "fnd-59237cfe520c",
+        "fnd-ecd0cd7b4f14",
+        "fnd-676693c24018",
+        "fnd-0e9c1d45fe97",
+        "fnd-41ca92ae23ae",
+        "fnd-0075d6010e03"
+      ],
+      "notes": "fnd-59237cfe520c (preview marker stripped by the schema) is already fixed and guarded by src/lib/previewSchemaCoverage.test.ts. fnd-ecd0cd7b4f14 is owner-pending content, not debt (the Founding Supporter button has since shipped). fnd-676693c24018 is a file-size note, discarded per the rules. fnd-5235644a714b is a single impact-less sighting.",
+      "cycle": "Giving is open on /donate"
+    },
+    {
+      "at": "2026-12-01T04:04:31.645585130+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-e636420a1365",
+        "fnd-a40cdada05de",
+        "fnd-daed52a23865",
+        "fnd-937d748c3e09",
+        "fnd-8b4ac3d57ada",
+        "fnd-6d6e6f4eeef3",
+        "fnd-1f7bd39af042",
+        "fnd-113e6c22fbac",
+        "fnd-aa03f72b500d",
+        "fnd-1c290e616a74",
+        "fnd-1866dbf054a0"
+      ],
+      "keptIds": [
+        "finishing-a-change-can-be-blocked-by-a-file-the-editor-itself-just-wrote"
+      ],
+      "refused": 2,
+      "notes": "fnd-a40cdada05de and fnd-daed52a23865 are single time-lost sightings with no matching theme; not admitted.",
+      "cycle": "Giving is open on /donate"
     }
   ]
 }
