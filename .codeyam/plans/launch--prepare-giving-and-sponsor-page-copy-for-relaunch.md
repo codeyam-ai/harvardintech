@@ -8,6 +8,8 @@ source: manual
 
 ## Summary
 
+> **Status 2026-11-30: the /donate half is DONE.** The owner's copy doc ("HIT Fundraising Page") was applied to /donate by `launch--apply-fundraising-page-doc-feedback-to-donate` (completed) and re-checked against the doc on 2026-11-30. **Only the /sponsor half below is still open.** When building, skip every /donate row.
+
 Get the hidden fundraising pages ready to come back. /donate (the Momentum Fund page) and /sponsor (Sponsorship) are still unlisted: you can open them by URL, but search engines are told to skip them and nothing on the site links to them. This plan covers two things. (1) A **copy sheet** lists every piece of visitor-facing text on both pages: its current wording, where it appears, the file and field it lives in, and any limits that can break the layout. The owner fills it in from their WIP copy doc. (2) The build then applies the sheet in one bulk pass and checks every affected screen at desktop and phone width, so the new copy cannot break the UI/UX. **Relisting the pages and bringing back navigation stays out of this plan.** That waits on Nicole/Ben deciding whether one page or both ship, and how the main page links to them. It is already planned in `launch--relaunch-donate-page-on-11-30` and `launch--relaunch-sponsor-page-on-11-30`.
 
 ## Key Decisions

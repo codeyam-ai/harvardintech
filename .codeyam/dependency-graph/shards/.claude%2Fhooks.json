@@ -983,6 +983,7 @@
         ".claude/hooks/editor-pretool-hook.py::_pipeline_carves_by_line_count",
         ".claude/hooks/editor-pretool-hook.py::_rewrite_sources",
         ".claude/hooks/editor-pretool-hook.py::preview_origin_hand_write_target",
+        ".claude/hooks/editor-pretool-hook.py::quality_approval_forgery",
         ".claude/hooks/editor-pretool-hook.py::script_run_write_targets",
         ".claude/hooks/editor-pretool-hook.py::split_by_script_target",
         ".claude/hooks/editor-pretool-hook.py::terminal_only_paths"
@@ -1786,6 +1787,25 @@
       ],
       "name": "_write_data_spans"
     },
+    ".claude/hooks/editor-pretool-hook.py::acceptance_section": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::acceptance_table_edit_target"
+      ],
+      "imports": [],
+      "name": "acceptance_section"
+    },
+    ".claude/hooks/editor-pretool-hook.py::acceptance_table_edit_target": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::main"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::acceptance_section",
+        ".claude/hooks/editor-pretool-hook.py::edited_text"
+      ],
+      "name": "acceptance_table_edit_target"
+    },
     ".claude/hooks/editor-pretool-hook.py::accessed_inspector": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -1982,6 +2002,14 @@
       ],
       "name": "describe_call"
     },
+    ".claude/hooks/editor-pretool-hook.py::describe_json_error": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::editor_config_parse_refusal"
+      ],
+      "imports": [],
+      "name": "describe_json_error"
+    },
     ".claude/hooks/editor-pretool-hook.py::dewindowed_live_handoff": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -2015,6 +2043,7 @@
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
         ".claude/hooks/editor-pretool-hook.py::_inferred_target_refusal",
+        ".claude/hooks/editor-pretool-hook.py::editor_config_parse_refusal",
         ".claude/hooks/editor-pretool-hook.py::scripted_rewrite_refusal",
         ".claude/hooks/editor-pretool-hook.py::textual_json_rewrite_refusal",
         ".claude/hooks/editor-pretool-hook.py::untracked_source_append_refusal",
@@ -2022,6 +2051,46 @@
       ],
       "imports": [],
       "name": "edit_vocab"
+    },
+    ".claude/hooks/editor-pretool-hook.py::edited_text": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::acceptance_table_edit_target",
+        ".claude/hooks/editor-pretool-hook.py::editor_config_edit_parse_error"
+      ],
+      "imports": [],
+      "name": "edited_text"
+    },
+    ".claude/hooks/editor-pretool-hook.py::editor_config_edit_parse_error": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::main"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::edited_text",
+        ".claude/hooks/editor-pretool-hook.py::editor_config_rel",
+        ".claude/hooks/editor-pretool-hook.py::json_parse_error"
+      ],
+      "name": "editor_config_edit_parse_error"
+    },
+    ".claude/hooks/editor-pretool-hook.py::editor_config_parse_refusal": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::main"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::describe_json_error",
+        ".claude/hooks/editor-pretool-hook.py::edit_vocab"
+      ],
+      "name": "editor_config_parse_refusal"
+    },
+    ".claude/hooks/editor-pretool-hook.py::editor_config_rel": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::editor_config_edit_parse_error"
+      ],
+      "imports": [],
+      "name": "editor_config_rel"
     },
     ".claude/hooks/editor-pretool-hook.py::edits_only_inline_tests": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -2044,6 +2113,7 @@
         ".claude/hooks/editor-pretool-hook.py::build_output_deletion_nudge",
         ".claude/hooks/editor-pretool-hook.py::inspector_nudge",
         ".claude/hooks/editor-pretool-hook.py::is_textual_json_transform",
+        ".claude/hooks/editor-pretool-hook.py::quality_approval_forgery",
         ".claude/hooks/editor-pretool-hook.py::scripted_state_read_target",
         ".claude/hooks/editor-pretool-hook.py::self_matching_kill",
         ".claude/hooks/editor-pretool-hook.py::unbounded_background_poll",
@@ -2412,6 +2482,14 @@
       ],
       "name": "is_textual_json_transform"
     },
+    ".claude/hooks/editor-pretool-hook.py::json_parse_error": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::editor_config_edit_parse_error"
+      ],
+      "imports": [],
+      "name": "json_parse_error"
+    },
     ".claude/hooks/editor-pretool-hook.py::line_budget_refusal": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
       "importedBy": [
@@ -2478,6 +2556,7 @@
         ".claude/hooks/editor-pretool-hook.py::_test_run_block_message",
         ".claude/hooks/editor-pretool-hook.py::_unbounded_poll_guard",
         ".claude/hooks/editor-pretool-hook.py::_uses_pcre_grep",
+        ".claude/hooks/editor-pretool-hook.py::acceptance_table_edit_target",
         ".claude/hooks/editor-pretool-hook.py::allow",
         ".claude/hooks/editor-pretool-hook.py::block",
         ".claude/hooks/editor-pretool-hook.py::build_output_deletion_nudge",
@@ -2489,6 +2568,8 @@
         ".claude/hooks/editor-pretool-hook.py::compound_stage_evidence",
         ".claude/hooks/editor-pretool-hook.py::describe_call",
         ".claude/hooks/editor-pretool-hook.py::dewindowed_live_handoff",
+        ".claude/hooks/editor-pretool-hook.py::editor_config_edit_parse_error",
+        ".claude/hooks/editor-pretool-hook.py::editor_config_parse_refusal",
         ".claude/hooks/editor-pretool-hook.py::explain_requested",
         ".claude/hooks/editor-pretool-hook.py::file_narrowed_run_is_test_code",
         ".claude/hooks/editor-pretool-hook.py::gate_question_copy",
@@ -2514,6 +2595,8 @@
         ".claude/hooks/editor-pretool-hook.py::preview_origin_hand_write_target",
         ".claude/hooks/editor-pretool-hook.py::preview_required_next_action",
         ".claude/hooks/editor-pretool-hook.py::prototype_git_refusal",
+        ".claude/hooks/editor-pretool-hook.py::quality_approval_forgery",
+        ".claude/hooks/editor-pretool-hook.py::quality_approval_forgery_refusal",
         ".claude/hooks/editor-pretool-hook.py::read_event",
         ".claude/hooks/editor-pretool-hook.py::record_awaiting_user",
         ".claude/hooks/editor-pretool-hook.py::recursive_rm_refusal",
@@ -2780,6 +2863,26 @@
         ".claude/hooks/editor-pretool-hook.py::unpushed_range_is_plan_only"
       ],
       "name": "prototype_git_refusal"
+    },
+    ".claude/hooks/editor-pretool-hook.py::quality_approval_forgery": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::main"
+      ],
+      "imports": [
+        ".claude/hooks/editor-pretool-hook.py::_path_tokens",
+        ".claude/hooks/editor-pretool-hook.py::elide_heredoc_bodies",
+        ".claude/hooks/editor-pretool-hook.py::write_targets"
+      ],
+      "name": "quality_approval_forgery"
+    },
+    ".claude/hooks/editor-pretool-hook.py::quality_approval_forgery_refusal": {
+      "filePath": ".claude/hooks/editor-pretool-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-pretool-hook.py::main"
+      ],
+      "imports": [],
+      "name": "quality_approval_forgery_refusal"
     },
     ".claude/hooks/editor-pretool-hook.py::question_copy_keyed_findings": {
       "filePath": ".claude/hooks/editor-pretool-hook.py",
@@ -3667,6 +3770,7 @@
         ".claude/hooks/editor-pretool-hook.py::_pipeline_carves_by_line_count",
         ".claude/hooks/editor-pretool-hook.py::_rewrite_sources",
         ".claude/hooks/editor-pretool-hook.py::preview_origin_hand_write_target",
+        ".claude/hooks/editor-pretool-hook.py::quality_approval_forgery",
         ".claude/hooks/editor-pretool-hook.py::script_run_write_targets",
         ".claude/hooks/editor-pretool-hook.py::scripted_rewrite_stage",
         ".claude/hooks/editor-pretool-hook.py::scripted_state_read_target",
@@ -3704,6 +3808,15 @@
       ],
       "name": "writes_into_codeyam"
     },
+    ".claude/hooks/editor-step-hook.py::_answer_payload": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_record_audience_answer",
+        ".claude/hooks/editor-step-hook.py::_record_quality_setting_approval"
+      ],
+      "imports": [],
+      "name": "_answer_payload"
+    },
     ".claude/hooks/editor-step-hook.py::_audience_record_failure_reason": {
       "filePath": ".claude/hooks/editor-step-hook.py",
       "importedBy": [
@@ -3729,6 +3842,14 @@
       ],
       "imports": [],
       "name": "_clear_step_context_marker"
+    },
+    ".claude/hooks/editor-step-hook.py::_config_breaks": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_editor_config_breaks"
+      ],
+      "imports": [],
+      "name": "_config_breaks"
     },
     ".claude/hooks/editor-step-hook.py::_consume_question_bounce": {
       "filePath": ".claude/hooks/editor-step-hook.py",
@@ -3756,6 +3877,49 @@
         ".claude/hooks/editor-step-hook.py::_within_window"
       ],
       "name": "_delivery_reset_active"
+    },
+    ".claude/hooks/editor-step-hook.py::_describe_json_error": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_editor_config_break_text"
+      ],
+      "imports": [],
+      "name": "_describe_json_error"
+    },
+    ".claude/hooks/editor-step-hook.py::_editor_config_break_output": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::main"
+      ],
+      "imports": [
+        ".claude/hooks/editor-step-hook.py::_editor_config_break_text",
+        ".claude/hooks/editor-step-hook.py::_editor_config_breaks"
+      ],
+      "name": "_editor_config_break_output"
+    },
+    ".claude/hooks/editor-step-hook.py::_editor_config_break_text": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_editor_config_break_output"
+      ],
+      "imports": [
+        ".claude/hooks/editor-step-hook.py::_describe_json_error",
+        ".claude/hooks/editor-step-hook.py::_editor_config_breaks"
+      ],
+      "name": "_editor_config_break_text"
+    },
+    ".claude/hooks/editor-step-hook.py::_editor_config_breaks": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_editor_config_break_output",
+        ".claude/hooks/editor-step-hook.py::_editor_config_break_text"
+      ],
+      "imports": [
+        ".claude/hooks/editor-step-hook.py::_config_breaks",
+        ".claude/hooks/editor-step-hook.py::_load_parse_record",
+        ".claude/hooks/editor-step-hook.py::_save_parse_record"
+      ],
+      "name": "_editor_config_breaks"
     },
     ".claude/hooks/editor-step-hook.py::_editor_context_due": {
       "filePath": ".claude/hooks/editor-step-hook.py",
@@ -3864,6 +4028,16 @@
       "imports": [],
       "name": "_is_wakeup_template_only"
     },
+    ".claude/hooks/editor-step-hook.py::_load_parse_record": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_editor_config_breaks"
+      ],
+      "imports": [
+        ".claude/hooks/editor-step-hook.py::_read_json_dict"
+      ],
+      "name": "_load_parse_record"
+    },
     ".claude/hooks/editor-step-hook.py::_log_audience_record_failure": {
       "filePath": ".claude/hooks/editor-step-hook.py",
       "importedBy": [
@@ -3942,7 +4116,8 @@
       "imports": [
         ".claude/hooks/editor-step-hook.py::_injected_answer_source",
         ".claude/hooks/editor-step-hook.py::_log_question_copy",
-        ".claude/hooks/editor-step-hook.py::_record_audience_answer"
+        ".claude/hooks/editor-step-hook.py::_record_audience_answer",
+        ".claude/hooks/editor-step-hook.py::_record_quality_setting_approval"
       ],
       "name": "_observe_question_answer"
     },
@@ -4034,6 +4209,7 @@
     ".claude/hooks/editor-step-hook.py::_read_json_dict": {
       "filePath": ".claude/hooks/editor-step-hook.py",
       "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_load_parse_record",
         ".claude/hooks/editor-step-hook.py::_observe_frame_view",
         ".claude/hooks/editor-step-hook.py::_reset_in_flight"
       ],
@@ -4056,6 +4232,7 @@
         ".claude/hooks/editor-step-hook.py::_observe_question_answer"
       ],
       "imports": [
+        ".claude/hooks/editor-step-hook.py::_answer_payload",
         ".claude/hooks/editor-step-hook.py::_audience_record_failure_reason",
         ".claude/hooks/editor-step-hook.py::_log_audience_record_failure"
       ],
@@ -4079,6 +4256,16 @@
         ".claude/hooks/editor-step-hook.py::_machine_task_tools_absent"
       ],
       "name": "_record_machine_task_tools"
+    },
+    ".claude/hooks/editor-step-hook.py::_record_quality_setting_approval": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_observe_question_answer"
+      ],
+      "imports": [
+        ".claude/hooks/editor-step-hook.py::_answer_payload"
+      ],
+      "name": "_record_quality_setting_approval"
     },
     ".claude/hooks/editor-step-hook.py::_record_speed_wait": {
       "filePath": ".claude/hooks/editor-step-hook.py",
@@ -4165,6 +4352,14 @@
         ".claude/hooks/editor-step-hook.py::_mark_tool_loading_injected"
       ],
       "name": "_reset_task_tool_marker"
+    },
+    ".claude/hooks/editor-step-hook.py::_save_parse_record": {
+      "filePath": ".claude/hooks/editor-step-hook.py",
+      "importedBy": [
+        ".claude/hooks/editor-step-hook.py::_editor_config_breaks"
+      ],
+      "imports": [],
+      "name": "_save_parse_record"
     },
     ".claude/hooks/editor-step-hook.py::_scripted_edit_reminder_text": {
       "filePath": ".claude/hooks/editor-step-hook.py",
@@ -4522,6 +4717,7 @@
       "importedBy": [],
       "imports": [
         ".claude/hooks/editor-step-hook.py::_clear_step_context_marker",
+        ".claude/hooks/editor-step-hook.py::_editor_config_break_output",
         ".claude/hooks/editor-step-hook.py::_editor_context_lines",
         ".claude/hooks/editor-step-hook.py::_foreign_prompt_lines",
         ".claude/hooks/editor-step-hook.py::_injected_answer_output",

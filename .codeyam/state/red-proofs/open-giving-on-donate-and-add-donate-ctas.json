@@ -1,0 +1,32 @@
+{
+  "provenAt": "2026-11-30T17:24:10Z",
+  "slug": "open-giving-on-donate-and-add-donate-ctas",
+  "paths": [],
+  "runScope": [
+    "src/lib/giving.ts",
+    "src/lib/giving.test.ts"
+  ],
+  "neuters": [
+    {
+      "file": "src/lib/giving.ts",
+      "find": "=== 'secondary' ? 'outline'",
+      "replace": "=== 'never' ? 'outline'"
+    }
+  ],
+  "withFixSource": "re-run",
+  "tests": {
+    "maps secondary to the outline pill": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    }
+  },
+  "proof": {
+    "verdict": "proven",
+    "flipped": [
+      "maps secondary to the outline pill"
+    ]
+  }
+}

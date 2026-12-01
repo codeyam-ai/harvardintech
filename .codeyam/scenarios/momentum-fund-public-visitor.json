@@ -4,8 +4,6 @@
   "url": "/donate",
   "dimensions": [
     "Mobile",
-    "Tablet",
-    "Laptop",
     "Desktop"
   ],
   "mocks": {},
@@ -20,5 +18,5 @@
   "demonstratesState": {
     "kind": "accomplishments"
   },
-  "description": "The /donate page as the board's fundraising doc lays it out, for anyone arriving without a name in the link — the public link, a social share, or the site nav: the photo hero with the generic headline 'Help Us Build the Next Chapter' and Learn More (no Donate Now while the Givebutter link is blank), Our mission, the stats strip, Support Harvard Alumni in Tech, the three 2026 - 2027 priorities, and the goal meter. The testimonials collection is seeded EMPTY here, which is the one state where the 'Moving us forward' band renders nothing; 'The Impact Band With Real Quotes' shows it filled."
+  "description": "The /donate page as the board's fundraising doc lays it out, for anyone arriving without a name in the link — the public link, a social share, or the site nav: the photo hero with the generic headline 'Help Us Build the Next Chapter', the Do Good compliance line, and the Donate + Learn More pills, Our mission, the stats strip, Support Harvard Alumni in Tech with the Givebutter form beside it, the three 2026 - 2027 milestones, and the goal meter. Mobile and Desktop only: four sizes of this full page, each waiting on the live Givebutter forms, exceed the capture tool's 60s per-scenario limit, so Tablet and Laptop live in 'Momentum Fund - Public Visitor On Tablet And Laptop'. The testimonials collection is seeded EMPTY here, which is the one state where the 'Moving us forward' band renders nothing; 'The Impact Band With Real Quotes' shows it filled."
 }

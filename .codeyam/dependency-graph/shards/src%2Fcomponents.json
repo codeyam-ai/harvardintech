@@ -208,6 +208,22 @@
       ],
       "name": "__file_root__"
     },
+    "src/components/DonateModal.astro::__file_root__": {
+      "filePath": "src/components/DonateModal.astro",
+      "importedBy": [
+        "src/layouts/BaseLayout.astro::__file_root__"
+      ],
+      "imports": [
+        "src/components/donate/DonateFormCard.astro::__file_root__",
+        "src/lib/donatePageContent.ts::loadDonateUrl",
+        "src/lib/givebutter.ts::__file_root__",
+        "src/lib/givebutter.ts::donateFormConfig",
+        "src/lib/integrationsContent.ts::loadIntegrations",
+        "src/lib/site.ts::donatePage",
+        "src/lib/site.ts::settings"
+      ],
+      "name": "__file_root__"
+    },
     "src/components/Embed.astro::__file_root__": {
       "filePath": "src/components/Embed.astro",
       "importedBy": [
@@ -343,6 +359,18 @@
       ],
       "name": "__file_root__"
     },
+    "src/components/GivebutterWarmup.astro::__file_root__": {
+      "filePath": "src/components/GivebutterWarmup.astro",
+      "importedBy": [
+        "src/pages/donate.astro::__file_root__"
+      ],
+      "imports": [
+        "src/lib/givebutter.ts::givebutterWarmupLinks",
+        "src/lib/integrationsContent.ts::loadIntegrations",
+        "src/lib/site.ts::settings"
+      ],
+      "name": "__file_root__"
+    },
     "src/components/GivebutterWidgets.astro::__file_root__": {
       "filePath": "src/components/GivebutterWidgets.astro",
       "importedBy": [
@@ -471,6 +499,7 @@
         "src/components/donate/MomentumTestimonials.astro::TestimonialLike",
         "src/components/donate/MomentumTestimonials.astro::__file_root__",
         "src/lib/donors.ts::__file_root__",
+        "src/lib/givebutter.ts::__file_root__",
         "src/lib/homeSections.ts::resolveVisibility",
         "src/lib/momentumSections.ts::SectionKind",
         "src/lib/momentumSections.ts::SectionLike",
@@ -868,6 +897,18 @@
         "src/lib/leadSchema.ts"
       ]
     },
+    "src/components/DonateModal.astro": {
+      "importedBy": [
+        "src/layouts/BaseLayout.astro"
+      ],
+      "imports": [
+        "src/lib/site.ts",
+        "src/lib/integrationsContent.ts",
+        "src/lib/donatePageContent.ts",
+        "src/lib/givebutter.ts",
+        "src/components/donate/DonateFormCard.astro"
+      ]
+    },
     "src/components/Embed.astro": {
       "importedBy": [
         "src/components/BlogPostArticle.astro",
@@ -984,6 +1025,16 @@
         "src/lib/url.ts"
       ]
     },
+    "src/components/GivebutterWarmup.astro": {
+      "importedBy": [
+        "src/pages/donate.astro"
+      ],
+      "imports": [
+        "src/lib/site.ts",
+        "src/lib/integrationsContent.ts",
+        "src/lib/givebutter.ts"
+      ]
+    },
     "src/components/GivebutterWidgets.astro": {
       "importedBy": [
         "src/components/HeadExtras.astro"
@@ -1098,11 +1149,13 @@
         "src/lib/sectionGroups.ts",
         "src/lib/homeSections.ts",
         "src/lib/donors.ts",
-        "src/lib/site.ts"
+        "src/lib/site.ts",
+        "src/lib/givebutter.ts"
       ],
       "typeOnlyImports": [
         "src/lib/donors.ts",
-        "src/lib/site.ts"
+        "src/lib/site.ts",
+        "src/lib/givebutter.ts"
       ]
     },
     "src/components/NotFound.astro": {

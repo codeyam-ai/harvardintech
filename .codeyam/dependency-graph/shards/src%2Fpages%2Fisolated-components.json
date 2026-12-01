@@ -472,6 +472,15 @@
       ],
       "name": "__file_root__"
     },
+    "src/pages/isolated-components/GiveButton-Outline.astro::__file_root__": {
+      "filePath": "src/pages/isolated-components/GiveButton-Outline.astro",
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GiveButton.astro::__file_root__",
+        "src/styles/tokens.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
     "src/pages/isolated-components/GiveButton.astro::__file_root__": {
       "filePath": "src/pages/isolated-components/GiveButton.astro",
       "importedBy": [],
@@ -609,6 +618,15 @@
     },
     "src/pages/isolated-components/GoalMeter-PreLaunch.astro::__file_root__": {
       "filePath": "src/pages/isolated-components/GoalMeter-PreLaunch.astro",
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GoalMeter.astro::__file_root__",
+        "src/styles/tokens.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "src/pages/isolated-components/GoalMeter-WithDonateCta.astro::__file_root__": {
+      "filePath": "src/pages/isolated-components/GoalMeter-WithDonateCta.astro",
       "importedBy": [],
       "imports": [
         "src/components/donate/GoalMeter.astro::__file_root__",
@@ -1612,6 +1630,13 @@
         "src/styles/tokens.css"
       ]
     },
+    "src/pages/isolated-components/GiveButton-Outline.astro": {
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GiveButton.astro",
+        "src/styles/tokens.css"
+      ]
+    },
     "src/pages/isolated-components/GiveButton.astro": {
       "importedBy": [],
       "imports": [
@@ -1718,6 +1743,13 @@
       ]
     },
     "src/pages/isolated-components/GoalMeter-PreLaunch.astro": {
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GoalMeter.astro",
+        "src/styles/tokens.css"
+      ]
+    },
+    "src/pages/isolated-components/GoalMeter-WithDonateCta.astro": {
       "importedBy": [],
       "imports": [
         "src/components/donate/GoalMeter.astro",

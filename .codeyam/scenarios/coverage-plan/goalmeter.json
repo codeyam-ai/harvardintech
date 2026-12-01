@@ -1,0 +1,90 @@
+{
+  "surface": "GoalMeter",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "id",
+      "value": "true",
+      "rationale": "source-derived state id=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "id",
+      "value": "false",
+      "rationale": "source-derived state id=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "link",
+      "value": "true",
+      "rationale": "source-derived state link=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "link",
+      "value": "false",
+      "rationale": "source-derived state link=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "title",
+      "value": "true",
+      "rationale": "source-derived state title=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "title",
+      "value": "false",
+      "rationale": "source-derived state title=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "kicker",
+      "value": "true",
+      "rationale": "source-derived state kicker=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "kicker",
+      "value": "false",
+      "rationale": "source-derived state kicker=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "showStatic",
+      "value": "true",
+      "rationale": "source-derived state showStatic=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "showStatic",
+      "value": "false",
+      "rationale": "source-derived state showStatic=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "goal",
+      "value": "true",
+      "rationale": "source-derived state goal=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "goal",
+      "value": "false",
+      "rationale": "source-derived state goal=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "raised",
+      "value": "true",
+      "rationale": "source-derived state raised=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "raised",
+      "value": "false",
+      "rationale": "source-derived state raised=false",
+      "status": "covered"
+    }
+  ]
+}

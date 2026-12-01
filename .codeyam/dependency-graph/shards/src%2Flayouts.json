@@ -18,6 +18,7 @@
       ],
       "imports": [
         "src/components/BrandMark.astro::__file_root__",
+        "src/components/DonateModal.astro::__file_root__",
         "src/components/HeadExtras.astro::__file_root__",
         "src/components/SEO.astro::__file_root__",
         "src/components/nav/PrimaryNav.astro::__file_root__",
@@ -75,6 +76,7 @@
         "src/lib/site.ts",
         "src/lib/donatePageContent.ts",
         "src/lib/headerCta.ts",
+        "src/components/DonateModal.astro",
         "src/lib/nav.ts",
         "src/lib/homeSections.ts",
         "src/lib/homeSectionsContent.ts",

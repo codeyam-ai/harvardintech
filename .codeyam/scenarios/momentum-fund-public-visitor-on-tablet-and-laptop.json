@@ -1,0 +1,22 @@
+{
+  "name": "Momentum Fund - Public Visitor On Tablet And Laptop",
+  "id": "340d702f-cd66-4329-9e05-74d8743ce1fa",
+  "url": "/donate",
+  "dimensions": [
+    "Tablet",
+    "Laptop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-06T14:49:49Z"
+  },
+  "seed": {
+    "testimonials": []
+  },
+  "scenarioType": "application",
+  "pageFilePath": "src/pages/donate.astro",
+  "description": "The same public /donate visit as 'Momentum Fund - Public Visitor' (no name in the link, testimonials seeded empty), at the two in-between widths: Tablet and Laptop. Split out because four sizes of this full page, each waiting on the live Givebutter forms, exceed the capture tool's 60s per-scenario limit. Shows how the hero, the Support Harvard Alumni in Tech section with its Givebutter form, and the milestones reflow between phone and desktop.",
+  "demonstratesState": {
+    "kind": "accomplishments"
+  }
+}

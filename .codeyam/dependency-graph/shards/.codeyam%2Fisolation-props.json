@@ -120,6 +120,14 @@
       "imports": [],
       "name": "__file_root__"
     },
+    ".codeyam/isolation-props/MomentumAccomplishments.ts::__file_root__": {
+      "filePath": ".codeyam/isolation-props/MomentumAccomplishments.ts",
+      "importedBy": [
+        "src/pages/isolated-components/MomentumAccomplishments/[...state].astro::__file_root__"
+      ],
+      "imports": [],
+      "name": "__file_root__"
+    },
     ".codeyam/isolation-props/MomentumHero.ts::__file_root__": {
       "filePath": ".codeyam/isolation-props/MomentumHero.ts",
       "importedBy": [
@@ -241,6 +249,12 @@
     ".codeyam/isolation-props/MissionStatement.ts": {
       "importedBy": [
         "src/pages/isolated-components/MissionStatement/[...state].astro"
+      ],
+      "imports": []
+    },
+    ".codeyam/isolation-props/MomentumAccomplishments.ts": {
+      "importedBy": [
+        "src/pages/isolated-components/MomentumAccomplishments/[...state].astro"
       ],
       "imports": []
     },

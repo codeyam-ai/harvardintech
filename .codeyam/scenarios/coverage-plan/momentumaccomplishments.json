@@ -1,0 +1,36 @@
+{
+  "surface": "MomentumAccomplishments",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "items",
+      "value": "empty",
+      "rationale": "source-derived state items=empty",
+      "status": "planned"
+    },
+    {
+      "dimension": "items",
+      "value": "one",
+      "rationale": "source-derived state items=one",
+      "status": "covered"
+    },
+    {
+      "dimension": "items",
+      "value": "many",
+      "rationale": "source-derived state items=many",
+      "status": "planned"
+    },
+    {
+      "dimension": "kicker",
+      "value": "true",
+      "rationale": "source-derived state kicker=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "kicker",
+      "value": "false",
+      "rationale": "source-derived state kicker=false",
+      "status": "planned"
+    }
+  ]
+}

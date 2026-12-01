@@ -16,7 +16,7 @@ At the 2026-11-16 go-live, /sponsor (the Sponsorship page) was **unlisted**: rea
 
 - Relisting is all-or-nothing: page indexable, in the sitemap, and every withdrawn link restored together.
 - The inquiry route stays as decided on 2026-11-16: partner inquiries go to info@ (`emailFor('sponsorInquiry', …)` on the page). The homepage cards keep the owner's standing rule that cards lead to a page or form, never an inbox — so they link to /sponsor, as before.
-- Independent of /donate (see `launch--relaunch-donate-page-on-11-30`); if both ship together, restore the full "Get involved" dropdown in one change.
+- Independent of /donate (see `launch--relaunch-donate-page-on-11-30`). **Decided (owner, 2026-11-30): /donate ships first and on its own; /sponsor stays hidden until this plan runs.** By then "Get involved" will already be a Volunteer + Donate dropdown, so this plan only ADDS Sponsorship to it.
 
 ## Implementation
 

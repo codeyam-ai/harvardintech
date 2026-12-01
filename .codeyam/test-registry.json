@@ -122,7 +122,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "KINDS_WITH_BODY › contains exactly the kinds that render prose",
-      "line": 429,
+      "line": 457,
       "registeredAt": "2026-08-19T17:04:46.459476559+00:00",
       "runner": "tests"
     },
@@ -131,7 +131,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "KINDS_WITH_BODY › excludes the slot bands whose entry body is an editing note",
-      "line": 436,
+      "line": 464,
       "registeredAt": "2026-08-19T17:04:46.483561958+00:00",
       "runner": "tests"
     },
@@ -1535,7 +1535,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "campaignLink › draws nothing when neither is set",
-      "line": 398,
+      "line": 426,
       "registeredAt": "2026-08-19T17:04:46.365399812+00:00",
       "runner": "tests"
     },
@@ -1544,7 +1544,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "campaignLink › draws nothing when the label is missing or blank",
-      "line": 392,
+      "line": 420,
       "registeredAt": "2026-08-19T17:04:46.342013238+00:00",
       "runner": "tests"
     },
@@ -1553,7 +1553,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "campaignLink › draws nothing when the url is missing or blank",
-      "line": 386,
+      "line": 414,
       "registeredAt": "2026-08-19T17:04:46.318672032+00:00",
       "runner": "tests"
     },
@@ -1562,7 +1562,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "campaignLink › returns the trimmed label and url when both are present",
-      "line": 377,
+      "line": 405,
       "registeredAt": "2026-08-19T17:04:46.296048795+00:00",
       "runner": "tests"
     },
@@ -3589,6 +3589,69 @@
       "key": "displayConnectLinks › shows Twitter under its current name and leaves the others alone",
       "line": 67,
       "registeredAt": "2026-09-16T00:20:28Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The small print rides along trimmed, and a blank one is left out.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "donateFormConfig › carries the small print under the form when one is set",
+      "line": 158,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Giving closed: no Donate link points at Givebutter, so nothing could open it.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "donateFormConfig › returns nothing while the donation link is blank",
+      "line": 179,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No account id means no script, so the form would be an empty box.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "donateFormConfig › returns nothing without a Givebutter account",
+      "line": 167,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No form id means there is nothing to put in the pop-up.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "donateFormConfig › returns nothing without a form id",
+      "line": 173,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The live configuration: the form id, the trimmed link, and the link's own 100 dollar one-time preset.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "donateFormConfig › returns the form id and the link presets when all three are set",
+      "line": 151,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Blank or missing falls back, so the form never loses its label on a phone.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "donateFormKicker › falls back to the default line when blank",
+      "line": 193,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A typed line is used as written, trimmed of pasted whitespace.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "donateFormKicker › uses the line the editor typed",
+      "line": 188,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
     {
@@ -5999,7 +6062,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "giftOrdinal › grows to three digits rather than truncating",
-      "line": 420,
+      "line": 448,
       "registeredAt": "2026-08-19T17:04:46.437217719+00:00",
       "runner": "tests"
     },
@@ -6008,7 +6071,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "giftOrdinal › numbers from 01 for the first card",
-      "line": 405,
+      "line": 433,
       "registeredAt": "2026-08-19T17:04:46.391311336+00:00",
       "runner": "tests"
     },
@@ -6017,7 +6080,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "giftOrdinal › restarts at 01 for a second band rather than continuing a running count",
-      "line": 414,
+      "line": 442,
       "registeredAt": "2026-08-19T17:04:46.414252481+00:00",
       "runner": "tests"
     },
@@ -6040,11 +6103,119 @@
       "runner": "tests"
     },
     {
+      "description": "A section that names no style keeps the default solid ask.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "giveVariant › defaults to the solid pill when no style is set",
+      "line": 170,
+      "registeredAt": "2026-11-30T17:25:30Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The style is typed by an editor, so case and stray spaces must not matter.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "giveVariant › ignores case and surrounding whitespace",
+      "line": 159,
+      "registeredAt": "2026-11-30T17:25:30Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Primary is the solid crimson pill.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "giveVariant › maps primary to the solid crimson pill",
+      "line": 165,
+      "registeredAt": "2026-11-30T17:25:30Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A section that asks for the secondary style gets the outline pill.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "giveVariant › maps secondary to the outline pill",
+      "line": 154,
+      "registeredAt": "2026-11-30T17:25:30Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A typo degrades to the default ask rather than to no button.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "giveVariant › treats an unknown style as the solid pill",
+      "line": 177,
+      "registeredAt": "2026-11-30T17:25:30Z",
+      "runner": "tests"
+    },
+    {
+      "description": "All four of Givebutter's frequencies pass, whatever case an editor typed.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterFormDefaults › accepts each Givebutter frequency, case-insensitively",
+      "line": 102,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A mistyped link in the CMS must not break the /donate build.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterFormDefaults › does not throw on an unparseable link",
+      "line": 138,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Cents are allowed; trailing zeros are dropped for a clean attribute.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterFormDefaults › keeps a cents amount and normalizes it",
+      "line": 126,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The live link: $100, one-time — the values that override the campaign's monthly default.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterFormDefaults › reads 100 dollars one-time from the live Donate link",
+      "line": 97,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "An unknown frequency is dropped so the widget never gets junk, but the valid amount beside it is kept.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterFormDefaults › rejects a frequency Givebutter does not offer",
+      "line": 112,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Only a positive dollar figure (up to cents) can preselect an amount.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterFormDefaults › rejects zero, negative, non-numeric and over-precise amounts",
+      "line": 119,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No preset values means the form falls back to the campaign's own default.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterFormDefaults › returns nothing for a link with no query, a blank link, or none",
+      "line": 131,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "The configured case: a real account id produces Givebutter's loader with the acct and p parameters their embed snippet carries.",
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "givebutterScriptSrc › builds the loader URL from an account id",
-      "line": 12,
+      "line": 23,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6053,7 +6224,7 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "givebutterScriptSrc › encodes a hash so it cannot truncate the URL",
-      "line": 52,
+      "line": 63,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6062,7 +6233,7 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "givebutterScriptSrc › encodes characters that would otherwise alter the query string",
-      "line": 45,
+      "line": 56,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6071,7 +6242,7 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "givebutterScriptSrc › returns undefined for an empty account id",
-      "line": 25,
+      "line": 36,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6080,7 +6251,7 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "givebutterScriptSrc › returns undefined when the account id is absent",
-      "line": 20,
+      "line": 31,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6089,7 +6260,7 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "givebutterScriptSrc › treats a whitespace-only account id as absent",
-      "line": 30,
+      "line": 41,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6098,8 +6269,35 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "givebutterScriptSrc › trims surrounding whitespace before building the URL",
-      "line": 36,
+      "line": 47,
       "registeredAt": "2026-08-17T17:02:18Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The settings fetch is CORS and the iframe is not, so givebutter.com needs a connection of each kind; the iframe's asset hosts are warmed too.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterWarmupLinks › preconnects givebutter.com both ways and the form asset hosts",
+      "line": 221,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The preload must be byte-identical to the URL the loader is injected with, or the browser fetches the script twice.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterWarmupLinks › preloads exactly the loader URL the site injects",
+      "line": 210,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No account means no Givebutter code, so no hints either.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "givebutterWarmupLinks › returns no hints when no account is configured",
+      "line": 203,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
     {
@@ -6107,7 +6305,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "goalMetersMissingWidgetId › falls back to a readable label when a section has no slug",
-      "line": 181,
+      "line": 209,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6116,7 +6314,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "goalMetersMissingWidgetId › ignores sections of every other kind",
-      "line": 153,
+      "line": 181,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6125,7 +6323,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "goalMetersMissingWidgetId › reports every offending meter on a page with more than one",
-      "line": 164,
+      "line": 192,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6134,7 +6332,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "goalMetersMissingWidgetId › reports nothing for an empty section list",
-      "line": 174,
+      "line": 202,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6143,7 +6341,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "goalMetersMissingWidgetId › reports nothing when the goal meter has a widget id",
-      "line": 135,
+      "line": 163,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6152,7 +6350,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "goalMetersMissingWidgetId › reports the slug of a goal meter carrying no widget id",
-      "line": 126,
+      "line": 154,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6161,7 +6359,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "goalMetersMissingWidgetId › treats an empty or whitespace-only widget id as missing",
-      "line": 143,
+      "line": 171,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -6674,7 +6872,7 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "heroDonateFormId › returns the trimmed form id when the account is configured",
-      "line": 61,
+      "line": 72,
       "registeredAt": "2026-11-30T01:53:53Z",
       "runner": "tests"
     },
@@ -6683,7 +6881,7 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "heroDonateFormId › returns undefined when no form id is set",
-      "line": 66,
+      "line": 77,
       "registeredAt": "2026-11-30T01:53:53Z",
       "runner": "tests"
     },
@@ -6692,7 +6890,7 @@
       "file": "src/lib/givebutter.test.ts",
       "format": "vitest",
       "key": "heroDonateFormId › returns undefined when the Givebutter account is not configured",
-      "line": 72,
+      "line": 83,
       "registeredAt": "2026-11-30T01:53:53Z",
       "runner": "tests"
     },
@@ -7888,6 +8086,42 @@
       "key": "isDecisionAnswered › treats a decision absent from the file as unanswered",
       "line": 272,
       "registeredAt": "2026-08-06T15:24:46Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Another campaign, or another site, is a different destination.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "isDonateHref › does not match a different page or host",
+      "line": 248,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Site-relative links and junk never open the pop-up.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "isDonateHref › does not match relative, blank or unparseable hrefs",
+      "line": 254,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Same checkout with a different query, a hash, or a trailing slash.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "isDonateHref › ignores the query, the hash and a trailing slash",
+      "line": 242,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The Donate buttons carry the exact link.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "isDonateHref › matches the donation link itself",
+      "line": 237,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
     {
@@ -9213,7 +9447,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › clears the hero donation form when the editor empties the box",
-      "line": 564,
+      "line": 566,
       "registeredAt": "2026-11-30T01:53:53Z",
       "runner": "tests"
     },
@@ -9222,7 +9456,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › clears the video when the editor empties the box",
-      "line": 553,
+      "line": 555,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9231,7 +9465,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › falls back to the committed tiers when the entry omits them",
-      "line": 500,
+      "line": 502,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9240,7 +9474,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › falls back to the committed value when a campaign frame box is cleared",
-      "line": 525,
+      "line": 527,
       "registeredAt": "2026-08-19T17:04:46.654731914+00:00",
       "runner": "tests"
     },
@@ -9258,7 +9492,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › leaves the video undefined when the entry carries no heroVideo",
-      "line": 573,
+      "line": 575,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9267,7 +9501,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › never returns a key that a collection loader owns",
-      "line": 403,
+      "line": 405,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9276,7 +9510,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › passes the share message placeholders through untouched",
-      "line": 457,
+      "line": 459,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9294,7 +9528,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › passes tier ids through the merge unchanged",
-      "line": 510,
+      "line": 512,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9321,7 +9555,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › still carries the hero image alongside a video",
-      "line": 583,
+      "line": 585,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9330,7 +9564,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the campaign frame fields the editor filled in",
-      "line": 416,
+      "line": 418,
       "registeredAt": "2026-08-19T17:04:46.631225551+00:00",
       "runner": "tests"
     },
@@ -9348,7 +9582,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the donor wall and Momentum Network copy the editor filled in",
-      "line": 434,
+      "line": 436,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9357,7 +9591,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the editor list of headline figures whole, not merged row by row",
-      "line": 470,
+      "line": 472,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9375,7 +9609,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the hero donation form id the editor pasted",
-      "line": 559,
+      "line": 561,
       "registeredAt": "2026-11-30T01:53:53Z",
       "runner": "tests"
     },
@@ -9384,7 +9618,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the hero video path the editor pasted",
-      "line": 542,
+      "line": 544,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9393,7 +9627,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › treats an emptied figures list as a deliberate removal",
-      "line": 488,
+      "line": 490,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9402,7 +9636,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed Givebutter account id when the editor cleared the box",
-      "line": 633,
+      "line": 635,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9411,7 +9645,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed Givebutter account id when there is no entry",
-      "line": 626,
+      "line": 628,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9420,7 +9654,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed analytics id when the editor cleared the box",
-      "line": 609,
+      "line": 611,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9429,8 +9663,26 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed analytics id when there is no entry",
-      "line": 604,
+      "line": 606,
       "registeredAt": "2026-08-04T13:20:43Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The donation form id follows the same fallback rule: a cleared box keeps the committed form, and a pasted one replaces it.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeIntegrations › keeps the committed donation form id unless the editor pastes a new one",
+      "line": 657,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The fiscal sponsor's required small print under the form: a cleared box keeps the committed wording, and an edited one replaces it.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeIntegrations › keeps the committed small print under the form unless the editor rewrites it",
+      "line": 670,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
     {
@@ -9438,7 +9690,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves custom HTML falsy when neither side sets it",
-      "line": 669,
+      "line": 700,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9447,7 +9699,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves custom HTML falsy when the settings omit the keys",
-      "line": 678,
+      "line": 709,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9456,8 +9708,17 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves the Givebutter account id falsy when neither side sets it",
-      "line": 649,
+      "line": 651,
       "registeredAt": "2026-08-17T17:02:18Z",
+      "runner": "tests"
+    },
+    {
+      "description": "With neither side set there is no pop-up, so the id must come back falsy.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeIntegrations › leaves the donation form id falsy when neither side sets it",
+      "line": 680,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
     {
@@ -9465,7 +9726,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes a re-pointed Givebutter account id",
-      "line": 640,
+      "line": 642,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9474,7 +9735,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes a re-pointed analytics id",
-      "line": 616,
+      "line": 618,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9483,7 +9744,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes custom head and body HTML the editor added",
-      "line": 655,
+      "line": 686,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -10554,7 +10815,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "orderedSections › drops sections whose kind matches no renderer",
-      "line": 50,
+      "line": 51,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -10563,7 +10824,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "orderedSections › keeps a mission section",
-      "line": 62,
+      "line": 63,
       "registeredAt": "2026-08-19T17:04:46.507354317+00:00",
       "runner": "tests"
     },
@@ -10572,7 +10833,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "orderedSections › keeps every kind it declares support for",
-      "line": 72,
+      "line": 73,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -10581,7 +10842,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "orderedSections › returns a new array and leaves the source untouched",
-      "line": 78,
+      "line": 79,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -10590,7 +10851,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "orderedSections › returns an empty array unchanged",
-      "line": 90,
+      "line": 91,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -10599,7 +10860,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "orderedSections › sorts a section with no order after every ordered section",
-      "line": 34,
+      "line": 35,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -10608,7 +10869,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "orderedSections › sorts sections by their order field",
-      "line": 19,
+      "line": 20,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -12544,7 +12805,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "resolveLayout › falls back to text-only for a typo of columns",
-      "line": 296,
+      "line": 324,
       "registeredAt": "2026-08-19T17:04:46.584575151+00:00",
       "runner": "tests"
     },
@@ -12553,7 +12814,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "resolveLayout › falls back to text-only for an absent or blank value",
-      "line": 276,
+      "line": 304,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -12562,7 +12823,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "resolveLayout › falls back to text-only for an unrecognized value",
-      "line": 283,
+      "line": 311,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -12571,7 +12832,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "resolveLayout › normalizes casing and surrounding whitespace",
-      "line": 302,
+      "line": 330,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -12580,7 +12841,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "resolveLayout › passes through the columns layout",
-      "line": 289,
+      "line": 317,
       "registeredAt": "2026-08-19T17:04:46.557794935+00:00",
       "runner": "tests"
     },
@@ -12589,7 +12850,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "resolveLayout › passes through the image layouts",
-      "line": 269,
+      "line": 297,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -13561,7 +13822,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "sectionHeading › falls back to the shared heading when the section has no title",
-      "line": 322,
+      "line": 350,
       "registeredAt": "2026-08-17T19:07:20Z",
       "runner": "tests"
     },
@@ -13570,7 +13831,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "sectionHeading › passes a titled heading through unchanged",
-      "line": 337,
+      "line": 365,
       "registeredAt": "2026-08-17T19:07:20Z",
       "runner": "tests"
     },
@@ -13579,7 +13840,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "sectionHeading › prefers the section title over the shared fallback heading",
-      "line": 314,
+      "line": 342,
       "registeredAt": "2026-08-17T19:07:20Z",
       "runner": "tests"
     },
@@ -13588,7 +13849,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "sectionHeading › treats a blank or whitespace-only title as absent",
-      "line": 331,
+      "line": 359,
       "registeredAt": "2026-08-17T19:07:20Z",
       "runner": "tests"
     },
@@ -13597,7 +13858,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "sectionHeading › yields undefined when there is neither a title nor a fallback",
-      "line": 345,
+      "line": 373,
       "registeredAt": "2026-08-17T19:07:20Z",
       "runner": "tests"
     },
@@ -13606,7 +13867,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "sectionKicker › returns the trimmed kicker",
-      "line": 354,
+      "line": 382,
       "registeredAt": "2026-08-19T17:04:46.225598427+00:00",
       "runner": "tests"
     },
@@ -13615,7 +13876,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "sectionKicker › uses the caller fallback when the kicker is blank",
-      "line": 369,
+      "line": 397,
       "registeredAt": "2026-08-19T17:04:46.273562228+00:00",
       "runner": "tests"
     },
@@ -13624,7 +13885,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "sectionKicker › yields undefined for an absent or whitespace-only kicker",
-      "line": 361,
+      "line": 389,
       "registeredAt": "2026-08-19T17:04:46.251103431+00:00",
       "runner": "tests"
     },
@@ -14187,6 +14448,51 @@
       "runner": "tests"
     },
     {
+      "description": "New-tab / new-window intents keep their browser meaning.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "shouldOpenDonateModal › follows the link for modified or non-primary clicks",
+      "line": 293,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No pop-up on the page means there is nothing to open.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "shouldOpenDonateModal › follows the link on a page with no pop-up",
+      "line": 288,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Script blocked or still loading: the form cannot draw, so go to Givebutter.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "shouldOpenDonateModal › follows the link while Givebutter has not defined the widget",
+      "line": 283,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Never fight another script that already handled the click.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "shouldOpenDonateModal › leaves a click another handler already took",
+      "line": 301,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The happy path: script loaded, ordinary click, so the visitor stays on the page.",
+      "file": "src/lib/givebutter.test.ts",
+      "format": "vitest",
+      "key": "shouldOpenDonateModal › opens the pop-up on a plain click once the widget is defined",
+      "line": 278,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "The guard has to open again, or the sound plays once per page load and the feature is silently dead after the first node.",
       "file": "src/lib/networkSound.test.ts",
       "format": "vitest",
@@ -14328,6 +14634,42 @@
       "key": "shownPillarPhotos › skips blank entries before capping",
       "line": 24,
       "registeredAt": "2026-11-30T00:24:02Z",
+      "runner": "tests"
+    },
+    {
+      "description": "A drafted or coming-soon band is not drawn, so its form is not on the page.",
+      "file": "src/lib/momentumSections.test.ts",
+      "format": "vitest",
+      "key": "showsDonateForm › ignores drafted and coming-soon sections",
+      "line": 144,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Only narratives draw the form; the switch on another kind does nothing.",
+      "file": "src/lib/momentumSections.test.ts",
+      "format": "vitest",
+      "key": "showsDonateForm › ignores the switch on a kind that cannot draw the form",
+      "line": 139,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "No section asks, so the page needs no Givebutter warm-up.",
+      "file": "src/lib/momentumSections.test.ts",
+      "format": "vitest",
+      "key": "showsDonateForm › is false when no section asks for the form",
+      "line": 132,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The live page: the Momentum Fund narrative carries the form.",
+      "file": "src/lib/momentumSections.test.ts",
+      "format": "vitest",
+      "key": "showsDonateForm › is true when a shown narrative section asks for the form",
+      "line": 125,
+      "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
     {
@@ -14479,7 +14821,7 @@
       "file": "src/lib/sentenceCase.test.ts",
       "format": "vitest",
       "key": "site writing standard › actually reads the copy it claims to check",
-      "line": 200,
+      "line": 205,
       "registeredAt": "2026-10-02T21:35:26Z",
       "runner": "tests"
     },
@@ -14488,7 +14830,7 @@
       "file": "src/lib/sentenceCase.test.ts",
       "format": "vitest",
       "key": "site writing standard › actually reads the headings it claims to check",
-      "line": 151,
+      "line": 156,
       "registeredAt": "2026-10-02T21:35:26Z",
       "runner": "tests"
     },
@@ -14497,7 +14839,7 @@
       "file": "src/lib/sentenceCase.test.ts",
       "format": "vitest",
       "key": "site writing standard › spells its copy in American English",
-      "line": 209,
+      "line": 214,
       "registeredAt": "2026-10-02T21:35:26Z",
       "runner": "tests"
     },
@@ -14506,7 +14848,7 @@
       "file": "src/lib/sentenceCase.test.ts",
       "format": "vitest",
       "key": "site writing standard › writes every site-authored heading in sentence case",
-      "line": 162,
+      "line": 167,
       "registeredAt": "2026-10-02T21:35:26Z",
       "runner": "tests"
     },
@@ -16045,7 +16387,7 @@
       "file": "src/lib/imageCredits.test.ts",
       "format": "vitest",
       "key": "the image licence ledger › has a row for every image in the media library",
-      "line": 65,
+      "line": 73,
       "registeredAt": "2026-09-18T18:27:52Z",
       "runner": "tests"
     },
@@ -16054,7 +16396,7 @@
       "file": "src/lib/imageCredits.test.ts",
       "format": "vitest",
       "key": "the image licence ledger › lets no content or data file reference an image whose source is unknown",
-      "line": 93,
+      "line": 101,
       "registeredAt": "2026-09-18T18:27:52Z",
       "runner": "tests"
     },
@@ -16063,7 +16405,7 @@
       "file": "src/lib/imageCredits.test.ts",
       "format": "vitest",
       "key": "the image licence ledger › names only files that actually exist on disk",
-      "line": 74,
+      "line": 82,
       "registeredAt": "2026-09-18T18:27:52Z",
       "runner": "tests"
     },
@@ -16072,7 +16414,7 @@
       "file": "src/lib/imageCredits.test.ts",
       "format": "vitest",
       "key": "the image licence ledger › records a recognised source for every row",
-      "line": 84,
+      "line": 92,
       "registeredAt": "2026-09-18T18:27:52Z",
       "runner": "tests"
     },
@@ -16081,7 +16423,7 @@
       "file": "src/lib/imageCredits.test.ts",
       "format": "vitest",
       "key": "the image licence ledger › still records the Harvard shield as pending permission",
-      "line": 113,
+      "line": 121,
       "registeredAt": "2026-09-18T18:27:52Z",
       "runner": "tests"
     },
@@ -16574,7 +16916,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "tintedFlags › alternates the tint across narrative sections",
-      "line": 189,
+      "line": 217,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -16583,7 +16925,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "tintedFlags › does not let a goal meter shift the narrative alternation",
-      "line": 239,
+      "line": 267,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -16592,7 +16934,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "tintedFlags › does not let an interleaved band shift the narrative alternation",
-      "line": 225,
+      "line": 253,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -16601,7 +16943,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "tintedFlags › is unchanged by a mission band sitting between two narratives",
-      "line": 213,
+      "line": 241,
       "registeredAt": "2026-08-19T17:04:46.607752790+00:00",
       "runner": "tests"
     },
@@ -16610,7 +16952,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "tintedFlags › never tints a non-narrative section",
-      "line": 200,
+      "line": 228,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -16619,7 +16961,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "tintedFlags › returns an empty array unchanged",
-      "line": 90,
+      "line": 91,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -16628,7 +16970,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "tintedFlags › returns one flag per section",
-      "line": 256,
+      "line": 284,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -16637,7 +16979,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "tintedFlags › returns the same flags when called repeatedly on the same input",
-      "line": 250,
+      "line": 278,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -16970,7 +17312,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "unknownSectionKinds › de-duplicates a repeated unknown kind",
-      "line": 104,
+      "line": 105,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -16979,7 +17321,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "unknownSectionKinds › does not report the mission kind",
-      "line": 117,
+      "line": 118,
       "registeredAt": "2026-08-19T17:04:46.530095457+00:00",
       "runner": "tests"
     },
@@ -16988,7 +17330,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "unknownSectionKinds › reports kinds that match no renderer",
-      "line": 98,
+      "line": 99,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },
@@ -16997,7 +17339,7 @@
       "file": "src/lib/momentumSections.test.ts",
       "format": "vitest",
       "key": "unknownSectionKinds › reports nothing when every kind is known",
-      "line": 110,
+      "line": 111,
       "registeredAt": "2026-07-31T19:59:08Z",
       "runner": "tests"
     },

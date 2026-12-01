@@ -20,6 +20,14 @@
       "imports": [],
       "name": "captureAuthSkewDetected"
     },
+    ".codeyam/capture.js::captureFrameOffset": {
+      "filePath": ".codeyam/capture.js",
+      "importedBy": [
+        ".codeyam/capture.js::writeCaptureScreenshot"
+      ],
+      "imports": [],
+      "name": "captureFrameOffset"
+    },
     ".codeyam/capture.js::captureOnSharedBrowser": {
       "filePath": ".codeyam/capture.js",
       "importedBy": [
@@ -27,14 +35,6 @@
       ],
       "imports": [],
       "name": "captureOnSharedBrowser"
-    },
-    ".codeyam/capture.js::decodeScreenshotPng": {
-      "filePath": ".codeyam/capture.js",
-      "importedBy": [],
-      "imports": [
-        ".codeyam/capture.js::path"
-      ],
-      "name": "decodeScreenshotPng"
     },
     ".codeyam/capture.js::fs": {
       "filePath": ".codeyam/capture.js",
@@ -86,7 +86,6 @@
       "filePath": ".codeyam/capture.js",
       "importedBy": [
         ".codeyam/capture.js::buildSessionTokenCookies",
-        ".codeyam/capture.js::decodeScreenshotPng",
         ".codeyam/capture.js::readSessionToken",
         ".codeyam/capture.js::runFlowSteps",
         ".codeyam/capture.js::runScenarioCheckOnce",
@@ -193,6 +192,14 @@
       "imports": [],
       "name": "safeFrameUrl"
     },
+    ".codeyam/capture.js::screenshotCssWidth": {
+      "filePath": ".codeyam/capture.js",
+      "importedBy": [
+        ".codeyam/capture.js::writeCaptureScreenshot"
+      ],
+      "imports": [],
+      "name": "screenshotCssWidth"
+    },
     ".codeyam/capture.js::subpathHydrationReportTarget": {
       "filePath": ".codeyam/capture.js",
       "importedBy": [
@@ -207,8 +214,10 @@
         ".codeyam/capture.js::runScenarioCheckOnce"
       ],
       "imports": [
+        ".codeyam/capture.js::captureFrameOffset",
         ".codeyam/capture.js::fs",
-        ".codeyam/capture.js::path"
+        ".codeyam/capture.js::path",
+        ".codeyam/capture.js::screenshotCssWidth"
       ],
       "name": "writeCaptureScreenshot"
     },
@@ -236,6 +245,22 @@
       ],
       "name": "{\n  buildCounterpartProbe,\n  subpathHydrationEscalation,\n  waitForHydration,\n}"
     },
+    ".codeyam/capture.js::{\n  buildSettleAdvisory,\n  stripStateSelector,\n  collectCssRuleMatches,\n}": {
+      "filePath": ".codeyam/capture.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-metrics.js::__file_root__"
+      ],
+      "name": "{\n  buildSettleAdvisory,\n  stripStateSelector,\n  collectCssRuleMatches,\n}"
+    },
+    ".codeyam/capture.js::{\n  canvasBlankIssue,\n  canvasRegionBlankIssues,\n  decodeScreenshotPng,\n  memoizedDecode,\n  pageErrorMessages,\n}": {
+      "filePath": ".codeyam/capture.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-content-probe.js::__file_root__"
+      ],
+      "name": "{\n  canvasBlankIssue,\n  canvasRegionBlankIssues,\n  decodeScreenshotPng,\n  memoizedDecode,\n  pageErrorMessages,\n}"
+    },
     ".codeyam/capture.js::{\n  createIssue,\n  pushIssue,\n  buildResult,\n  RELOADED_AFTER_READY,\n  retryOnLiveReload,\n}": {
       "filePath": ".codeyam/capture.js",
       "importedBy": [],
@@ -244,14 +269,6 @@
       ],
       "name": "{\n  createIssue,\n  pushIssue,\n  buildResult,\n  RELOADED_AFTER_READY,\n  retryOnLiveReload,\n}"
     },
-    ".codeyam/capture.js::{\n  isCanvasDominated,\n  frameHasVisualContent,\n  frameContentStats,\n  buildSettleAdvisory,\n  stripStateSelector,\n  collectCssRuleMatches,\n}": {
-      "filePath": ".codeyam/capture.js",
-      "importedBy": [],
-      "imports": [
-        ".codeyam/scenario-metrics.js::__file_root__"
-      ],
-      "name": "{\n  isCanvasDominated,\n  frameHasVisualContent,\n  frameContentStats,\n  buildSettleAdvisory,\n  stripStateSelector,\n  collectCssRuleMatches,\n}"
-    },
     ".codeyam/capture.js::{\n  launchChromiumWithSelfHeal,\n  createWarmContext,\n  pageScopedCaptureTarget,\n}": {
       "filePath": ".codeyam/capture.js",
       "importedBy": [],
@@ -259,6 +276,14 @@
         ".codeyam/scenario-launch.js::__file_root__"
       ],
       "name": "{\n  launchChromiumWithSelfHeal,\n  createWarmContext,\n  pageScopedCaptureTarget,\n}"
+    },
+    ".codeyam/capture.js::{\n  resolveCaptureClock,\n  installCaptureClock,\n  freezeCaptureClock,\n  resumeCaptureClock,\n  chooseCapturedFrame,\n  nondeterministicRecordPath,\n  readCommittedFrame,\n  commitChosenFrame,\n}": {
+      "filePath": ".codeyam/capture.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-capture-clock.js::__file_root__"
+      ],
+      "name": "{\n  resolveCaptureClock,\n  installCaptureClock,\n  freezeCaptureClock,\n  resumeCaptureClock,\n  chooseCapturedFrame,\n  nondeterministicRecordPath,\n  readCommittedFrame,\n  commitChosenFrame,\n}"
     },
     ".codeyam/capture.js::{\n  resolveRenderedSourcesAttribution,\n  armRenderedSourcesAttribution,\n  retryUnarmedOnReadyTimeout,\n  renderedSourcesRecordPath,\n  recordRenderedSources,\n  renderedSourcesFromOutcome,\n}": {
       "filePath": ".codeyam/capture.js",
@@ -398,6 +423,14 @@
         ".codeyam/scenario-launch.js::__file_root__"
       ],
       "name": "{\n  CAPTURE_HOST_RESOLVER_RULES,\n  CAPTURE_DISABLED_FEATURES,\n  mergeDisableFeaturesArg,\n  playwrightDefaultDisableFeaturesArg,\n  launchChromiumWithSelfHeal,\n}"
+    },
+    ".codeyam/scenario-capture-clock.js::__file_root__": {
+      "filePath": ".codeyam/scenario-capture-clock.js",
+      "importedBy": [
+        ".codeyam/capture.js::{\n  resolveCaptureClock,\n  installCaptureClock,\n  freezeCaptureClock,\n  resumeCaptureClock,\n  chooseCapturedFrame,\n  nondeterministicRecordPath,\n  readCommittedFrame,\n  commitChosenFrame,\n}"
+      ],
+      "imports": [],
+      "name": "__file_root__"
     },
     ".codeyam/scenario-check-attribution.js::__file_root__": {
       "filePath": ".codeyam/scenario-check-attribution.js",
@@ -570,9 +603,9 @@
     ".codeyam/scenario-check-hub-functions.js::__file_root__": {
       "filePath": ".codeyam/scenario-check-hub-functions.js",
       "importedBy": [
-        ".codeyam/capture.js::{ resolveRenderHubFiles }",
         ".codeyam/scenario-check-attribution.js::{ noteHubWatched, recordHubHit, hubFunctionRecord }",
-        ".codeyam/v8-coverage-attribution.js::{ hubFunctionRecord }"
+        ".codeyam/v8-coverage-attribution.js::{ hubFunctionRecord }",
+        ".codeyam/capture.js::{ resolveRenderHubFiles }"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -763,10 +796,19 @@
     ".codeyam/scenario-content-probe.js::__file_root__": {
       "filePath": ".codeyam/scenario-content-probe.js",
       "importedBy": [
-        ".codeyam/scenario-playwright.js::{\n  collectContentState,\n  collectVisibleTextLength,\n  probeCanvasDominated,\n  probeCanvasTextMiss,\n}"
+        ".codeyam/scenario-playwright.js::{\n  collectContentState,\n  collectVisibleTextLength,\n  probeCanvasDominated,\n  probeCanvasTextMiss,\n}",
+        ".codeyam/capture.js::{\n  canvasBlankIssue,\n  canvasRegionBlankIssues,\n  decodeScreenshotPng,\n  memoizedDecode,\n  pageErrorMessages,\n}"
       ],
       "imports": [],
       "name": "__file_root__"
+    },
+    ".codeyam/scenario-content-probe.js::canvasBlankIssue": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-content-probe.js::decodeScreenshotPng"
+      ],
+      "name": "canvasBlankIssue"
     },
     ".codeyam/scenario-content-probe.js::collectCanvasGeometry": {
       "filePath": ".codeyam/scenario-content-probe.js",
@@ -783,6 +825,33 @@
       ],
       "imports": [],
       "name": "collectContentState"
+    },
+    ".codeyam/scenario-content-probe.js::decodeScreenshotPng": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [
+        ".codeyam/scenario-content-probe.js::canvasBlankIssue",
+        ".codeyam/scenario-content-probe.js::memoizedDecode"
+      ],
+      "imports": [
+        ".codeyam/scenario-content-probe.js::path"
+      ],
+      "name": "decodeScreenshotPng"
+    },
+    ".codeyam/scenario-content-probe.js::memoizedDecode": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-content-probe.js::decodeScreenshotPng"
+      ],
+      "name": "memoizedDecode"
+    },
+    ".codeyam/scenario-content-probe.js::path": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [
+        ".codeyam/scenario-content-probe.js::decodeScreenshotPng"
+      ],
+      "imports": [],
+      "name": "path"
     },
     ".codeyam/scenario-content-probe.js::probeCanvasDominated": {
       "filePath": ".codeyam/scenario-content-probe.js",
@@ -803,13 +872,21 @@
       ],
       "name": "probeCanvasTextMiss"
     },
-    ".codeyam/scenario-content-probe.js::{ isCanvasDominated, canvasCoversViewport }": {
+    ".codeyam/scenario-content-probe.js::{\n  isCanvasDominated,\n  canvasCoversViewport,\n  isDecodedFrame,\n  frameHasVisualContent,\n  frameContentStats,\n}": {
       "filePath": ".codeyam/scenario-content-probe.js",
       "importedBy": [],
       "imports": [
         ".codeyam/scenario-metrics.js::__file_root__"
       ],
-      "name": "{ isCanvasDominated, canvasCoversViewport }"
+      "name": "{\n  isCanvasDominated,\n  canvasCoversViewport,\n  isDecodedFrame,\n  frameHasVisualContent,\n  frameContentStats,\n}"
+    },
+    ".codeyam/scenario-content-probe.js::{ createIssue }": {
+      "filePath": ".codeyam/scenario-content-probe.js",
+      "importedBy": [],
+      "imports": [
+        ".codeyam/scenario-issues.js::__file_root__"
+      ],
+      "name": "{ createIssue }"
     },
     ".codeyam/scenario-dom-fingerprint.js::__file_root__": {
       "filePath": ".codeyam/scenario-dom-fingerprint.js",
@@ -847,8 +924,8 @@
     ".codeyam/scenario-handlers.js::__file_root__": {
       "filePath": ".codeyam/scenario-handlers.js",
       "importedBy": [
-        ".codeyam/capture.js::{ getInitScript }",
-        ".codeyam/scenario-check-run.js::{\n  handleConsoleMessage,\n  handlePageError,\n  handleRequestFailed,\n}"
+        ".codeyam/scenario-check-run.js::{\n  handleConsoleMessage,\n  handlePageError,\n  handleRequestFailed,\n}",
+        ".codeyam/capture.js::{ getInitScript }"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1030,10 +1107,11 @@
     ".codeyam/scenario-issues.js::__file_root__": {
       "filePath": ".codeyam/scenario-issues.js",
       "importedBy": [
-        ".codeyam/capture.js::{\n  createIssue,\n  pushIssue,\n  buildResult,\n  RELOADED_AFTER_READY,\n  retryOnLiveReload,\n}",
         ".codeyam/scenario-check-run.js::{\n  createIssue,\n  pushIssue,\n  DEV_SERVER_DOWN_HEADER,\n  isDevServerPlaceholderResponse,\n  navigationStatusIssue,\n  scenarioErrorMarkerIssue,\n}",
         ".codeyam/scenario-handlers.js::{ createIssue }",
-        ".codeyam/scenario-interactivity.js::{ createIssue }"
+        ".codeyam/scenario-interactivity.js::{ createIssue }",
+        ".codeyam/capture.js::{\n  createIssue,\n  pushIssue,\n  buildResult,\n  RELOADED_AFTER_READY,\n  retryOnLiveReload,\n}",
+        ".codeyam/scenario-content-probe.js::{ createIssue }"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1190,8 +1268,8 @@
     ".codeyam/scenario-launch.js::__file_root__": {
       "filePath": ".codeyam/scenario-launch.js",
       "importedBy": [
-        ".codeyam/capture.js::{\n  launchChromiumWithSelfHeal,\n  createWarmContext,\n  pageScopedCaptureTarget,\n}",
-        ".codeyam/preview-liveness.js::{\n  CAPTURE_HOST_RESOLVER_RULES,\n  CAPTURE_DISABLED_FEATURES,\n  mergeDisableFeaturesArg,\n  playwrightDefaultDisableFeaturesArg,\n  launchChromiumWithSelfHeal,\n}"
+        ".codeyam/preview-liveness.js::{\n  CAPTURE_HOST_RESOLVER_RULES,\n  CAPTURE_DISABLED_FEATURES,\n  mergeDisableFeaturesArg,\n  playwrightDefaultDisableFeaturesArg,\n  launchChromiumWithSelfHeal,\n}",
+        ".codeyam/capture.js::{\n  launchChromiumWithSelfHeal,\n  createWarmContext,\n  pageScopedCaptureTarget,\n}"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1333,11 +1411,11 @@
     ".codeyam/scenario-metrics.js::__file_root__": {
       "filePath": ".codeyam/scenario-metrics.js",
       "importedBy": [
-        ".codeyam/capture.js::{\n  isCanvasDominated,\n  frameHasVisualContent,\n  frameContentStats,\n  buildSettleAdvisory,\n  stripStateSelector,\n  collectCssRuleMatches,\n}",
         ".codeyam/scenario-check-run.js::{ hasRenderableContent, describeBlankReason }",
         ".codeyam/scenario-issues.js::{ findScenarioError, SCENARIO_ERROR_MARKER }",
-        ".codeyam/scenario-content-probe.js::{ isCanvasDominated, canvasCoversViewport }",
-        ".codeyam/scenario-playwright.js::{\n  hasLoadingMarkers,\n  shouldStopWaitingForImages,\n}"
+        ".codeyam/scenario-playwright.js::{\n  hasLoadingMarkers,\n  shouldStopWaitingForImages,\n}",
+        ".codeyam/capture.js::{\n  buildSettleAdvisory,\n  stripStateSelector,\n  collectCssRuleMatches,\n}",
+        ".codeyam/scenario-content-probe.js::{\n  isCanvasDominated,\n  canvasCoversViewport,\n  isDecodedFrame,\n  frameHasVisualContent,\n  frameContentStats,\n}"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1395,8 +1473,8 @@
     ".codeyam/scenario-mocks.js::__file_root__": {
       "filePath": ".codeyam/scenario-mocks.js",
       "importedBy": [
-        ".codeyam/capture.js::{ attachHttpMocks, recordInPageMockHits }",
-        ".codeyam/scenario-check-run.js::{ isDeclaredErrorMock, unmockedRouteFrom }"
+        ".codeyam/scenario-check-run.js::{ isDeclaredErrorMock, unmockedRouteFrom }",
+        ".codeyam/capture.js::{ attachHttpMocks, recordInPageMockHits }"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1507,8 +1585,8 @@
     ".codeyam/scenario-playwright.js::__file_root__": {
       "filePath": ".codeyam/scenario-playwright.js",
       "importedBy": [
-        ".codeyam/capture.js::{\n  assertAppPortReachable,\n  defaultReadServerState,\n  loadScenarioInIframe,\n  loadScenarioTopLevel,\n  resolveHarnessOrigin,\n  waitForStablePage,\n  waitForReadySignal,\n  watchNavigationAfterReady,\n  createNetworkTracker,\n  waitForNetworkQuiet,\n  scrollThroughDocument,\n  forceFinalVisualState,\n  centerCaptureWrapper,\n  isCanvasInteraction,\n  performInteraction,\n  pixelSnapshot,\n  samePixels,\n  waitForPixelStable,\n  waitForPredicate,\n  performInteractionSequence,\n  assertIsolatedComponentResolved,\n  logCaptureTiming,\n}",
-        ".codeyam/scenario-check-run.js::{\n  waitForStablePage,\n  collectContentState,\n  collectVisibleTextLength,\n  isCanvasInteraction,\n  resolveInteractionTarget,\n  performInteraction,\n  pixelSnapshot,\n  samePixels,\n  waitForPixelStable,\n}"
+        ".codeyam/scenario-check-run.js::{\n  waitForStablePage,\n  collectContentState,\n  collectVisibleTextLength,\n  isCanvasInteraction,\n  resolveInteractionTarget,\n  performInteraction,\n  pixelSnapshot,\n  samePixels,\n  waitForPixelStable,\n}",
+        ".codeyam/capture.js::{\n  assertAppPortReachable,\n  defaultReadServerState,\n  loadScenarioInIframe,\n  loadScenarioTopLevel,\n  resolveHarnessOrigin,\n  waitForStablePage,\n  waitForReadySignal,\n  watchNavigationAfterReady,\n  createNetworkTracker,\n  waitForNetworkQuiet,\n  scrollThroughDocument,\n  forceFinalVisualState,\n  centerCaptureWrapper,\n  isCanvasInteraction,\n  performInteraction,\n  pixelSnapshot,\n  samePixels,\n  waitForPixelStable,\n  waitForPredicate,\n  performInteractionSequence,\n  assertIsolatedComponentResolved,\n  logCaptureTiming,\n}"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -1751,8 +1829,8 @@
     ".codeyam/scenario-targeting.js::__file_root__": {
       "filePath": ".codeyam/scenario-targeting.js",
       "importedBy": [
-        ".codeyam/capture.js::{ devicePixelRatioOf }",
-        ".codeyam/scenario-playwright.js::{\n  candidateLabelSummary,\n  canvasTextWaitGuidance,\n  pageOf,\n  targetBox,\n  pointIn,\n  devicePixelRatioOf,\n  outsideTargetMessage,\n  outsideTargetError,\n  pointerGeometry,\n  locatorPointGeometry,\n  stepTimeoutMs,\n  pointerOptionsFor,\n  locateInteractionTarget,\n}"
+        ".codeyam/scenario-playwright.js::{\n  candidateLabelSummary,\n  canvasTextWaitGuidance,\n  pageOf,\n  targetBox,\n  pointIn,\n  devicePixelRatioOf,\n  outsideTargetMessage,\n  outsideTargetError,\n  pointerGeometry,\n  locatorPointGeometry,\n  stepTimeoutMs,\n  pointerOptionsFor,\n  locateInteractionTarget,\n}",
+        ".codeyam/capture.js::{ devicePixelRatioOf }"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -2271,7 +2349,9 @@
       "imports": [
         ".codeyam/scenario-launch.js",
         ".codeyam/scenario-check-run.js",
+        ".codeyam/scenario-capture-clock.js",
         ".codeyam/scenario-metrics.js",
+        ".codeyam/scenario-content-probe.js",
         ".codeyam/scenario-issues.js",
         ".codeyam/scenario-mocks.js",
         ".codeyam/scenario-page-state.js",
@@ -2289,6 +2369,12 @@
         ".codeyam/scenario-launch.js"
       ]
     },
+    ".codeyam/scenario-capture-clock.js": {
+      "importedBy": [
+        ".codeyam/capture.js"
+      ],
+      "imports": []
+    },
     ".codeyam/scenario-check-attribution.js": {
       "importedBy": [
         ".codeyam/capture.js"
@@ -2302,9 +2388,9 @@
     },
     ".codeyam/scenario-check-hub-functions.js": {
       "importedBy": [
-        ".codeyam/capture.js",
         ".codeyam/scenario-check-attribution.js",
-        ".codeyam/v8-coverage-attribution.js"
+        ".codeyam/v8-coverage-attribution.js",
+        ".codeyam/capture.js"
       ],
       "imports": []
     },
@@ -2323,10 +2409,12 @@
     },
     ".codeyam/scenario-content-probe.js": {
       "importedBy": [
-        ".codeyam/scenario-playwright.js"
+        ".codeyam/scenario-playwright.js",
+        ".codeyam/capture.js"
       ],
       "imports": [
-        ".codeyam/scenario-metrics.js"
+        ".codeyam/scenario-metrics.js",
+        ".codeyam/scenario-issues.js"
       ]
     },
     ".codeyam/scenario-dom-fingerprint.js": {
@@ -2337,8 +2425,8 @@
     },
     ".codeyam/scenario-handlers.js": {
       "importedBy": [
-        ".codeyam/capture.js",
-        ".codeyam/scenario-check-run.js"
+        ".codeyam/scenario-check-run.js",
+        ".codeyam/capture.js"
       ],
       "imports": [
         ".codeyam/scenario-issues.js"
@@ -2354,10 +2442,11 @@
     },
     ".codeyam/scenario-issues.js": {
       "importedBy": [
-        ".codeyam/capture.js",
         ".codeyam/scenario-check-run.js",
         ".codeyam/scenario-handlers.js",
-        ".codeyam/scenario-interactivity.js"
+        ".codeyam/scenario-interactivity.js",
+        ".codeyam/capture.js",
+        ".codeyam/scenario-content-probe.js"
       ],
       "imports": [
         ".codeyam/scenario-metrics.js"
@@ -2371,8 +2460,8 @@
     },
     ".codeyam/scenario-launch.js": {
       "importedBy": [
-        ".codeyam/capture.js",
-        ".codeyam/preview-liveness.js"
+        ".codeyam/preview-liveness.js",
+        ".codeyam/capture.js"
       ],
       "imports": [
         ".codeyam/scenario-launch-diagnostics.js"
@@ -2380,18 +2469,18 @@
     },
     ".codeyam/scenario-metrics.js": {
       "importedBy": [
-        ".codeyam/capture.js",
         ".codeyam/scenario-check-run.js",
         ".codeyam/scenario-issues.js",
-        ".codeyam/scenario-content-probe.js",
-        ".codeyam/scenario-playwright.js"
+        ".codeyam/scenario-playwright.js",
+        ".codeyam/capture.js",
+        ".codeyam/scenario-content-probe.js"
       ],
       "imports": []
     },
     ".codeyam/scenario-mocks.js": {
       "importedBy": [
-        ".codeyam/capture.js",
-        ".codeyam/scenario-check-run.js"
+        ".codeyam/scenario-check-run.js",
+        ".codeyam/capture.js"
       ],
       "imports": []
     },
@@ -2403,8 +2492,8 @@
     },
     ".codeyam/scenario-playwright.js": {
       "importedBy": [
-        ".codeyam/capture.js",
-        ".codeyam/scenario-check-run.js"
+        ".codeyam/scenario-check-run.js",
+        ".codeyam/capture.js"
       ],
       "imports": [
         ".codeyam/scenario-metrics.js",
@@ -2415,8 +2504,8 @@
     },
     ".codeyam/scenario-targeting.js": {
       "importedBy": [
-        ".codeyam/capture.js",
-        ".codeyam/scenario-playwright.js"
+        ".codeyam/scenario-playwright.js",
+        ".codeyam/capture.js"
       ],
       "imports": []
     },
