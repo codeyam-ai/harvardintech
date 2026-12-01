@@ -9,17 +9,26 @@
 // help a chapter starts.
 import { VOLUNTEER_PATH } from '../../lib/contact';
 import { withBase } from '../../lib/url';
+
+// Kicker, heading and intro come from the CMS (Homepage sections → "Get
+// involved"), like every other homepage band; a blank field keeps the default.
+interface Props {
+  kicker?: string;
+  heading?: string;
+  intro?: string;
+}
+const {
+  kicker = 'Get involved',
+  heading = 'Bring Harvard Alumni in Tech to your city.',
+  intro = "We're a volunteer-run community. Whether you want to speak, host, or help run a chapter, there are plenty of ways to get involved and help grow our network!",
+} = Astro.props as Props;
 ---
 
 <section class="getinv" id="get-involved">
   <div class="wrap getinv-in">
-    <span class="kick" style="color:var(--white)">Get involved</span>
-    <h2>Bring Harvard Alumni in Tech to your city.</h2>
-    <p>
-      We're a volunteer-run community. Whether you want to speak, host, or
-      help run a chapter, there are plenty of ways to get involved and help
-      grow our network!
-    </p>
+    <span class="kick" style="color:var(--white)">{kicker}</span>
+    <h2>{heading}</h2>
+    <p>{intro}</p>
     <div class="getinv-actions">
       <a class="btn btn-light" href={withBase(VOLUNTEER_PATH)}>Volunteer with us</a>
       {/* "Sponsor or host" withdrawn while /sponsor is unlisted (owner, 2026-11-16). */}

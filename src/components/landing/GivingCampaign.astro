@@ -24,32 +24,39 @@ import { isGivingOpen, givingBandBlurb } from '../../lib/giving';
 import { withBase } from '../../lib/url';
 import { settings } from '../../lib/site';
 
+// Kicker, heading and intro come from the CMS (Homepage sections → "Giving
+// campaign"), the same three fields every other homepage band reads; a blank
+// field keeps the default below.
 interface Props {
   email?: string;
-  headline?: string;
-  blurb?: string;
+  kicker?: string;
+  heading?: string;
+  intro?: string;
   donateUrl?: string;
   /** Fiscal-sponsor small print; defaults to the site setting. */
   note?: string;
 }
 const {
   email = 'ben@harvardintech.com',
-  headline = 'Help us build the next chapter.',
-  blurb,
+  kicker = 'The Momentum Fund',
+  heading = 'Help us build the next chapter.',
+  intro,
   donateUrl,
   note = settings.givebutterDonateNote,
 } = Astro.props as Props;
 
 const open = isGivingOpen(donateUrl);
 const learnHref = withBase('/donate/');
-const bodyText = blurb ?? givingBandBlurb(open);
+// The editor's intro speaks of a gift, so it is used only while giving is open;
+// pre-launch the band always says what the campaign will fund instead.
+const bodyText = open ? (intro ?? givingBandBlurb(true)) : givingBandBlurb(false);
 const disclosure = note?.trim();
 ---
 
 <section class="giving" id="giving">
   <div class="wrap giving-in">
-    <span class="kick" style="color:var(--white)">The Momentum Fund</span>
-    <h3>{headline}</h3>
+    <span class="kick" style="color:var(--white)">{kicker}</span>
+    <h3>{heading}</h3>
     <p class="giving-body">{bodyText}</p>
     <div class="giving-actions">
       {

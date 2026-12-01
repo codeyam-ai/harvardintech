@@ -106,9 +106,9 @@ const {
     ) : section.kind === 'board' ? (
       <BoardOfDirectors members={board} {...sectionCopy(section)} />
     ) : section.kind === 'get-involved' ? (
-      <GetInvolved />
+      <GetInvolved {...sectionCopy(section)} />
     ) : section.kind === 'giving' ? (
-      <GivingCampaign email={email} donateUrl={donateUrl} />
+      <GivingCampaign email={email} donateUrl={donateUrl} {...sectionCopy(section)} />
     ) : section.kind === 'whatsapp' ? (
       <WhatsappCommunity />
     ) : section.kind === 'support' ? (
