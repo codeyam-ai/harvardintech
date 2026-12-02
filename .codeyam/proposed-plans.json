@@ -1989,6 +1989,33 @@
         "score": 474,
         "verifiedAt": "ae283e2b"
       }
+    },
+    {
+      "id": "2-reconcile-the-owner-s-wip-doc-into-the-sheet",
+      "title": "2. Reconcile the owner's WIP doc into the sheet",
+      "mode": "backend",
+      "body": "## Summary\n\n2. Reconcile the owner's WIP doc into the sheet\n\nThis was deferred from the project's deliverables in an earlier build cycle. Investigate the current code before planning the implementation.",
+      "reason": "Deferred from this project's deliverables.",
+      "severity": 3,
+      "source": "deferred-deliverable",
+      "deliverableId": "plan-2-reconcile-the-owner-s-wip-doc-into-the",
+      "status": "pending",
+      "proposedAt": "2026-12-02T23:41:10.018407400+00:00",
+      "kind": "feature",
+      "sightings": 1
+    },
+    {
+      "id": "finish-reconcile-the-owner-doc",
+      "title": "Finish: Reconcile the owner doc",
+      "mode": "ui",
+      "body": "## Summary\n\nThe cycle that built plan `launch--prepare-giving-and-sponsor-page-copy-for-relaunch` closed with this part unbuilt:\n\n> Reconcile the owner doc — deferred by the user.\n\nRe-read the completed plan and the current code before planning: the rest of that plan has shipped.",
+      "reason": "Left unbuilt by plan `launch--prepare-giving-and-sponsor-page-copy-for-relaunch`.",
+      "severity": 3,
+      "source": "plan-remainder",
+      "status": "pending",
+      "proposedAt": "2026-12-02T23:41:10.018407400+00:00",
+      "kind": "tech-debt",
+      "sightings": 1
     }
   ],
   "rounds": [
@@ -3144,6 +3171,15 @@
       "at": "2026-12-02T18:53:54.955223472+00:00",
       "feature": "One type check that also checks your content",
       "notes": "Config-only cycle: removed the duplicate tsc static check and widened astro-check filePatterns/inputs to cover src/content and src/data. A content edit now runs astro check (~20s), on purpose. That narrows the gap between local checks and …"
+    },
+    {
+      "at": "2026-12-02T23:41:10.018407400+00:00",
+      "feature": "Draft /sponsor copy for Nicole and Ben to review",
+      "notes": "Copy-only cycle on /sponsor. The parent plan is archived as DRAFT ONLY. The remaining work (final wording, the 8 decisions, the dead 'See partnership levels' link on the empty wall) is queued as launch--finalize-sponsor-copy-with-nicole-an…",
+      "proposedIds": [
+        "2-reconcile-the-owner-s-wip-doc-into-the-sheet",
+        "finish-reconcile-the-owner-doc"
+      ]
     }
   ],
   "syntheses": [
