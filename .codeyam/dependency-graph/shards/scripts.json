@@ -547,6 +547,31 @@
       ],
       "imports": [],
       "name": "main"
+    },
+    "scripts/sync-givebutter.mjs::fetchCampaigns": {
+      "filePath": "scripts/sync-givebutter.mjs",
+      "importedBy": [
+        "scripts/sync-givebutter.mjs::main"
+      ],
+      "imports": [
+        "src/lib/goalMeterSync.js::__file_root__"
+      ],
+      "name": "fetchCampaigns"
+    },
+    "scripts/sync-givebutter.mjs::main": {
+      "filePath": "scripts/sync-givebutter.mjs",
+      "importedBy": [
+        "src/lib/goalMeterSync.test.ts::__file_root__"
+      ],
+      "imports": [
+        "scripts/sync-givebutter.mjs::fetchCampaigns",
+        "src/lib/goalMeterSync.js::campaignSegmentFromUrl",
+        "src/lib/goalMeterSync.js::findCampaign",
+        "src/lib/goalMeterSync.js::meterFigures",
+        "src/lib/goalMeterSync.js::readFrontmatterValue",
+        "src/lib/goalMeterSync.js::withMeterFigures"
+      ],
+      "name": "main"
     }
   },
   "files": {
@@ -632,6 +657,14 @@
       ],
       "imports": [
         "src/lib/strikinglyArchive.js"
+      ]
+    },
+    "scripts/sync-givebutter.mjs": {
+      "importedBy": [
+        "src/lib/goalMeterSync.test.ts"
+      ],
+      "imports": [
+        "src/lib/goalMeterSync.js"
       ]
     }
   }

@@ -1,0 +1,45 @@
+{
+  "name": "Harvard in Tech - Momentum Fund Bands Rewritten From The CMS",
+  "id": "c16f556a-e5d3-4882-bce1-08147bfecfc0",
+  "url": "/#get-involved",
+  "interactions": [
+    { "action": "hover", "selector": "#giving" }
+  ],
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T16:01:46Z"
+  },
+  "seed": {
+    "homeSections": [
+      {
+        "kind": "hero",
+        "order": 1,
+        "slug": "hero",
+        "title": "Hero"
+      },
+      {
+        "intro": "Host a meetup, line up speakers, or help run the chapter in your city. Every chapter is led by alumni volunteers.",
+        "kicker": "Volunteer",
+        "kind": "get-involved",
+        "order": 9,
+        "slug": "get-involved",
+        "title": "Start a chapter where you live."
+      },
+      {
+        "draft": false,
+        "intro": "Gifts made this month fund our first in-person summit and two new chapters in 2027.",
+        "kicker": "Year-end giving",
+        "kind": "giving",
+        "order": 10,
+        "slug": "giving",
+        "title": "Give to the Momentum Fund before December 31."
+      }
+    ]
+  },
+  "scenarioType": "application",
+  "pageFilePath": "src/pages/index.astro",
+  "description": "Proof that an editor can reword both bands without a code change: the Heading, Eyebrow and Intro line typed into the CMS's Homepage sections entries replace the shipped copy on the Get involved and Momentum Fund bands, while the buttons, links and small print stay put. This is the edit Nicole makes from /admin."
+}

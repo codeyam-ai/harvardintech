@@ -1,0 +1,46 @@
+{
+  "name": "Harvard in Tech - Get Involved And Momentum Fund Bands Live",
+  "id": "aceb2844-0a40-4a60-8de6-957dea4bb426",
+  "url": "/#get-involved",
+  "interactions": [
+    { "action": "hover", "selector": "#giving" }
+  ],
+  "dimensions": [
+    "Desktop",
+    "Mobile"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T16:01:46Z"
+  },
+  "seed": {
+    "homeSections": [
+      {
+        "kind": "hero",
+        "order": 1,
+        "slug": "hero",
+        "title": "Hero"
+      },
+      {
+        "intro": "We're a volunteer-run community. Whether you want to speak, host, or help run a chapter, there are plenty of ways to get involved and help grow our network!",
+        "kicker": "Get involved",
+        "kind": "get-involved",
+        "order": 9,
+        "slug": "get-involved",
+        "title": "Bring Harvard Alumni in Tech to your city."
+      },
+      {
+        "draft": false,
+        "intro": "The Momentum Fund is Harvard Alumni in Tech’s first fundraising campaign. Your gift helps support our mission of building a global alumni community to inspire and steward the future of technology.",
+        "kicker": "The Momentum Fund",
+        "kind": "giving",
+        "order": 10,
+        "slug": "giving",
+        "title": "Help us build the next chapter."
+      }
+    ]
+  },
+  "scenarioType": "application",
+  "pageFilePath": "src/pages/index.astro",
+  "description": "The homepage's two colour bands as they ship since the /donate relaunch: the ink Get involved band with one 'Volunteer with us' pill under its copy, then the crimson Momentum Fund band with a white Donate pill (opens the Givebutter pop-up), a 'Learn about the Momentum Fund →' link to /donate and the fiscal sponsor's small print. Nothing on either band links to /sponsor. Every word comes from the bands' Homepage sections entries in the CMS."
+}

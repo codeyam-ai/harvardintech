@@ -3,12 +3,12 @@
     "src/styles/cutover-runbook.css::__file_root__": {
       "filePath": "src/styles/cutover-runbook.css",
       "importedBy": [
-        "src/pages/cutover-runbook/[...path].astro::__file_root__",
         "src/pages/isolated-components/DecisionTick-Decided.astro::__file_root__",
         "src/pages/isolated-components/DecisionTick-ReadOnly.astro::__file_root__",
         "src/pages/isolated-components/DecisionTick.astro::__file_root__",
         "src/pages/isolated-components/StepTick-Done.astro::__file_root__",
-        "src/pages/isolated-components/StepTick.astro::__file_root__"
+        "src/pages/isolated-components/StepTick.astro::__file_root__",
+        "src/pages/cutover-runbook/[...path].astro::__file_root__"
       ],
       "imports": [],
       "name": "__file_root__"
@@ -16,7 +16,6 @@
     "src/styles/tokens.css::__file_root__": {
       "filePath": "src/styles/tokens.css",
       "importedBy": [
-        "src/layouts/BaseLayout.astro::__file_root__",
         "src/pages/isolated-components/AccomplishmentCard.astro::__file_root__",
         "src/pages/isolated-components/BannerCta/[...state].astro::__file_root__",
         "src/pages/isolated-components/BlogPostArticle-Embed.astro::__file_root__",
@@ -56,8 +55,6 @@
         "src/pages/isolated-components/DeployStatus-Verifying.astro::__file_root__",
         "src/pages/isolated-components/EmptyState-NoAction.astro::__file_root__",
         "src/pages/isolated-components/EmptyState.astro::__file_root__",
-        "src/pages/isolated-components/EventCardGrid-Past.astro::__file_root__",
-        "src/pages/isolated-components/EventCardGrid.astro::__file_root__",
         "src/pages/isolated-components/EventCardMedia/[...state].astro::__file_root__",
         "src/pages/isolated-components/EventsIntro.astro::__file_root__",
         "src/pages/isolated-components/EventsIntroBand.astro::__file_root__",
@@ -70,7 +67,6 @@
         "src/pages/isolated-components/GiftPillarCard-WithPhotos.astro::__file_root__",
         "src/pages/isolated-components/GiftPillarCard.astro::__file_root__",
         "src/pages/isolated-components/GiftPillarPhotos/[...state].astro::__file_root__",
-        "src/pages/isolated-components/GiftPillars-DuplicatedBand.astro::__file_root__",
         "src/pages/isolated-components/GiftPillars-Numbered.astro::__file_root__",
         "src/pages/isolated-components/GiftPillars-Rows.astro::__file_root__",
         "src/pages/isolated-components/GiftPillars.astro::__file_root__",
@@ -121,7 +117,6 @@
         "src/pages/isolated-components/MomentumTestimonials-PhotoRows.astro::__file_root__",
         "src/pages/isolated-components/MomentumTestimonials.astro::__file_root__",
         "src/pages/isolated-components/NarrativeCta/[...state].astro::__file_root__",
-        "src/pages/isolated-components/NavItemLabel.astro::__file_root__",
         "src/pages/isolated-components/NotFound.astro::__file_root__",
         "src/pages/isolated-components/OnlineGroupEyebrow.astro::__file_root__",
         "src/pages/isolated-components/OrderArrows-BottomRow.astro::__file_root__",
@@ -172,6 +167,13 @@
         "src/pages/isolated-components/WebinarsPage.astro::__file_root__",
         "src/pages/isolated-components/WebinarsPointer.astro::__file_root__",
         "src/pages/isolated-components/WhatsappJoinCard/[...state].astro::__file_root__",
+        "src/layouts/BaseLayout.astro::__file_root__",
+        "src/pages/isolated-components/EventCardGrid-Past.astro::__file_root__",
+        "src/pages/isolated-components/EventCardGrid.astro::__file_root__",
+        "src/pages/isolated-components/GiftPillars-DuplicatedBand.astro::__file_root__",
+        "src/pages/isolated-components/GoalMeter-AfterSync.astro::__file_root__",
+        "src/pages/isolated-components/GoalMeter-GoalExceeded.astro::__file_root__",
+        "src/pages/isolated-components/NavItemLabel.astro::__file_root__",
         "src/pages/isolated-components/[name].astro::__file_root__"
       ],
       "imports": [],
@@ -181,18 +183,17 @@
   "files": {
     "src/styles/cutover-runbook.css": {
       "importedBy": [
-        "src/pages/cutover-runbook/[...path].astro",
         "src/pages/isolated-components/DecisionTick-Decided.astro",
         "src/pages/isolated-components/DecisionTick-ReadOnly.astro",
         "src/pages/isolated-components/DecisionTick.astro",
         "src/pages/isolated-components/StepTick-Done.astro",
-        "src/pages/isolated-components/StepTick.astro"
+        "src/pages/isolated-components/StepTick.astro",
+        "src/pages/cutover-runbook/[...path].astro"
       ],
       "imports": []
     },
     "src/styles/tokens.css": {
       "importedBy": [
-        "src/layouts/BaseLayout.astro",
         "src/pages/isolated-components/AccomplishmentCard.astro",
         "src/pages/isolated-components/BannerCta/[...state].astro",
         "src/pages/isolated-components/BlogPostArticle-Embed.astro",
@@ -232,8 +233,6 @@
         "src/pages/isolated-components/DeployStatus-Verifying.astro",
         "src/pages/isolated-components/EmptyState-NoAction.astro",
         "src/pages/isolated-components/EmptyState.astro",
-        "src/pages/isolated-components/EventCardGrid-Past.astro",
-        "src/pages/isolated-components/EventCardGrid.astro",
         "src/pages/isolated-components/EventCardMedia/[...state].astro",
         "src/pages/isolated-components/EventsIntro.astro",
         "src/pages/isolated-components/EventsIntroBand.astro",
@@ -246,7 +245,6 @@
         "src/pages/isolated-components/GiftPillarCard-WithPhotos.astro",
         "src/pages/isolated-components/GiftPillarCard.astro",
         "src/pages/isolated-components/GiftPillarPhotos/[...state].astro",
-        "src/pages/isolated-components/GiftPillars-DuplicatedBand.astro",
         "src/pages/isolated-components/GiftPillars-Numbered.astro",
         "src/pages/isolated-components/GiftPillars-Rows.astro",
         "src/pages/isolated-components/GiftPillars.astro",
@@ -297,7 +295,6 @@
         "src/pages/isolated-components/MomentumTestimonials-PhotoRows.astro",
         "src/pages/isolated-components/MomentumTestimonials.astro",
         "src/pages/isolated-components/NarrativeCta/[...state].astro",
-        "src/pages/isolated-components/NavItemLabel.astro",
         "src/pages/isolated-components/NotFound.astro",
         "src/pages/isolated-components/OnlineGroupEyebrow.astro",
         "src/pages/isolated-components/OrderArrows-BottomRow.astro",
@@ -348,6 +345,13 @@
         "src/pages/isolated-components/WebinarsPage.astro",
         "src/pages/isolated-components/WebinarsPointer.astro",
         "src/pages/isolated-components/WhatsappJoinCard/[...state].astro",
+        "src/layouts/BaseLayout.astro",
+        "src/pages/isolated-components/EventCardGrid-Past.astro",
+        "src/pages/isolated-components/EventCardGrid.astro",
+        "src/pages/isolated-components/GiftPillars-DuplicatedBand.astro",
+        "src/pages/isolated-components/GoalMeter-AfterSync.astro",
+        "src/pages/isolated-components/GoalMeter-GoalExceeded.astro",
+        "src/pages/isolated-components/NavItemLabel.astro",
         "src/pages/isolated-components/[name].astro"
       ],
       "imports": []

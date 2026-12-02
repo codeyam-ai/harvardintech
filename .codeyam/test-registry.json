@@ -16961,7 +16961,7 @@
       "file": "src/lib/goalMeterSync.test.ts",
       "format": "vitest",
       "key": "the sync command › does nothing, successfully, without an API key",
-      "line": 211,
+      "line": 212,
       "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
@@ -16970,7 +16970,7 @@
       "file": "src/lib/goalMeterSync.test.ts",
       "format": "vitest",
       "key": "the sync command › fails loudly on a refused key or a missing campaign, writing nothing",
-      "line": 227,
+      "line": 228,
       "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
@@ -16988,7 +16988,7 @@
       "file": "src/lib/goalMeterSync.test.ts",
       "format": "vitest",
       "key": "the sync command › follows pagination to find the campaign",
-      "line": 194,
+      "line": 195,
       "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
@@ -16997,7 +16997,7 @@
       "file": "src/lib/goalMeterSync.test.ts",
       "format": "vitest",
       "key": "the sync command › honours an explicit GIVEBUTTER_CAMPAIGN over the Donate link",
-      "line": 237,
+      "line": 238,
       "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
@@ -17006,7 +17006,7 @@
       "file": "src/lib/goalMeterSync.test.ts",
       "format": "vitest",
       "key": "the sync command › is a no-op when the total has not moved",
-      "line": 204,
+      "line": 205,
       "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
@@ -17015,7 +17015,7 @@
       "file": "src/lib/goalMeterSync.test.ts",
       "format": "vitest",
       "key": "the sync command › keeps the last figures when Givebutter is unreachable",
-      "line": 218,
+      "line": 219,
       "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },

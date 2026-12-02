@@ -427,10 +427,10 @@
     },
     "src/components/cutover/DecisionTick.tsx": {
       "importedBy": [
-        "src/components/cutover/DecisionCard.astro",
         "src/pages/isolated-components/DecisionTick-Decided.astro",
         "src/pages/isolated-components/DecisionTick-ReadOnly.astro",
-        "src/pages/isolated-components/DecisionTick.astro"
+        "src/pages/isolated-components/DecisionTick.astro",
+        "src/components/cutover/DecisionCard.astro"
       ],
       "imports": [
         "src/lib/cutoverTicks.ts",
@@ -607,9 +607,9 @@
     },
     "src/components/cutover/StepTick.tsx": {
       "importedBy": [
-        "src/components/cutover/StepCard.astro",
         "src/pages/isolated-components/StepTick-Done.astro",
-        "src/pages/isolated-components/StepTick.astro"
+        "src/pages/isolated-components/StepTick.astro",
+        "src/components/cutover/StepCard.astro"
       ],
       "imports": [
         "src/lib/cutoverTicks.ts",

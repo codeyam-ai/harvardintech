@@ -607,6 +607,24 @@
       ],
       "name": "__file_root__"
     },
+    "src/pages/isolated-components/GoalMeter-AfterSync.astro::__file_root__": {
+      "filePath": "src/pages/isolated-components/GoalMeter-AfterSync.astro",
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GoalMeter.astro::__file_root__",
+        "src/styles/tokens.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "src/pages/isolated-components/GoalMeter-GoalExceeded.astro::__file_root__": {
+      "filePath": "src/pages/isolated-components/GoalMeter-GoalExceeded.astro",
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GoalMeter.astro::__file_root__",
+        "src/styles/tokens.css::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
     "src/pages/isolated-components/GoalMeter-LongTitle.astro::__file_root__": {
       "filePath": "src/pages/isolated-components/GoalMeter-LongTitle.astro",
       "importedBy": [],
@@ -1732,6 +1750,20 @@
       "importedBy": [],
       "imports": [
         "src/components/ui/GlobeIcon.astro",
+        "src/styles/tokens.css"
+      ]
+    },
+    "src/pages/isolated-components/GoalMeter-AfterSync.astro": {
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GoalMeter.astro",
+        "src/styles/tokens.css"
+      ]
+    },
+    "src/pages/isolated-components/GoalMeter-GoalExceeded.astro": {
+      "importedBy": [],
+      "imports": [
+        "src/components/donate/GoalMeter.astro",
         "src/styles/tokens.css"
       ]
     },

@@ -1,0 +1,15 @@
+{
+  "name": "GoalMeter - After An Hourly Givebutter Sync",
+  "id": "1d50523b-453f-4358-9bbf-ec4792e12a0a",
+  "url": "/isolated-components/GoalMeter-AfterSync",
+  "dimensions": [
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-12-01T22:52:38Z"
+  },
+  "componentName": "GoalMeter",
+  "scenarioType": "component",
+  "description": "The /donate progress band after the hourly Givebutter sync has moved the total: $1,987 raised of $25,000, bar at 7.9%. The sync rewrites only Raised and Percent, working the percentage out from the money so the bar matches the figures; the goal and heading stay as the editor typed them."
+}

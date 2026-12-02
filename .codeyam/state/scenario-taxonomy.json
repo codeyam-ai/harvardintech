@@ -567,6 +567,71 @@
         "reason": "Presentational page; the only actions are external links to event registration"
       }
     },
+    "GetInvolved": {
+      "empty": {
+        "status": "n-a",
+        "reason": "Every CMS field falls back to the shipped copy, so the band can never render empty."
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "The band renders no list of items, so there is no one-item boundary."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "The band renders a fixed set of one heading, one intro and its actions; no list exists to overflow."
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Static band composed at build time with no data fetching, so there is no pending or failure state."
+      },
+      "edge": {
+        "status": "n-a",
+        "reason": "CMS-rewritten copy is demonstrated at page level by the Momentum Fund Bands Rewritten From The CMS scenario; the band has no other optional field."
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Static band composed at build time with no data fetching, so there is no pending or failure state."
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "The band's actions are plain links and the shared Donate pill, whose pop-up is demonstrated by the GiveButton and /donate scenarios."
+      }
+    },
+    "GivingCampaign": {
+      "empty": {
+        "status": "covered"
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "The band renders no list of items, so there is no one-item boundary."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "The band renders a fixed set of one heading, one intro and its actions; no list exists to overflow."
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Static band composed at build time with no data fetching, so there is no pending or failure state."
+      },
+      "edge": {
+        "status": "n-a",
+        "reason": "CMS-rewritten copy is demonstrated at page level by the Momentum Fund Bands Rewritten From The CMS scenario."
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Static band composed at build time with no data fetching, so there is no pending or failure state."
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "The band's actions are plain links and the shared Donate pill, whose pop-up is demonstrated by the GiveButton and /donate scenarios."
+      }
+    },
     "LandingPage": {
       "empty": {
         "status": "covered"
