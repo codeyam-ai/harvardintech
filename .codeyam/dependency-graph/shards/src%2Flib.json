@@ -1824,10 +1824,10 @@
         "src/pages/donate.astro::__file_root__",
         "src/pages/events.astro::__file_root__",
         "src/pages/index.astro::__file_root__",
-        "src/pages/sponsor.astro::__file_root__",
         "src/pages/volunteer/projects/[slug].astro::__file_root__",
         "src/pages/volunteer.astro::__file_root__",
-        "src/pages/webinars.astro::__file_root__"
+        "src/pages/webinars.astro::__file_root__",
+        "src/pages/sponsor.astro::__file_root__"
       ],
       "imports": [
         "src/lib/draftVisibility.ts::resolveIncludeDrafts"
@@ -1928,10 +1928,10 @@
         "src/pages/donate.astro::__file_root__",
         "src/pages/events.astro::__file_root__",
         "src/pages/index.astro::__file_root__",
-        "src/pages/sponsor.astro::__file_root__",
         "src/pages/volunteer/projects/[slug].astro::__file_root__",
         "src/pages/volunteer.astro::__file_root__",
-        "src/pages/webinars.astro::__file_root__"
+        "src/pages/webinars.astro::__file_root__",
+        "src/pages/sponsor.astro::__file_root__"
       ],
       "imports": [
         "src/lib/drafts.ts::DraftableEntry"
@@ -7956,10 +7956,10 @@
         "src/pages/donate.astro",
         "src/pages/events.astro",
         "src/pages/index.astro",
-        "src/pages/sponsor.astro",
         "src/pages/volunteer/projects/[slug].astro",
         "src/pages/volunteer.astro",
-        "src/pages/webinars.astro"
+        "src/pages/webinars.astro",
+        "src/pages/sponsor.astro"
       ],
       "imports": [
         "src/lib/envFlag.ts"
@@ -7991,10 +7991,10 @@
         "src/pages/donate.astro",
         "src/pages/events.astro",
         "src/pages/index.astro",
-        "src/pages/sponsor.astro",
         "src/pages/volunteer/projects/[slug].astro",
         "src/pages/volunteer.astro",
-        "src/pages/webinars.astro"
+        "src/pages/webinars.astro",
+        "src/pages/sponsor.astro"
       ],
       "imports": []
     },
@@ -9112,9 +9112,9 @@
         "src/pages/index.astro",
         "src/pages/isolated-components/[name].astro",
         "src/pages/llms.txt.ts",
-        "src/pages/sponsor.astro",
         "src/pages/volunteer/projects/[slug].astro",
-        "src/pages/volunteer.astro"
+        "src/pages/volunteer.astro",
+        "src/pages/sponsor.astro"
       ],
       "imports": [
         "src/lib/contentRoot.ts",
