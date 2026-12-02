@@ -1889,11 +1889,10 @@
         "fnd-489d51ed84e3"
       ],
       "evidenceSessions": 1,
-      "ideaRank": 3,
-      "missedPasses": 1,
+      "ideaRank": 4,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 175,
+        "score": 162,
         "notVerified": true
       }
     },
@@ -1913,11 +1912,10 @@
         "fnd-cfcf884fba2b"
       ],
       "evidenceSessions": 1,
-      "ideaRank": 4,
-      "missedPasses": 1,
+      "ideaRank": 5,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 140,
+        "score": 130,
         "notVerified": true
       }
     },
@@ -1939,10 +1937,10 @@
         "fnd-1f7bd39af042"
       ],
       "evidenceSessions": 4,
-      "ideaRank": 1,
+      "ideaRank": 2,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 404,
+        "score": 375,
         "notVerified": true
       }
     },
@@ -1962,12 +1960,34 @@
         "fnd-10306959aec3"
       ],
       "evidenceSessions": 1,
-      "ideaRank": 2,
-      "missedPasses": 1,
+      "ideaRank": 3,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 184,
+        "score": 170,
         "notVerified": true
+      }
+    },
+    {
+      "id": "direct-content-edits-are-hidden-in-the-preview-by-a-leftover-scenario-snapshot",
+      "title": "Direct content edits are hidden in the preview by a leftover scenario snapshot",
+      "mode": "backend",
+      "body": "## Root cause\nEvery seed writes a full copy of the seeded content to `.codeyam/tmp/content-sandbox-active`, and nothing deletes it. On every dev-server start, `initContentSandbox` prefers that snapshot over `src/content` whenever it exists, so after any scenario has ever been seeded, edits made directly to committed content never reach the default preview.\n\n## Evidence\nfnd-66a2e6ffd3a1. Producer on HEAD ae283e2b: `astro.config.mjs:90` (`const hasSnapshot = fs.existsSync(snapshotContent);` then copies the snapshot instead of `prodContent`), and `.codeyam/seed-adapter.ts:180` writes the snapshot on every seed without a matching clear.\n\n## Smallest fix\nIn `.codeyam/seed-adapter.ts`, delete `.codeyam/tmp/content-sandbox-active` when the seed being applied is the default/empty seed (returning the preview to committed content). In `astro.config.mjs`, have `initContentSandbox` ignore a snapshot older than the newest file under `src/content` / `src/data`.\n\n## Cost of leaving it\nThe Live Preview silently shows stale content after a direct edit, so the user approves copy that is not what is on disk and has to restart or reseed to see their change.",
+      "reason": "fnd-66a2e6ffd3a1 (wrong-result): after editing src/content directly, the Live Preview kept showing old copy because the dev server restores the last seed's snapshot on restart.",
+      "outcome": "the preview stops showing old wording after you edit a page's content",
+      "source": "codeyam-improvement",
+      "status": "pending",
+      "proposedAt": "2026-12-02T16:02:14.200738675+00:00",
+      "kind": "tech-debt",
+      "sightings": 1,
+      "evidenceIds": [
+        "fnd-66a2e6ffd3a1"
+      ],
+      "evidenceSessions": 1,
+      "ideaRank": 1,
+      "theme": {
+        "lane": "codeyam-improvement",
+        "score": 474,
+        "verifiedAt": "ae283e2b"
       }
     }
   ],
@@ -3109,6 +3129,11 @@
       "at": "2026-12-01T14:12:50.584961924+00:00",
       "feature": "Donate page mission now reads \"We aim to:\"",
       "notes": "Tiny copy change, already live via ea8f8983 before finalize; this cycle just shipped journal/plan/tooling churn. Live Preview showed stale content because of the content-sandbox snapshot restore — user plans to fix that separately. User's …"
+    },
+    {
+      "at": "2026-12-02T16:02:14.200738675+00:00",
+      "feature": "Public /donate relaunch with a live goal meter",
+      "notes": "Goal-meter sync shipped on 2026-12-02 and verified live: the first manual run wrote $2,321/$25,000, and the hourly cron then wrote $2,372 on its own. Bulk recapture on this Astro stack fails intermittently on the revalidate POST during con…"
     }
   ],
   "syntheses": [
@@ -3423,6 +3448,24 @@
       "refused": 2,
       "notes": "fnd-a40cdada05de and fnd-daed52a23865 are single time-lost sightings with no matching theme; not admitted.",
       "cycle": "Giving is open on /donate"
+    },
+    {
+      "at": "2026-12-02T16:02:14.200738675+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-66a2e6ffd3a1",
+        "fnd-f6527fcf0019",
+        "fnd-e43bc218ab84"
+      ],
+      "keptIds": [
+        "direct-content-edits-are-hidden-in-the-preview-by-a-leftover-scenario-snapshot",
+        "finishing-a-change-can-be-blocked-by-a-file-the-editor-itself-just-wrote",
+        "a-finished-change-can-pass-every-editor-check-while-the-real-production-build-has-new-problems",
+        "seeded-screenshots-can-silently-show-the-real-content-instead-of-the-scenario-s-data",
+        "screenshot-refresh-refuses-to-run-when-the-user-has-legitimately-added-new-content"
+      ],
+      "notes": "One unread finding (stale snapshot) admitted as a new wrong-result theme, verified on HEAD. This session's revalidate-during-reload finding sits next to the seeded-screenshots theme but is a distinct mechanism (transient connection failure, not wrong content).",
+      "cycle": "Public /donate relaunch with a live goal meter"
     }
   ]
 }
