@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-12-02T18:51:23Z",
+  "title": "perf: Drop the duplicate tsc check; astro check now covers content and data edits",
+  "type": "feature",
+  "userRequest": "## Summary\n\nBoth static checks run on every change, including text- and data-only edits under `src/data/` and `src/content/`.\nNeither declares `inputs` (the `config-query` advisory `noInputs`). `tsc` takes about 7 s and `astro-check` about 24 s\nper run (session-finalize Phase 0.5). Declaring `inputs` lets them skip when no file they read changed. Estimate: about\n1–2 min saved per cycle (31 s × about 4 verify-build runs per cycle on content-only edits).\n\nSubmitted by: ne\n\n## Key Decisions\n\n- Use the inputs the advisory suggests: `[\"**/*.ts\",\"**/*.tsx\"]` for `tsc` and `[\"**/*.astro\",\"**/*.ts\",\"**/*.tsx\"]` for `astro-check`.\n  Then add every other file they read (`tsconfig.json`, `astro.config.mjs`, `src/content/config.ts` schema), because a missing\n  input causes a false skip.\n- Decide whether `tsc` is redundant. The editor's Astro default treats `astro check` as a replacement for `tsc`, since it already\n  checks `.ts`/`.tsx`. Keep `tsc` only if it covers files `astro check` does not (for example `scripts/*.mjs` or `scripts/*.ts`),\n  and record which.\n\n## Implementation\n\n### 1. Add inputs\n\n**File**: `.codeyam/editor.json`\n\nAdd an `inputs` array to each entry in `staticChecks`.\n\n### 2. Decide on tsc\n\nCompare what `npx tsc --noEmit` and `npx astro check` each cover in this repo. Keep or remove `tsc` accordingly.\n\n### 3. Verify\n\nMake a content-only edit (one `src/data/*.json` value) and confirm `codeyam-editor editor verify-build` skips both checks. Then\nmake a `.astro` edit and confirm both run.\n\n## Reused existing code\n\n- `.codeyam/editor.json` (`staticChecks`)\n\n## Scenarios to Demonstrate\n\n- No visual change.\n\n## General fix for the CodeYam editor (for Jared)\n\nVerified general. In the editor source, `default_static_checks_from_stack` (`crates/codeyam-editor/src/commands/editor/template.rs`,\naround line 1478) seeds the `astro-check` check for the `astro-github-pages` stack with `filePatterns` but no `inputs`. The generic\nweb-stack `tsc` fallback does the same. So every project scaffolded on these stacks runs its static checks on every change.\nSeeding `inputs` there (with the config files they read) fixes it for all new projects. — ne",
+  "description": "Changed only .codeyam/editor.json staticChecks. Removed the separate `tsc` static check: `astro check` type-checks a superset of the files tsc covered (598 vs about 257), a probe type error was caught by astro check alone, and the deploy build runs only astro check. Widened the astro-check filePatterns to include src/**/*.js, *.mjs, src/content/**, src/data/**, astro.config.mjs, tsconfig.json and package-lock.json, and gave it a complete `inputs` list so its cache is invalidated correctly.\n\nApproval deviations:\n- [plan-error] The plan assumed content and data edits could skip the type check. They can't: astro check also validates content-collection entries, so content edits now run it (~20s) and catch bad content locally instead of failing at deploy. The user accepted this reversal.\n- [follow-up] The plan's fix for the editor's own new-project defaults (seeding astro-check inputs/filePatterns to include src/content/**) lives in the editor repo, not this project, and was not made here.\n\nScope verdict: this was a tooling/perf cycle and delivered none of the project's deliverables, and changed the status of none. Still open: 'Bring all content to publication quality' remains deferred (needs team-supplied material). Already resolved earlier: GitHub Pages publish and cloud content admin delivered; site reproduction, local CMS, admin password protection and the domain-registrar login item dropped. The registrar item's note says it was set aside by the agent only so a cycle could close, with no user decision. It still blocks cutover steps S1, S2 and S7.",
+  "modifiedFiles": [
+    {
+      "path": ".codeyam/dependency-graph/index.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Fcomponents%2Fcutover.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Fcomponents%2Fdonate.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Fcomponents%2Flanding.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Fcomponents%2Fleads.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Fcomponents%2Fui.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Fcomponents%2Fvolunteer.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Fcomponents.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Flib.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/dependency-graph/shards/src%2Fstyles.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/editor.json",
+      "status": "modified"
+    },
+    {
+      "path": ".codeyam/plans/perf--skip-type-checks-on-content-only-edits-ne.md\t.codeyam/plans/completed/perf--skip-type-checks-on-content-only-edits-ne.md",
+      "status": "modified"
+    }
+  ],
+  "testResults": {
+    "total": 2078,
+    "passed": 2078,
+    "failed": 0,
+    "runners": [
+      {
+        "name": "tests",
+        "total": 2078,
+        "passed": 2078
+      }
+    ]
+  }
+}

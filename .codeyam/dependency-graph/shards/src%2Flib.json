@@ -132,8 +132,8 @@
     "src/lib/autoplay.ts::isScenarioRender": {
       "filePath": "src/lib/autoplay.ts",
       "importedBy": [
-        "src/lib/autoplay.ts::autoplayEnabled",
-        "src/lib/autoplay.test.ts::__file_root__"
+        "src/lib/autoplay.test.ts::__file_root__",
+        "src/lib/autoplay.ts::autoplayEnabled"
       ],
       "imports": [],
       "name": "isScenarioRender"
@@ -341,10 +341,10 @@
     "src/lib/collectionRegistryDrift.ts::RegistryField": {
       "filePath": "src/lib/collectionRegistryDrift.ts",
       "importedBy": [
-        "src/lib/collectionRegistryDrift.ts::declaredFieldNames",
-        "src/lib/collectionRegistryDrift.ts::unknownFields",
         "src/data/collections.test.ts::__file_root__",
-        "src/lib/collectionRegistryDrift.test.ts::__file_root__"
+        "src/lib/collectionRegistryDrift.test.ts::__file_root__",
+        "src/lib/collectionRegistryDrift.ts::declaredFieldNames",
+        "src/lib/collectionRegistryDrift.ts::unknownFields"
       ],
       "imports": [],
       "name": "RegistryField"
@@ -352,9 +352,9 @@
     "src/lib/collectionRegistryDrift.ts::declaredFieldNames": {
       "filePath": "src/lib/collectionRegistryDrift.ts",
       "importedBy": [
-        "src/lib/collectionRegistryDrift.ts::unknownFields",
         "src/data/collections.test.ts::__file_root__",
-        "src/lib/collectionRegistryDrift.test.ts::__file_root__"
+        "src/lib/collectionRegistryDrift.test.ts::__file_root__",
+        "src/lib/collectionRegistryDrift.ts::unknownFields"
       ],
       "imports": [
         "src/lib/collectionRegistryDrift.ts::RegistryField"
@@ -364,9 +364,9 @@
     "src/lib/collectionRegistryDrift.ts::missingFields": {
       "filePath": "src/lib/collectionRegistryDrift.ts",
       "importedBy": [
-        "src/lib/collectionRegistryDrift.ts::singletonKeysWithoutEditor",
         "src/data/collections.test.ts::__file_root__",
-        "src/lib/collectionRegistryDrift.test.ts::__file_root__"
+        "src/lib/collectionRegistryDrift.test.ts::__file_root__",
+        "src/lib/collectionRegistryDrift.ts::singletonKeysWithoutEditor"
       ],
       "imports": [],
       "name": "missingFields"
@@ -396,8 +396,8 @@
     "src/lib/collectionRegistryDrift.ts::stripComments": {
       "filePath": "src/lib/collectionRegistryDrift.ts",
       "importedBy": [
-        "src/lib/collectionRegistryDrift.ts::schemaKeysFor",
-        "src/lib/collectionRegistryDrift.test.ts::__file_root__"
+        "src/lib/collectionRegistryDrift.test.ts::__file_root__",
+        "src/lib/collectionRegistryDrift.ts::schemaKeysFor"
       ],
       "imports": [],
       "name": "stripComments"
@@ -526,11 +526,11 @@
     "src/lib/contentGaps.ts::ContentGap": {
       "filePath": "src/lib/contentGaps.ts",
       "importedBy": [
+        "src/components/cutover/RunbookContentGaps.astro::__file_root__",
+        "src/lib/contentGaps.test.ts::__file_root__",
         "src/lib/contentGaps.ts::GapGroup",
         "src/lib/contentGaps.ts::findContentGaps",
         "src/lib/contentGaps.ts::groupGapsByArea",
-        "src/components/cutover/RunbookContentGaps.astro::__file_root__",
-        "src/lib/contentGaps.test.ts::__file_root__",
         "src/lib/contentGapsContent.ts::loadContentGaps"
       ],
       "imports": [
@@ -541,8 +541,8 @@
     "src/lib/contentGaps.ts::ContentSnapshot": {
       "filePath": "src/lib/contentGaps.ts",
       "importedBy": [
-        "src/lib/contentGaps.ts::findContentGaps",
-        "src/lib/contentGaps.test.ts::__file_root__"
+        "src/lib/contentGaps.test.ts::__file_root__",
+        "src/lib/contentGaps.ts::findContentGaps"
       ],
       "imports": [
         "src/lib/contentGaps.ts::Drafted"
@@ -678,8 +678,8 @@
     "src/lib/contentRoot.ts::dataRoot": {
       "filePath": "src/lib/contentRoot.ts",
       "importedBy": [
-        "src/lib/contentRoot.ts::readSingleton",
         "src/lib/contentRoot.test.ts::__file_root__",
+        "src/lib/contentRoot.ts::readSingleton",
         "src/lib/media.ts::__file_root__",
         "src/lib/media.ts::readMediaManifest"
       ],
@@ -1183,8 +1183,8 @@
     "src/lib/devContentRefresh.ts::isAlive": {
       "filePath": "src/lib/devContentRefresh.ts",
       "importedBy": [
-        "src/lib/devContentRefresh.ts::registerDevServer",
-        "src/lib/devContentRefresh.test.ts::__file_root__"
+        "src/lib/devContentRefresh.test.ts::__file_root__",
+        "src/lib/devContentRefresh.ts::registerDevServer"
       ],
       "imports": [],
       "name": "isAlive"
@@ -1192,8 +1192,8 @@
     "src/lib/devContentRefresh.ts::isErrorPage": {
       "filePath": "src/lib/devContentRefresh.ts",
       "importedBy": [
-        "src/lib/devContentRefresh.ts::markServerErrorPages",
-        "src/lib/devContentRefresh.test.ts::__file_root__"
+        "src/lib/devContentRefresh.test.ts::__file_root__",
+        "src/lib/devContentRefresh.ts::markServerErrorPages"
       ],
       "imports": [],
       "name": "isErrorPage"
@@ -1224,8 +1224,8 @@
     "src/lib/devContentRefresh.ts::scenarioErrorMarker": {
       "filePath": "src/lib/devContentRefresh.ts",
       "importedBy": [
-        "src/lib/devContentRefresh.ts::markServerErrorPages",
-        "src/lib/devContentRefresh.test.ts::__file_root__"
+        "src/lib/devContentRefresh.test.ts::__file_root__",
+        "src/lib/devContentRefresh.ts::markServerErrorPages"
       ],
       "imports": [],
       "name": "scenarioErrorMarker"
@@ -1354,8 +1354,8 @@
     "src/lib/donorFilter.ts::chipPressed": {
       "filePath": "src/lib/donorFilter.ts",
       "importedBy": [
-        "src/lib/donorFilter.ts::initDonorFilter",
-        "src/lib/donorFilter.test.ts::__file_root__"
+        "src/lib/donorFilter.test.ts::__file_root__",
+        "src/lib/donorFilter.ts::initDonorFilter"
       ],
       "imports": [],
       "name": "chipPressed"
@@ -1363,9 +1363,9 @@
     "src/lib/donorFilter.ts::donorCardVisible": {
       "filePath": "src/lib/donorFilter.ts",
       "importedBy": [
+        "src/lib/donorFilter.test.ts::__file_root__",
         "src/lib/donorFilter.ts::groupVisible",
-        "src/lib/donorFilter.ts::initDonorFilter",
-        "src/lib/donorFilter.test.ts::__file_root__"
+        "src/lib/donorFilter.ts::initDonorFilter"
       ],
       "imports": [],
       "name": "donorCardVisible"
@@ -1373,8 +1373,8 @@
     "src/lib/donorFilter.ts::groupVisible": {
       "filePath": "src/lib/donorFilter.ts",
       "importedBy": [
-        "src/lib/donorFilter.ts::initDonorFilter",
-        "src/lib/donorFilter.test.ts::__file_root__"
+        "src/lib/donorFilter.test.ts::__file_root__",
+        "src/lib/donorFilter.ts::initDonorFilter"
       ],
       "imports": [
         "src/lib/donorFilter.ts::donorCardVisible"
@@ -1868,11 +1868,11 @@
     "src/lib/drafts.ts::DraftableEntry": {
       "filePath": "src/lib/drafts.ts",
       "importedBy": [
+        "src/lib/drafts.test.ts::__file_root__",
         "src/lib/drafts.ts::isLocked",
         "src/lib/drafts.ts::isPreview",
         "src/lib/drafts.ts::publishedEntries",
-        "src/lib/drafts.ts::routableEntries",
-        "src/lib/drafts.test.ts::__file_root__"
+        "src/lib/drafts.ts::routableEntries"
       ],
       "imports": [],
       "name": "DraftableEntry"
@@ -1910,13 +1910,13 @@
     "src/lib/drafts.ts::publishedEntries": {
       "filePath": "src/lib/drafts.ts",
       "importedBy": [
-        "src/lib/drafts.ts::routableEntries",
         "src/components/EventsIntro.astro::__file_root__",
         "src/components/EventsIntroBand.astro::__file_root__",
         "src/layouts/BaseLayout.astro::__file_root__",
         "src/lib/donatePageContent.ts::loadAccomplishments",
         "src/lib/donorsContent.ts::loadDonors",
         "src/lib/drafts.test.ts::__file_root__",
+        "src/lib/drafts.ts::routableEntries",
         "src/lib/homeSectionsContent.ts::loadHeroSlides",
         "src/lib/homeSectionsContent.ts::loadHomeSections",
         "src/lib/homeSectionsContent.ts::loadHomeStats",
@@ -1975,8 +1975,8 @@
     "src/lib/embeddedPreview.ts::isEmbeddedPreview": {
       "filePath": "src/lib/embeddedPreview.ts",
       "importedBy": [
-        "src/lib/embeddedPreview.ts::loadScriptUnlessEmbedded",
-        "src/lib/embeddedPreview.test.ts::__file_root__"
+        "src/lib/embeddedPreview.test.ts::__file_root__",
+        "src/lib/embeddedPreview.ts::loadScriptUnlessEmbedded"
       ],
       "imports": [],
       "name": "isEmbeddedPreview"
@@ -2043,9 +2043,9 @@
     "src/lib/emptiedCollections.ts::listCollectionNames": {
       "filePath": "src/lib/emptiedCollections.ts",
       "importedBy": [
-        "src/lib/emptiedCollections.ts::countCollectionFiles",
         "astro.config.mjs::loadedCollectionCounts",
-        "src/lib/emptiedCollections.test.ts::__file_root__"
+        "src/lib/emptiedCollections.test.ts::__file_root__",
+        "src/lib/emptiedCollections.ts::countCollectionFiles"
       ],
       "imports": [],
       "name": "listCollectionNames"
@@ -2359,8 +2359,8 @@
     "src/lib/externalLink.ts::isExternalHref": {
       "filePath": "src/lib/externalLink.ts",
       "importedBy": [
-        "src/lib/externalLink.ts::externalLinkAttrs",
-        "src/lib/externalLink.test.ts::__file_root__"
+        "src/lib/externalLink.test.ts::__file_root__",
+        "src/lib/externalLink.ts::externalLinkAttrs"
       ],
       "imports": [
         "src/lib/externalLink.ts::wwwTwin"
@@ -2409,9 +2409,9 @@
     "src/lib/gallery.ts::GalleryTier": {
       "filePath": "src/lib/gallery.ts",
       "importedBy": [
+        "src/components/landing/EventGallery.astro::__file_root__",
         "src/lib/gallery.ts::galleryTierLimits",
-        "src/lib/gallery.ts::tileHiddenTiers",
-        "src/components/landing/EventGallery.astro::__file_root__"
+        "src/lib/gallery.ts::tileHiddenTiers"
       ],
       "imports": [],
       "name": "GalleryTier"
@@ -2430,8 +2430,8 @@
     "src/lib/gallery.ts::fullRowLimit": {
       "filePath": "src/lib/gallery.ts",
       "importedBy": [
-        "src/lib/gallery.ts::galleryTierLimits",
-        "src/lib/gallery.test.ts::__file_root__"
+        "src/lib/gallery.test.ts::__file_root__",
+        "src/lib/gallery.ts::galleryTierLimits"
       ],
       "imports": [],
       "name": "fullRowLimit"
@@ -2448,8 +2448,8 @@
     "src/lib/gallery.ts::galleryRevealImmediately": {
       "filePath": "src/lib/gallery.ts",
       "importedBy": [
-        "src/lib/gallery.ts::initGalleryReveal",
-        "src/lib/gallery.test.ts::__file_root__"
+        "src/lib/gallery.test.ts::__file_root__",
+        "src/lib/gallery.ts::initGalleryReveal"
       ],
       "imports": [],
       "name": "galleryRevealImmediately"
@@ -2560,8 +2560,8 @@
     "src/lib/givebutter.ts::DonateFormConfig": {
       "filePath": "src/lib/givebutter.ts",
       "importedBy": [
-        "src/lib/givebutter.ts::donateFormConfig",
-        "src/components/donate/MomentumNarrative.astro::__file_root__"
+        "src/components/donate/MomentumNarrative.astro::__file_root__",
+        "src/lib/givebutter.ts::donateFormConfig"
       ],
       "imports": [
         "src/lib/givebutter.ts::GivebutterFrequency"
@@ -2571,8 +2571,8 @@
     "src/lib/givebutter.ts::GiveClickContext": {
       "filePath": "src/lib/givebutter.ts",
       "importedBy": [
-        "src/lib/givebutter.ts::shouldOpenDonateModal",
-        "src/lib/givebutter.test.ts::__file_root__"
+        "src/lib/givebutter.test.ts::__file_root__",
+        "src/lib/givebutter.ts::shouldOpenDonateModal"
       ],
       "imports": [],
       "name": "GiveClickContext"
@@ -2643,9 +2643,9 @@
     "src/lib/givebutter.ts::givebutterFormDefaults": {
       "filePath": "src/lib/givebutter.ts",
       "importedBy": [
-        "src/lib/givebutter.ts::donateFormConfig",
         "src/components/donate/MomentumHero.astro::__file_root__",
-        "src/lib/givebutter.test.ts::__file_root__"
+        "src/lib/givebutter.test.ts::__file_root__",
+        "src/lib/givebutter.ts::donateFormConfig"
       ],
       "imports": [
         "src/lib/givebutter.ts::GivebutterFormDefaults",
@@ -2656,11 +2656,11 @@
     "src/lib/givebutter.ts::givebutterScriptSrc": {
       "filePath": "src/lib/givebutter.ts",
       "importedBy": [
+        "src/components/GivebutterWidgets.astro::__file_root__",
+        "src/lib/givebutter.test.ts::__file_root__",
         "src/lib/givebutter.ts::donateFormConfig",
         "src/lib/givebutter.ts::givebutterWarmupLinks",
-        "src/lib/givebutter.ts::heroDonateFormId",
-        "src/components/GivebutterWidgets.astro::__file_root__",
-        "src/lib/givebutter.test.ts::__file_root__"
+        "src/lib/givebutter.ts::heroDonateFormId"
       ],
       "imports": [],
       "name": "givebutterScriptSrc"
@@ -3263,11 +3263,11 @@
     "src/lib/leadSchema.ts::leadSchema": {
       "filePath": "src/lib/leadSchema.ts",
       "importedBy": [
-        "src/lib/leadSchema.ts::Lead",
         "src/content/config.ts::__file_root__",
         "src/content/config.ts::chapters",
         "src/content/config.ts::communities",
-        "src/data/collections.test.ts::__file_root__"
+        "src/data/collections.test.ts::__file_root__",
+        "src/lib/leadSchema.ts::Lead"
       ],
       "imports": [],
       "name": "leadSchema"
@@ -3397,8 +3397,8 @@
     "src/lib/lightbox.ts::lightboxKeyAction": {
       "filePath": "src/lib/lightbox.ts",
       "importedBy": [
-        "src/lib/lightbox.ts::initLightbox",
-        "src/lib/lightbox.test.ts::__file_root__"
+        "src/lib/lightbox.test.ts::__file_root__",
+        "src/lib/lightbox.ts::initLightbox"
       ],
       "imports": [
         "src/lib/lightbox.ts::LightboxAction"
@@ -3408,8 +3408,8 @@
     "src/lib/lightbox.ts::nextPhotoIndex": {
       "filePath": "src/lib/lightbox.ts",
       "importedBy": [
-        "src/lib/lightbox.ts::initLightbox",
-        "src/lib/lightbox.test.ts::__file_root__"
+        "src/lib/lightbox.test.ts::__file_root__",
+        "src/lib/lightbox.ts::initLightbox"
       ],
       "imports": [],
       "name": "nextPhotoIndex"
@@ -4552,8 +4552,8 @@
     "src/lib/networkSound.ts::SoundState": {
       "filePath": "src/lib/networkSound.ts",
       "importedBy": [
-        "src/lib/networkSound.ts::shouldPlayActivation",
-        "src/lib/momentumNetworkDom.ts::initMomentumNetwork"
+        "src/lib/momentumNetworkDom.ts::initMomentumNetwork",
+        "src/lib/networkSound.ts::shouldPlayActivation"
       ],
       "imports": [],
       "name": "SoundState"
@@ -4642,9 +4642,9 @@
     "src/lib/order.ts::byOrder": {
       "filePath": "src/lib/order.ts",
       "importedBy": [
-        "src/lib/order.ts::sortByOrder",
         "src/lib/donors.ts::groupDonorsByTier",
         "src/lib/order.test.ts::__file_root__",
+        "src/lib/order.ts::sortByOrder",
         "src/lib/pageCopyMerge.ts::sponsorLevelsFrom"
       ],
       "imports": [
@@ -4937,8 +4937,8 @@
     "src/lib/parallax.ts::parallaxEnabled": {
       "filePath": "src/lib/parallax.ts",
       "importedBy": [
-        "src/lib/parallax.ts::initParallax",
-        "src/lib/parallax.test.ts::__file_root__"
+        "src/lib/parallax.test.ts::__file_root__",
+        "src/lib/parallax.ts::initParallax"
       ],
       "imports": [],
       "name": "parallaxEnabled"
@@ -4946,8 +4946,8 @@
     "src/lib/parallax.ts::parallaxOffset": {
       "filePath": "src/lib/parallax.ts",
       "importedBy": [
-        "src/lib/parallax.ts::initParallax",
-        "src/lib/parallax.test.ts::__file_root__"
+        "src/lib/parallax.test.ts::__file_root__",
+        "src/lib/parallax.ts::initParallax"
       ],
       "imports": [],
       "name": "parallaxOffset"
@@ -5003,10 +5003,10 @@
     "src/lib/personalize.ts::sanitizeFirstName": {
       "filePath": "src/lib/personalize.ts",
       "importedBy": [
-        "src/lib/personalize.ts::heroGreeting",
         "src/lib/momentumNetworkDom.ts::__file_root__",
         "src/lib/momentumNetworkDom.ts::applyNetworkGreeting",
-        "src/lib/personalize.test.ts::__file_root__"
+        "src/lib/personalize.test.ts::__file_root__",
+        "src/lib/personalize.ts::heroGreeting"
       ],
       "imports": [],
       "name": "sanitizeFirstName"
@@ -5050,8 +5050,8 @@
     "src/lib/pinnedHeader.ts::ObserverCtor": {
       "filePath": "src/lib/pinnedHeader.ts",
       "importedBy": [
-        "src/lib/pinnedHeader.ts::watchPinnedHeader",
-        "src/lib/pinnedHeader.test.ts::__file_root__"
+        "src/lib/pinnedHeader.test.ts::__file_root__",
+        "src/lib/pinnedHeader.ts::watchPinnedHeader"
       ],
       "imports": [],
       "name": "ObserverCtor"
@@ -5664,9 +5664,9 @@
     "src/lib/responsiveSweep.ts::ElementMeasure": {
       "filePath": "src/lib/responsiveSweep.ts",
       "importedBy": [
+        "src/lib/responsiveSweep.test.ts::__file_root__",
         "src/lib/responsiveSweep.ts::PageMeasurements",
-        "src/lib/responsiveSweep.ts::overflowExemption",
-        "src/lib/responsiveSweep.test.ts::__file_root__"
+        "src/lib/responsiveSweep.ts::overflowExemption"
       ],
       "imports": [],
       "name": "ElementMeasure"
@@ -5674,10 +5674,10 @@
     "src/lib/responsiveSweep.ts::Finding": {
       "filePath": "src/lib/responsiveSweep.ts",
       "importedBy": [
+        "src/lib/responsiveSweep.test.ts::__file_root__",
         "src/lib/responsiveSweep.ts::finding",
         "src/lib/responsiveSweep.ts::judgePage",
-        "src/lib/responsiveSweep.ts::summarise",
-        "src/lib/responsiveSweep.test.ts::__file_root__"
+        "src/lib/responsiveSweep.ts::summarise"
       ],
       "imports": [
         "src/lib/responsiveSweep.ts::FindingKind",
@@ -5698,9 +5698,9 @@
     "src/lib/responsiveSweep.ts::PageMeasurements": {
       "filePath": "src/lib/responsiveSweep.ts",
       "importedBy": [
+        "src/lib/responsiveSweep.test.ts::__file_root__",
         "src/lib/responsiveSweep.ts::finding",
-        "src/lib/responsiveSweep.ts::judgePage",
-        "src/lib/responsiveSweep.test.ts::__file_root__"
+        "src/lib/responsiveSweep.ts::judgePage"
       ],
       "imports": [
         "src/lib/responsiveSweep.ts::ElementMeasure"
@@ -5781,8 +5781,8 @@
     "src/lib/responsiveSweep.ts::overflowExemption": {
       "filePath": "src/lib/responsiveSweep.ts",
       "importedBy": [
-        "src/lib/responsiveSweep.ts::judgePage",
-        "src/lib/responsiveSweep.test.ts::__file_root__"
+        "src/lib/responsiveSweep.test.ts::__file_root__",
+        "src/lib/responsiveSweep.ts::judgePage"
       ],
       "imports": [
         "src/lib/responsiveSweep.ts::ElementMeasure"
@@ -5904,8 +5904,8 @@
     "src/lib/sandboxPublic.ts::SANDBOX_PUBLIC_REL": {
       "filePath": "src/lib/sandboxPublic.ts",
       "importedBy": [
-        "src/lib/sandboxPublic.ts::mirrorPublicImages",
-        "src/lib/sandboxPublic.test.ts::__file_root__"
+        "src/lib/sandboxPublic.test.ts::__file_root__",
+        "src/lib/sandboxPublic.ts::mirrorPublicImages"
       ],
       "imports": [],
       "name": "SANDBOX_PUBLIC_REL"
@@ -5925,9 +5925,9 @@
     "src/lib/sandboxPublic.ts::replaceWithCopy": {
       "filePath": "src/lib/sandboxPublic.ts",
       "importedBy": [
-        "src/lib/sandboxPublic.ts::mirrorPublicImages",
         "astro.config.mjs::initContentSandbox",
-        "src/lib/sandboxPublic.test.ts::__file_root__"
+        "src/lib/sandboxPublic.test.ts::__file_root__",
+        "src/lib/sandboxPublic.ts::mirrorPublicImages"
       ],
       "imports": [],
       "name": "replaceWithCopy"
@@ -5963,10 +5963,10 @@
     "src/lib/sectionGroups.ts::cardsInGroup": {
       "filePath": "src/lib/sectionGroups.ts",
       "importedBy": [
-        "src/lib/sectionGroups.ts::emptyGroups",
-        "src/lib/sectionGroups.ts::selectGroup",
         "src/components/MomentumFundPage.astro::__file_root__",
         "src/lib/sectionGroups.test.ts::__file_root__",
+        "src/lib/sectionGroups.ts::emptyGroups",
+        "src/lib/sectionGroups.ts::selectGroup",
         "src/pages/isolated-components/GiftPillars-DuplicatedBand.astro::__file_root__"
       ],
       "imports": [
@@ -6684,8 +6684,8 @@
     "src/lib/sponsors.ts::SponsorLevelLike": {
       "filePath": "src/lib/sponsors.ts",
       "importedBy": [
-        "src/lib/sponsors.ts::groupSponsorsByLevel",
-        "src/lib/sponsors.test.ts::__file_root__"
+        "src/lib/sponsors.test.ts::__file_root__",
+        "src/lib/sponsors.ts::groupSponsorsByLevel"
       ],
       "imports": [],
       "name": "SponsorLevelLike"
@@ -6693,11 +6693,11 @@
     "src/lib/sponsors.ts::SponsorLike": {
       "filePath": "src/lib/sponsors.ts",
       "importedBy": [
+        "src/components/sponsor/SponsorWall.astro::__file_root__",
+        "src/lib/sponsors.test.ts::__file_root__",
         "src/lib/sponsors.ts::SponsorGroup",
         "src/lib/sponsors.ts::groupSponsorsByLevel",
-        "src/lib/sponsors.ts::hasPlaceholderSponsors",
-        "src/components/sponsor/SponsorWall.astro::__file_root__",
-        "src/lib/sponsors.test.ts::__file_root__"
+        "src/lib/sponsors.ts::hasPlaceholderSponsors"
       ],
       "imports": [],
       "name": "SponsorLike"
@@ -7141,10 +7141,10 @@
     "src/lib/team.ts::BoardMemberLike": {
       "filePath": "src/lib/team.ts",
       "importedBy": [
-        "src/lib/team.ts::filterActiveBoardMembers",
-        "src/lib/team.ts::sortBoardMembers",
         "src/components/landing/BoardMemberTile.astro::__file_root__",
-        "src/lib/team.test.ts::__file_root__"
+        "src/lib/team.test.ts::__file_root__",
+        "src/lib/team.ts::filterActiveBoardMembers",
+        "src/lib/team.ts::sortBoardMembers"
       ],
       "imports": [],
       "name": "BoardMemberLike"
@@ -7264,8 +7264,8 @@
     "src/lib/unlistedPages.ts::isUnlistedPath": {
       "filePath": "src/lib/unlistedPages.ts",
       "importedBy": [
-        "src/lib/unlistedPages.ts::isUnlistedUrl",
-        "src/lib/unlistedPages.test.ts::__file_root__"
+        "src/lib/unlistedPages.test.ts::__file_root__",
+        "src/lib/unlistedPages.ts::isUnlistedUrl"
       ],
       "imports": [],
       "name": "isUnlistedPath"
@@ -7425,9 +7425,9 @@
     "src/lib/webinars.ts::WebinarEntryLike": {
       "filePath": "src/lib/webinars.ts",
       "importedBy": [
-        "src/lib/webinars.ts::webinarPosts",
         "src/components/WebinarsPage.astro::__file_root__",
-        "src/lib/webinars.test.ts::__file_root__"
+        "src/lib/webinars.test.ts::__file_root__",
+        "src/lib/webinars.ts::webinarPosts"
       ],
       "imports": [],
       "name": "WebinarEntryLike"

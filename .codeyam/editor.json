@@ -775,22 +775,8 @@
   "startCommand": "npm run dev",
   "staticChecks": [
     {
-      "command": "npx tsc --noEmit",
-      "description": "TypeScript strict type-check",
-      "excludePatterns": [
-        "**/node_modules/**",
-        "**/dist/**",
-        "**/build/**"
-      ],
-      "filePatterns": [
-        "**/*.ts",
-        "**/*.tsx"
-      ],
-      "name": "tsc"
-    },
-    {
       "command": "npx astro check",
-      "description": "Astro type-check (covers .astro files that tsc cannot)",
+      "description": "Astro check: type-checks every .astro/.ts/.tsx file in tsconfig (a superset of what tsc read, so tsc was dropped as redundant) AND validates every content-collection entry against src/content/config.ts (a bad frontmatter value fails it, as it fails the deploy's npm run build)",
       "excludePatterns": [
         "**/node_modules/**",
         "**/dist/**",
@@ -799,7 +785,24 @@
       "filePatterns": [
         "**/*.astro",
         "**/*.ts",
-        "**/*.tsx"
+        "**/*.tsx",
+        "src/**/*.js",
+        "src/**/*.mjs",
+        "src/content/**",
+        "src/data/**",
+        "astro.config.mjs",
+        "tsconfig.json",
+        "package-lock.json"
+      ],
+      "inputs": [
+        "src/**",
+        "scripts/**",
+        "ui/**",
+        "astro.config.mjs",
+        "vitest.config.ts",
+        "tsconfig.json",
+        "package.json",
+        "package-lock.json"
       ],
       "name": "astro-check"
     }
