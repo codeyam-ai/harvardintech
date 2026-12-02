@@ -2426,7 +2426,7 @@
       "file": "src/lib/nav.test.ts",
       "format": "vitest",
       "key": "committed chapters › lists the six chapters alphabetically by city",
-      "line": 785,
+      "line": 786,
       "registeredAt": "2026-07-30T13:54:13Z",
       "runner": "tests"
     },
@@ -2435,7 +2435,7 @@
       "file": "src/lib/nav.test.ts",
       "format": "vitest",
       "key": "committed chapters › pins no chapter with an order, so the roster sorts alphabetically",
-      "line": 778,
+      "line": 779,
       "registeredAt": "2026-07-30T13:54:13Z",
       "runner": "tests"
     },
@@ -2476,6 +2476,15 @@
       "runner": "tests"
     },
     {
+      "description": "/donate relaunched on its own (owner, 2026-11-30) while /sponsor stays unlisted (see src/lib/unlistedPages.ts): Get involved is a dropdown of Volunteer and Donate, and no menu item reaches /sponsor.",
+      "file": "src/lib/nav.test.ts",
+      "format": "vitest",
+      "key": "committed nav.json › lists Volunteer and Donate under Get involved, with no sponsorship link",
+      "line": 736,
+      "registeredAt": "2026-12-01T14:42:36Z",
+      "runner": "tests"
+    },
+    {
       "description": "The simplified menu from the 2026-10-02 audit: Events is a plain link and Membership is dissolved into About and Get involved. Chapters is not listed here because the layout injects it after Events at render time.",
       "file": "src/lib/nav.test.ts",
       "format": "vitest",
@@ -2512,20 +2521,11 @@
       "runner": "tests"
     },
     {
-      "description": "While the fundraising pages are unlisted (owner, 2026-11-16 — see src/lib/unlistedPages.ts), Get involved is a plain link to /volunteer/ and no menu item reaches /donate or /sponsor.",
-      "file": "src/lib/nav.test.ts",
-      "format": "vitest",
-      "key": "committed nav.json › points Get involved straight at volunteering, with no fundraising links",
-      "line": 736,
-      "registeredAt": "2026-11-16T23:41:57.454518266+00:00",
-      "runner": "tests"
-    },
-    {
       "description": "The newsletter link must reach the sign-up form everyone else on the site uses, not the LinkedIn newsletter page it pointed at before.",
       "file": "src/lib/nav.test.ts",
       "format": "vitest",
       "key": "committed nav.json › points Newsletter at the site mailing-list sign-up",
-      "line": 749,
+      "line": 750,
       "registeredAt": "2026-10-09T15:32:35Z",
       "runner": "tests"
     },
@@ -5455,6 +5455,42 @@
       "runner": "tests"
     },
     {
+      "description": "A Donate link pointing elsewhere must never match a Givebutter campaign by accident.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "finding the campaign › ignores links that are not givebutter.com",
+      "line": 52,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The campaign can be named by any of its identifiers, case-insensitively.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "finding the campaign › matches on slug, code, id or url",
+      "line": 59,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The Donate link's first path segment names the campaign the meter tracks.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "finding the campaign › reads the campaign segment out of the Donate link",
+      "line": 47,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Guessing would put another campaign's total on our page, so zero or two matches is no match.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "finding the campaign › refuses to guess when nothing or more than one campaign matches",
+      "line": 67,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "0.75rem is exactly 12px at the 16px root.",
       "file": "src/lib/typeFloor.test.ts",
       "format": "vitest",
@@ -6107,7 +6143,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "giveVariant › defaults to the solid pill when no style is set",
-      "line": 170,
+      "line": 177,
       "registeredAt": "2026-11-30T17:25:30Z",
       "runner": "tests"
     },
@@ -6116,7 +6152,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "giveVariant › ignores case and surrounding whitespace",
-      "line": 159,
+      "line": 166,
       "registeredAt": "2026-11-30T17:25:30Z",
       "runner": "tests"
     },
@@ -6125,7 +6161,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "giveVariant › maps primary to the solid crimson pill",
-      "line": 165,
+      "line": 172,
       "registeredAt": "2026-11-30T17:25:30Z",
       "runner": "tests"
     },
@@ -6134,7 +6170,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "giveVariant › maps secondary to the outline pill",
-      "line": 154,
+      "line": 161,
       "registeredAt": "2026-11-30T17:25:30Z",
       "runner": "tests"
     },
@@ -6143,7 +6179,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "giveVariant › treats an unknown style as the solid pill",
-      "line": 177,
+      "line": 184,
       "registeredAt": "2026-11-30T17:25:30Z",
       "runner": "tests"
     },
@@ -6298,6 +6334,42 @@
       "key": "givebutterWarmupLinks › returns no hints when no account is configured",
       "line": 203,
       "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "Once giving is open the band carries the owner-dictated Momentum Fund copy.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "givingBandBlurb › names the Momentum Fund and the mission when giving is open",
+      "line": 192,
+      "registeredAt": "2026-12-01T14:42:36Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Before launch the band must not describe a gift as possible today.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "givingBandBlurb › never mentions a gift while giving is closed",
+      "line": 199,
+      "registeredAt": "2026-12-01T14:42:36Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The two states are different copy, so the switch is real.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "givingBandBlurb › returns different copy for open and closed",
+      "line": 206,
+      "registeredAt": "2026-12-01T14:42:36Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Both states read as finished sentences with no stray whitespace.",
+      "file": "src/lib/giving.test.ts",
+      "format": "vitest",
+      "key": "givingBandBlurb › returns trimmed full sentences in both states",
+      "line": 211,
+      "registeredAt": "2026-12-01T14:42:36Z",
       "runner": "tests"
     },
     {
@@ -8228,7 +8300,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "isGivingOpen › is closed when no platform URL is set",
-      "line": 67,
+      "line": 74,
       "registeredAt": "2026-09-19T02:45:59.711182832+00:00",
       "runner": "tests"
     },
@@ -8237,7 +8309,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "isGivingOpen › is open when a platform URL is configured",
-      "line": 61,
+      "line": 68,
       "registeredAt": "2026-09-19T02:45:59.710415899+00:00",
       "runner": "tests"
     },
@@ -8246,7 +8318,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "isGivingOpen › treats a blank or whitespace-only URL as closed",
-      "line": 73,
+      "line": 80,
       "registeredAt": "2026-09-19T02:45:59.711920233+00:00",
       "runner": "tests"
     },
@@ -8255,7 +8327,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "isGivingOpen › trims before deciding",
-      "line": 80,
+      "line": 87,
       "registeredAt": "2026-09-19T02:45:59.713188473+00:00",
       "runner": "tests"
     },
@@ -8489,17 +8561,26 @@
       "file": "src/lib/unlistedPages.test.ts",
       "format": "vitest",
       "key": "isUnlistedPath › leaves every other page listed",
-      "line": 14,
+      "line": 21,
       "registeredAt": "2026-11-16T23:41:57.454518266+00:00",
       "runner": "tests"
     },
     {
-      "description": "Both fundraising pages, with or without a trailing slash or a sub-path.",
+      "description": "/donate relaunched publicly (owner, 2026-11-30), so it is listed again.",
       "file": "src/lib/unlistedPages.test.ts",
       "format": "vitest",
-      "key": "isUnlistedPath › matches /donate and /sponsor in every shape",
+      "key": "isUnlistedPath › lists /donate in every shape",
+      "line": 14,
+      "registeredAt": "2026-12-01T14:42:36Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The sponsorship page and the CMS, with or without a trailing slash or a sub-path.",
+      "file": "src/lib/unlistedPages.test.ts",
+      "format": "vitest",
+      "key": "isUnlistedPath › matches /sponsor and /admin in every shape",
       "line": 7,
-      "registeredAt": "2026-11-16T23:41:57.454518266+00:00",
+      "registeredAt": "2026-12-01T14:42:36Z",
       "runner": "tests"
     },
     {
@@ -8507,7 +8588,7 @@
       "file": "src/lib/unlistedPages.test.ts",
       "format": "vitest",
       "key": "isUnlistedUrl › reads full URLs on both the custom domain and a subpath deploy",
-      "line": 23,
+      "line": 30,
       "registeredAt": "2026-11-16T23:41:57.454518266+00:00",
       "runner": "tests"
     },
@@ -12643,7 +12724,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveCtaHref › agrees with resolveGiveHref once a platform is configured",
-      "line": 119,
+      "line": 126,
       "registeredAt": "2026-08-25T01:10:11Z",
       "runner": "tests"
     },
@@ -12652,7 +12733,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveCtaHref › never points at the retired giving page",
-      "line": 112,
+      "line": 119,
       "registeredAt": "2026-09-19T02:45:59.715798525+00:00",
       "runner": "tests"
     },
@@ -12661,7 +12742,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveCtaHref › returns undefined when no platform is configured",
-      "line": 98,
+      "line": 105,
       "registeredAt": "2026-09-19T02:45:59.714509667+00:00",
       "runner": "tests"
     },
@@ -12670,7 +12751,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveCtaHref › treats a blank or whitespace-only platform URL as absent",
-      "line": 104,
+      "line": 111,
       "registeredAt": "2026-08-25T01:10:11Z",
       "runner": "tests"
     },
@@ -12679,7 +12760,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveCtaHref › uses the donation platform URL when one is configured",
-      "line": 8,
+      "line": 15,
       "registeredAt": "2026-08-25T01:10:11Z",
       "runner": "tests"
     },
@@ -12688,7 +12769,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveHref › encodes the subject so the mail client receives it intact",
-      "line": 49,
+      "line": 56,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12697,7 +12778,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveHref › falls back to a giving-inquiry mailto when no URL is set",
-      "line": 15,
+      "line": 22,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12706,7 +12787,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveHref › treats a whitespace-only donateUrl as unset",
-      "line": 30,
+      "line": 37,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12715,7 +12796,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveHref › treats an empty donateUrl as unset",
-      "line": 22,
+      "line": 29,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12724,7 +12805,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveHref › trims surrounding whitespace from a pasted URL",
-      "line": 35,
+      "line": 42,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12733,7 +12814,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveHref › uses a generic subject when no campaign is named",
-      "line": 43,
+      "line": 50,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -12742,7 +12823,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "resolveGiveHref › uses the donation platform URL when one is configured",
-      "line": 8,
+      "line": 15,
       "registeredAt": "2026-07-22T20:43:59Z",
       "runner": "tests"
     },
@@ -13008,6 +13089,24 @@
       "runner": "tests"
     },
     {
+      "description": "A CMS edit to the heading, kicker or body must survive every sync byte for byte.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "rewriting the entry › changes only the three figure lines",
+      "line": 131,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The goal is read back without its YAML quotes so it can be parsed as dollars.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "rewriting the entry › reads the goal back unquoted",
+      "line": 137,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
       "description": "Sponsor lists are full of ampersands, so an undecoded `&amp;` would reach a published title verbatim.",
       "file": "src/lib/strikinglyArchive.test.ts",
       "format": "vitest",
@@ -13111,7 +13210,7 @@
       "file": "src/lib/robots.test.ts",
       "format": "vitest",
       "key": "robotsTxtBody formatting › ends with a newline on both tracks",
-      "line": 64,
+      "line": 65,
       "registeredAt": "2026-07-30T17:03:44Z",
       "runner": "tests"
     },
@@ -13120,7 +13219,7 @@
       "file": "src/lib/robots.test.ts",
       "format": "vitest",
       "key": "robotsTxtBody formatting › puts the directive on its own line under the user-agent",
-      "line": 54,
+      "line": 55,
       "registeredAt": "2026-07-30T17:03:44Z",
       "runner": "tests"
     },
@@ -13134,12 +13233,12 @@
       "runner": "tests"
     },
     {
-      "description": "Unlisted pages stay reachable by URL but are kept out of crawlers' reach.",
+      "description": "Unlisted pages stay reachable by URL but are kept out of crawlers' reach. /donate relaunched publicly (owner, 2026-11-30); /sponsor stays hidden.",
       "file": "src/lib/robots.test.ts",
       "format": "vitest",
-      "key": "robotsTxtBody public track › disallows only the CMS and the unlisted fundraising pages",
-      "line": 18,
-      "registeredAt": "2026-11-16T23:41:57.454518266+00:00",
+      "key": "robotsTxtBody public track › disallows only the CMS and the still-unlisted sponsorship page",
+      "line": 19,
+      "registeredAt": "2026-12-01T14:42:36Z",
       "runner": "tests"
     },
     {
@@ -13147,7 +13246,7 @@
       "file": "src/lib/robots.test.ts",
       "format": "vitest",
       "key": "robotsTxtBody public track › points the Sitemap at the url it was given",
-      "line": 26,
+      "line": 27,
       "registeredAt": "2026-07-30T17:03:44Z",
       "runner": "tests"
     },
@@ -13156,7 +13255,7 @@
       "file": "src/lib/robots.test.ts",
       "format": "vitest",
       "key": "robotsTxtBody review track › disallows all crawlers when gated",
-      "line": 34,
+      "line": 35,
       "registeredAt": "2026-07-30T17:03:44Z",
       "runner": "tests"
     },
@@ -13165,7 +13264,7 @@
       "file": "src/lib/robots.test.ts",
       "format": "vitest",
       "key": "robotsTxtBody review track › omits the Sitemap line entirely when gated",
-      "line": 44,
+      "line": 45,
       "registeredAt": "2026-07-30T17:03:44Z",
       "runner": "tests"
     },
@@ -14569,7 +14668,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "showGiveCta › hides an open-only button while giving is closed",
-      "line": 141,
+      "line": 148,
       "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
@@ -14578,7 +14677,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "showGiveCta › hides the button when no label is set",
-      "line": 129,
+      "line": 136,
       "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
@@ -14587,7 +14686,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "showGiveCta › shows a labelled button regardless of giving state by default",
-      "line": 135,
+      "line": 142,
       "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
@@ -14596,7 +14695,7 @@
       "file": "src/lib/giving.test.ts",
       "format": "vitest",
       "key": "showGiveCta › shows an open-only button once giving opens",
-      "line": 147,
+      "line": 154,
       "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
@@ -16297,7 +16396,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the donate page shows the board doc milestones › publishes exactly the three milestone pillars",
-      "line": 169,
+      "line": 180,
       "registeredAt": "2026-11-30T00:24:02Z",
       "runner": "tests"
     },
@@ -16320,30 +16419,93 @@
       "runner": "tests"
     },
     {
-      "description": "The bar is drawn to `percent` directly — it is NOT derived from the two figures above — so it is pinned to what they give: 1,636 / 25,000 = 6.5%.",
-      "file": "src/lib/givingContent.test.ts",
+      "description": "A campaign past its goal draws a full bar, and a missing goal draws an empty one.",
+      "file": "src/lib/goalMeterSync.test.ts",
       "format": "vitest",
-      "key": "the goal meter states the board-approved figures › draws the bar at the share the two figures give",
-      "line": 158,
-      "registeredAt": "2026-11-30T00:24:02Z",
+      "key": "the figures › draws the bar to one decimal, rounded down and clamped",
+      "line": 81,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
     {
-      "description": "The figures from the board's fundraising page doc (owner, 2026-11-30): $1,636 raised. The page once claimed $20 of $100,000, which was invented, so a change here must come from the board, not from a placeholder.",
-      "file": "src/lib/givingContent.test.ts",
+      "description": "A donation page may understate by cents but never overstate.",
+      "file": "src/lib/goalMeterSync.test.ts",
       "format": "vitest",
-      "key": "the goal meter states the board-approved figures › shows the 1,636 dollars raised",
-      "line": 147,
-      "registeredAt": "2026-11-30T00:24:02Z",
+      "key": "the figures › formats whole dollars, rounding down",
+      "line": 75,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
     {
-      "description": "The 2026 goal moved from $10,000 to $25,000 in the same doc.",
+      "description": "A campaign without a goal neither erases the page's goal nor counts as a mismatch.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the figures › keeps the goal on the page when the campaign has none set",
+      "line": 113,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The goal is editorial (it is also in the heading), so a different Givebutter goal only raises a warning.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the figures › keeps the page's goal, and flags it, when Givebutter's differs",
+      "line": 98,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "With no goal on the page, Givebutter's goal is the only one there is.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the figures › uses Givebutter's goal only when the page has none",
+      "line": 108,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The bar's percentage is computed from raised and goal, so it always agrees with the figures beside it.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the figures › works the percentage out from the money so the bar cannot contradict it",
+      "line": 88,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "\"$NaN\" on a donation page is worse than yesterday's figure, so a bad amount writes nothing.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the figures › writes nothing for an unusable raised amount",
+      "line": 123,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The bar is drawn to `percent` directly, so it must agree with the figures beside it: raised / goal to one decimal (the sync rounds down; the board's hand-entered 6.5% for $1,636 is within the same tolerance).",
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
-      "key": "the goal meter states the board-approved figures › shows the 2026 goal of 25,000 dollars",
-      "line": 152,
-      "registeredAt": "2026-11-30T00:24:02Z",
+      "key": "the goal meter states real, consistent figures › draws the bar at the share the two figures give",
+      "line": 169,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "`raised` and `percent` are no longer pinned: the hourly Givebutter sync (scripts/sync-givebutter.mjs) rewrites them as donations come in, and a pinned figure would fail the deploy's test gate on the first new gift. What must hold instead is a real dollar amount, never below the board-confirmed $1,636 of 2026-11-29 (the page once claimed an invented $20 of $100,000).",
+      "file": "src/lib/givingContent.test.ts",
+      "format": "vitest",
+      "key": "the goal meter states real, consistent figures › shows a raised figure at or above the confirmed 1,636 dollars",
+      "line": 153,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The goal stays editorial — the sync never rewrites it — because it is also typed into the band's heading. It moved from $10,000 to $25,000 in the board's fundraising page doc.",
+      "file": "src/lib/givingContent.test.ts",
+      "format": "vitest",
+      "key": "the goal meter states real, consistent figures › shows the 2026 goal of 25,000 dollars, matching the heading",
+      "line": 161,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
     {
@@ -16682,7 +16844,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the retired giving page › draws its bar at zero",
-      "line": 233,
+      "line": 244,
       "registeredAt": "2026-10-08T18:23:06Z",
       "runner": "tests"
     },
@@ -16691,7 +16853,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the retired giving page › keeps its goal equal to the goal meter",
-      "line": 224,
+      "line": 235,
       "registeredAt": "2026-10-08T18:23:06Z",
       "runner": "tests"
     },
@@ -16700,7 +16862,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the retired giving page › no longer has a route",
-      "line": 209,
+      "line": 220,
       "registeredAt": "2026-09-19T02:45:59.726695971+00:00",
       "runner": "tests"
     },
@@ -16709,7 +16871,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the retired giving page › redirects to the donate page",
-      "line": 217,
+      "line": 228,
       "registeredAt": "2026-09-19T02:45:59.727894772+00:00",
       "runner": "tests"
     },
@@ -16754,7 +16916,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the sponsor page shows no partnership it cannot honour › carries no example sponsors",
-      "line": 199,
+      "line": 210,
       "registeredAt": "2026-11-16T18:24:56Z",
       "runner": "tests"
     },
@@ -16763,7 +16925,7 @@
       "file": "src/lib/givingContent.test.ts",
       "format": "vitest",
       "key": "the sponsor page shows no partnership it cannot honour › does not offer a Presenting Partner level",
-      "line": 191,
+      "line": 202,
       "registeredAt": "2026-11-16T18:24:56Z",
       "runner": "tests"
     },
@@ -16792,6 +16954,87 @@
       "key": "the summary of a whole upload › survives an empty upload",
       "line": 289,
       "registeredAt": "2026-08-05T19:34:11Z",
+      "runner": "tests"
+    },
+    {
+      "description": "Forks and local runs have no key; the run stays green and never calls the API.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › does nothing, successfully, without an API key",
+      "line": 211,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A revoked key or renamed campaign must show as a failed run, not a meter that silently stops.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › fails loudly on a refused key or a missing campaign, writing nothing",
+      "line": 227,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A blank CMS field falls through to the JSON fallback rather than to nothing.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › falls back to the JSON Donate link when the CMS field is blank",
+      "line": 178,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The campaign may sit on a later page of Givebutter's list.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › follows pagination to find the campaign",
+      "line": 194,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The repository variable override wins over whatever the Donate link names.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › honours an explicit GIVEBUTTER_CAMPAIGN over the Donate link",
+      "line": 237,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A quiet hour changes no bytes, so the workflow makes no commit and no deploy.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › is a no-op when the total has not moved",
+      "line": 204,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "A network blip leaves the last good figures and a green run; the next hour catches up.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › keeps the last figures when Givebutter is unreachable",
+      "line": 218,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The site reads the Donate link from the CMS entry first, so the sync must too: a link changed in the CMS moves the meter to that campaign.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › tracks the campaign named by the CMS Donate link over the JSON fallback",
+      "line": 169,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
+      "runner": "tests"
+    },
+    {
+      "description": "The happy path: the API key goes out as a bearer token and the new total lands in the file.",
+      "file": "src/lib/goalMeterSync.test.ts",
+      "format": "vitest",
+      "key": "the sync command › writes the live figures and sends the key as a bearer token",
+      "line": 185,
+      "registeredAt": "2026-12-01T22:54:47.585289204+00:00",
       "runner": "tests"
     },
     {

@@ -1,0 +1,39 @@
+---
+import Component from "../../../src/components/donate/GoalMeter.astro";
+import "../../../src/styles/tokens.css";
+
+// Isolation page for the goal meter after an hourly Givebutter sync has moved
+// the total: raised and percent are what scripts/sync-givebutter.mjs writes
+// (percent = raised ÷ the page's goal, rounded down to one decimal), and the
+// goal and heading stay as the editor typed them.
+const DONATE_URL =
+  "https://givebutter.com/the-network-that-gives-back-to-the-network-dxidie/donate?amount=100&frequency=once";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Isolated: GoalMeter-AfterSync</title>
+    <style is:global>
+      #codeyam-capture {
+        width: 1200px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="codeyam-capture">
+      <Component
+        kicker="Live now · The Momentum Fund"
+        title="Our 2026 goal: raise $25,000"
+        linkLabel="View the campaign"
+        raised="$1,987"
+        goal="$25,000"
+        percent={7.9}
+        ctaLabel="Donate"
+        donateUrl={DONATE_URL}
+        campaignName="The Momentum Fund"
+      />
+    </div>
+  </body>
+</html>

@@ -65,6 +65,25 @@ because launch day reuses both — see below.
 The CMS is deliberately not behind the passphrase; it has its own GitHub-token
 sign-in and is `noindex, nofollow`. See [docs/nicole-review.md](docs/nicole-review.md).
 
+## The /donate goal meter syncs from Givebutter, hourly
+
+`.github/workflows/sync-goal-meter.yml` runs `scripts/sync-givebutter.mjs` every
+hour. It reads the campaign total from Givebutter's API and rewrites `raised` and
+`percent` in `src/content/momentumSections/goal-meter.md`. It commits only when
+those change, then dispatches a deploy (a `GITHUB_TOKEN` push does not trigger
+one by itself). The goal is never synced, because it is also typed into the
+band's heading; the run warns if Givebutter's goal differs.
+
+- **Needs the `GIVEBUTTER_API_KEY` secret.** Without it the run does nothing and
+  stays green.
+- **Which campaign:** the one the site's Donate link (`donateUrl` in
+  `src/data/donatePage.json`) points at. Override it with a repository
+  *variable* `GIVEBUTTER_CAMPAIGN` (an id or code).
+- **Failures never blank the meter.** A network error is skipped quietly. A
+  rejected key or a campaign that can't be found fails the run so it gets
+  noticed, and the last figures stay on the page.
+- Run it by hand from the Actions tab ("Sync goal meter from Givebutter").
+
 ## Events come from Luma, nightly
 
 Events are not typed into the site. `scripts/import-luma.mjs` reads the Harvard

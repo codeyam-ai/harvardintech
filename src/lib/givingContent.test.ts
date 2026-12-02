@@ -138,26 +138,37 @@ describe('no public giving copy makes a legal or tax claim', () => {
   );
 });
 
-describe('the goal meter states the board-approved figures', () => {
+describe('the goal meter states real, consistent figures', () => {
   const meter = fs.readFileSync('src/content/momentumSections/goal-meter.md', 'utf8');
+  const raised = /^raised:\s*'(\$[\d,]+)'\s*$/m.exec(meter)?.[1];
+  const goal = /^goal:\s*'(\$[\d,]+)'\s*$/m.exec(meter)?.[1];
+  const percent = Number(/^percent:\s*([\d.]+)\s*$/m.exec(meter)?.[1]);
+  const dollars = (s?: string) => Number(s?.replace(/[$,]/g, ''));
 
-  // The figures from the board's fundraising page doc (owner, 2026-11-30):
-  // $1,636 raised. The page once claimed $20 of $100,000, which was invented, so
-  // a change here must come from the board, not from a placeholder.
-  it('shows the 1,636 dollars raised', () => {
-    expect(meter).toMatch(/^raised:\s*'\$1,636'\s*$/m);
+  // `raised` and `percent` are no longer pinned: the hourly Givebutter sync
+  // (scripts/sync-givebutter.mjs) rewrites them as donations come in, and a
+  // pinned figure would fail the deploy's test gate on the first new gift. What
+  // must hold instead is a real dollar amount, never below the board-confirmed
+  // $1,636 of 2026-11-29 (the page once claimed an invented $20 of $100,000).
+  it('shows a raised figure at or above the confirmed 1,636 dollars', () => {
+    expect(raised).toBeDefined();
+    expect(dollars(raised)).toBeGreaterThanOrEqual(1636);
   });
 
-  // The 2026 goal moved from $10,000 to $25,000 in the same doc.
-  it('shows the 2026 goal of 25,000 dollars', () => {
-    expect(meter).toMatch(/^goal:\s*'\$25,000'\s*$/m);
+  // The goal stays editorial — the sync never rewrites it — because it is also
+  // typed into the band's heading. It moved from $10,000 to $25,000 in the
+  // board's fundraising page doc.
+  it('shows the 2026 goal of 25,000 dollars, matching the heading', () => {
+    expect(goal).toBe('$25,000');
+    expect(meter).toMatch(/^title:.*\$25,000/m);
   });
 
-  // The bar is drawn to `percent` directly — it is NOT derived from the two
-  // figures above — so it is pinned to what they give: 1,636 / 25,000 = 6.5%.
+  // The bar is drawn to `percent` directly, so it must agree with the figures
+  // beside it: raised / goal to one decimal (the sync rounds down; the board's
+  // hand-entered 6.5% for $1,636 is within the same tolerance).
   it('draws the bar at the share the two figures give', () => {
-    expect(meter).toMatch(/^percent:\s*6\.5\s*$/m);
-    expect(Math.round((1636 / 25000) * 1000) / 10).toBeCloseTo(6.5, 1);
+    const expected = Math.min(100, (dollars(raised) / dollars(goal)) * 100);
+    expect(Math.abs(percent - expected)).toBeLessThan(0.1);
   });
 });
 

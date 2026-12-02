@@ -1,0 +1,62 @@
+name: Sync goal meter from Givebutter
+
+# Keeps the /donate goal meter's raised / goal / percent in step with the
+# Givebutter campaign. Givebutter offers no stand-alone goal-bar widget for this
+# account, so instead of embedding one we read the campaign total from the API
+# and write it into src/content/momentumSections/goal-meter.md. The meter keeps
+# the site's own design and renders without JavaScript.
+#
+# Needs the GIVEBUTTER_API_KEY repository secret (Settings → Secrets and
+# variables → Actions). Without it the script does nothing and the run is green.
+#
+# Commits ONLY when the figures changed, so a quiet hour is no commit and no
+# deploy. A push made with GITHUB_TOKEN does not trigger other workflows, so
+# after committing this run dispatches the deploy explicitly.
+
+on:
+  schedule:
+    # Hourly, at :23 — off the top of the hour, when GitHub's scheduler is busiest.
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-goal-meter
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # The script uses only Node built-ins, so no `npm ci`.
+      - name: Read the campaign total from Givebutter
+        env:
+          GIVEBUTTER_API_KEY: ${{ secrets.GIVEBUTTER_API_KEY }}
+          # Optional override (a campaign id or code) as a repository VARIABLE.
+          # Blank means "the campaign the site's Donate link points at".
+          GIVEBUTTER_CAMPAIGN: ${{ vars.GIVEBUTTER_CAMPAIGN }}
+        run: node scripts/sync-givebutter.mjs
+      - name: Commit and deploy if the figures changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/content/momentumSections/goal-meter.md; then
+            echo "goal meter unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/momentumSections/goal-meter.md
+          git commit -m "content: sync goal meter from Givebutter [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main

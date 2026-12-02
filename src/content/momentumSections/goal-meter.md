@@ -11,34 +11,26 @@ ctaLabel: Donate
 order: 6
 ---
 
-The fundraising progress band, and the one place on this page carrying figures
-somebody has to maintain by hand.
+The fundraising progress band.
 
-THE NUMBERS BELOW ARE AS OF 2026-11-29, taken from the board's "HIT Fundraising
-Page" doc: $1,636 raised against a 2026 goal of $25,000, with the bar drawn at
-6.5%. The goal moved from $10,000 to $25,000 in that doc. CONFIRM $1,636 IS
-CURRENT before the page is relisted.
-Keep them true or clear all three — an empty band is honest, a wrong one is not.
+RAISED AND PERCENT UPDATE THEMSELVES. Every hour a GitHub Action
+(`.github/workflows/sync-goal-meter.yml`) reads the campaign total from
+Givebutter, the campaign the Donate button points at, and rewrites Raised
+and Percent here, then redeploys the site. Do not edit those two by hand; the
+next sync overwrites them. If Givebutter cannot be reached, the last figures
+stay in place, so the band never blanks or shows $0.
 
-There are two ways this band can draw itself, and they never both apply:
+GOAL IS YOURS TO EDIT. The sync never changes it, because the goal is also
+written into the heading above ("Our 2026 goal: raise $25,000"). If the goal
+changes, update both Goal and the heading here; the bar recalculates on the
+next sync. If Givebutter's own goal differs from this one, the sync run shows a
+warning.
 
-- Widget id set — Givebutter's own widget renders the meter and reports the
-  live total. Nothing needs maintaining, which is why this is the better mode
-  once a campaign exists. Raised, Goal and Percent are ignored entirely.
-- Widget id blank, figures filled in — the band draws its own bar from
-  Raised, Goal and Percent. Percent is what the bar is actually drawn to; it is
-  not calculated from the other two, so if you change the money you must change
-  the percentage as well or the picture will contradict the numbers beside it.
+The figures started at the board's 2026-11-29 numbers: $1,636 raised of $25,000.
 
-With no widget id and no figures the band renders nothing at all, which is what
-it did before these fields existed.
-
-To swap the hand-typed figures for Givebutter's live meter, fill in the Goal
-meter widget ID box above. The ID is the one thing that cannot be guessed,
-because a wrong one would display someone else's campaign meter on our page. Get
-it from Givebutter — Dashboard, your campaign, Share, Embed — and copy the `id=`
-value out of the code they give you. Once it is set, Raised, Goal and Percent
-below are ignored and nobody has to maintain them again.
+Leave the Goal meter widget ID box blank. Givebutter offers no stand-alone
+goal-bar widget for this account (only donation buttons and forms), and a donation
+form's id there would not draw a meter.
 
 The Goal meter link address is blank for the same reason — it points at the
 Givebutter campaign page, and guessing it would send readers somewhere wrong. The

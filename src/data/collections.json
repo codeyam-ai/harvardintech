@@ -929,21 +929,21 @@
           "label": "Goal meter amount raised",
           "type": "text",
           "optional": true,
-          "hint": "Goal meter sections only, and used ONLY when the widget ID above is blank \u2014 a configured Givebutter widget reports the real total and wins outright. Free text, so write it the way you want it read: \"$47,500\". Worth knowing the cost before filling it in: a figure typed here is one somebody has to keep current by hand, which is the job the widget does for you. It is here because the widget draws nothing until a campaign is configured, which left the band invisible."
+          "hint": "Goal meter sections only. UPDATED AUTOMATICALLY every hour from the Givebutter campaign, so an edit here is overwritten by the next sync. Used only when the widget ID above is blank."
         },
         {
           "name": "goal",
           "label": "Goal meter target",
           "type": "text",
           "optional": true,
-          "hint": "Goal meter sections only, and used ONLY when the widget ID above is blank. The target the bar fills toward, as free text \u2014 \"$100,000\". Carries the same hand-maintenance cost as the amount raised above."
+          "hint": "Goal meter sections only, and used ONLY when the widget ID above is blank. The target the bar fills toward, as free text \u2014 \"$25,000\". Yours to edit: the hourly Givebutter sync never changes it. Keep it matching the goal in the heading; the bar recalculates against it on the next sync."
         },
         {
           "name": "percent",
           "label": "Goal meter bar fullness",
           "type": "number",
           "optional": true,
-          "hint": "Goal meter sections only, and used ONLY when the widget ID above is blank. How full to draw the bar, 0 to 100. This is the one figure that has to be a number rather than free text, because a bar is drawn to a width. Out-of-range values are clamped, so a typo cannot overflow it."
+          "hint": "Goal meter sections only. UPDATED AUTOMATICALLY every hour from the Givebutter campaign (amount raised ÷ goal), so an edit here is overwritten by the next sync. How full the bar is drawn, 0 to 100."
         },
         {
           "name": "ctaLabel",

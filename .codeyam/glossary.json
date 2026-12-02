@@ -1483,6 +1483,15 @@
     "testFile": "src/lib/momentumSections.test.ts"
   },
   {
+    "description": "The Givebutter campaign path segment from a Donate link; undefined for any non-givebutter.com URL so a link elsewhere never matches a campaign.",
+    "filePath": "src/lib/goalMeterSync.js",
+    "name": "campaignSegmentFromUrl",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
+  },
+  {
     "description": "Whether the share controls are offered at all. One disqualifier: an anonymous supporter, who has no badge by design, because a shareable badge is a name, a school and a year published to a social network — the precise opposite of what they asked for. A blank donation URL used to disqualify a badge too, which was wrong on both counts: it hid the whole feature on the live campaign where the URL is still unset, and it treated 'the campaign has not published its link' as if it were 'this person has nothing to share'. shareMessage drops the donation line instead.",
     "filePath": "src/lib/supporterBadge.ts",
     "name": "canShareBadge",
@@ -2001,6 +2010,15 @@
     "testFile": "src/lib/strikinglyArchive.test.ts"
   },
   {
+    "description": "Pages through the Givebutter campaigns API with the bearer key and returns every campaign, or a tagged reason (unreachable, refused HTTP status, invalid body) the sync uses to decide between a green no-op and a failed run.",
+    "filePath": "scripts/sync-givebutter.mjs",
+    "name": "fetchCampaigns",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
+  },
+  {
     "description": "One Luma get-items request that never throws: returns the payload, the HTTP status when Luma refused with an error response, or the message when the request failed or the body was unreadable.",
     "filePath": "scripts/import-luma.mjs",
     "name": "fetchFeed",
@@ -2029,6 +2047,15 @@
     "filePath": "src/lib/team.ts",
     "name": "filterActiveBoardMembers",
     "testFile": "src/lib/team.test.ts"
+  },
+  {
+    "description": "Picks the one campaign whose id, code, slug or url segment matches; undefined on zero or several matches so another campaign's total never reaches the page.",
+    "filePath": "src/lib/goalMeterSync.js",
+    "name": "findCampaign",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
   },
   {
     "description": "Judges a snapshot of the content (drafts included) against the owner's 2026-10-02 rule that nothing ships empty or switched off, and returns every launch gap - empty supporter wall, missing donation link, too few or photo-less testimonials, communities without a banner or lead, placeholder or missing partners, switched-off partnership levels, a blank partner inquiry form, drafted priorities - each with what to send and where it goes in /admin.",
@@ -2091,6 +2118,15 @@
       "launch-design-system"
     ],
     "testFile": "src/lib/eventsIntro.test.ts"
+  },
+  {
+    "description": "Whole-dollar display like $1,636, rounded down so the meter may understate but never overstate.",
+    "filePath": "src/lib/goalMeterSync.js",
+    "name": "formatDollars",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
   },
   {
     "description": "Formats an event date as a long en-US date string (e.g. 'September 24, 2026') for display on event cards.",
@@ -3000,6 +3036,15 @@
     "testFile": "src/lib/archiveImporters.test.ts"
   },
   {
+    "description": "The hourly Givebutter sync command: reads the campaign named by the CMS Donate link or GIVEBUTTER_CAMPAIGN from the Givebutter API and writes the goal meter figures; no key or a network error is a green no-op, a refused key or missing campaign fails the run, and nothing is ever blanked.",
+    "filePath": "scripts/sync-givebutter.mjs",
+    "name": "main",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
+  },
+  {
     "description": "One row of the bi-weekly supporter spreadsheet, re-keyed from its human column headings onto the field names every import rule reads. The seam worth having a function for: the rules read row.gradYear while the file says 'Class Year', so a renamed heading yields undefined for every row — normalizeGradYear then returns null fourteen times and the import reports 'no usable class year' for the whole file while looking like it worked. A column the donors collection has nowhere to put is dropped rather than carried, since carrying it would imply the wall can show it; a heading the file omits stays absent rather than becoming an empty string, because 'not supplied' and 'supplied blank' are different answers downstream.",
     "filePath": "src/lib/donorImport.js",
     "name": "mapUploadRow",
@@ -3070,6 +3115,15 @@
     "filePath": "src/lib/pageCopyMerge.ts",
     "name": "mergeVolunteerCopy",
     "testFile": "src/lib/pageCopyMerge.test.ts"
+  },
+  {
+    "description": "Turns a Givebutter campaign into the meter's raised, goal and percent; the page's goal wins and a differing Givebutter goal is flagged; undefined for an unusable raised amount.",
+    "filePath": "src/lib/goalMeterSync.js",
+    "name": "meterFigures",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
   },
   {
     "description": "The milestone the supporter count passed between two frames of the growth animation, or null. Crossing rather than landing: the growth step accelerates as the count climbs, so asking whether the new count EQUALS a milestone means 50, 100 and 150 fire only when the arithmetic happens to hit them exactly — which in practice never happened, and 200 only appeared to work because it is clamped. When one step clears several, the earliest wins so no moment the campaign wants to mark is skipped.",
@@ -3343,6 +3397,15 @@
     "testFile": "src/lib/archiveImporters.test.ts"
   },
   {
+    "description": "Reads a dollar string such as $25,000 back to a number; undefined when it holds none.",
+    "filePath": "src/lib/goalMeterSync.js",
+    "name": "parseDollars",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
+  },
+  {
     "description": "Reads the per-collection loaded counts from the content refresh endpoint's reply, returning null for an older plain-ok reply or JSON without a usable loaded object.",
     "filePath": "src/lib/emptiedCollections.ts",
     "name": "parseLoadedCounts",
@@ -3404,6 +3467,15 @@
     "filePath": "src/lib/adminGate.ts",
     "name": "passphraseHash",
     "testFile": "src/lib/adminGate.test.ts"
+  },
+  {
+    "description": "Bar fullness to one decimal, rounded down and clamped to 0-100, with 0 for a missing goal.",
+    "filePath": "src/lib/goalMeterSync.js",
+    "name": "percentOf",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
   },
   {
     "description": "Parses the pinned date out of a siteClock/now.md file's text: the frontmatter `now:` value, quoted or not. Returns undefined when there is no such line or the value is not a date, so callers fall back to the real clock instead of an Invalid Date.",
@@ -3543,6 +3615,15 @@
     "filePath": "scripts/import-luma.mjs",
     "name": "readExisting",
     "testFile": "src/lib/lumaImport.test.ts"
+  },
+  {
+    "description": "The unquoted value of one top-level frontmatter key in a markdown entry.",
+    "filePath": "src/lib/goalMeterSync.js",
+    "name": "readFrontmatterValue",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
   },
   {
     "description": "Reads the CMS media library manifest from `<dataRoot>/media.json` — the singleton the package writes from /admin — returning an empty library when the file is absent or malformed, so production before the first upload and any scenario that seeds no media still render rather than failing the build. Goes through `dataRoot()` like the settings and nav singletons so a codeyam session's sandbox redirect reaches it and the seed adapter can seed a `media` key per scenario.",
@@ -4523,6 +4604,15 @@
     "filePath": "src/lib/nav.ts",
     "name": "withCommunityItems",
     "testFile": "src/lib/nav.test.ts"
+  },
+  {
+    "description": "Rewrites only the raised, goal and percent frontmatter lines of the goal-meter entry, leaving every other key and the body byte for byte.",
+    "filePath": "src/lib/goalMeterSync.js",
+    "name": "withMeterFigures",
+    "tags": [
+      "goal-meter-sync"
+    ],
+    "testFile": "src/lib/goalMeterSync.test.ts"
   },
   {
     "description": "Returns each project with a backdrop photo attached via projectBackdrop. Non-mutating.",
