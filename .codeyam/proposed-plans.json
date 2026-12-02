@@ -3134,6 +3134,16 @@
       "at": "2026-12-02T16:02:14.200738675+00:00",
       "feature": "Public /donate relaunch with a live goal meter",
       "notes": "Goal-meter sync shipped on 2026-12-02 and verified live: the first manual run wrote $2,321/$25,000, and the hourly cron then wrote $2,372 on its own. Bulk recapture on this Astro stack fails intermittently on the revalidate POST during con…"
+    },
+    {
+      "at": "2026-12-02T18:53:48.969245189+00:00",
+      "feature": "One type check that also checks your content",
+      "notes": "Config-only cycle: removed the duplicate tsc static check and widened astro-check filePatterns/inputs to cover src/content and src/data. A content edit now runs astro check (~20s), on purpose. That narrows the gap between local checks and …"
+    },
+    {
+      "at": "2026-12-02T18:53:54.955223472+00:00",
+      "feature": "One type check that also checks your content",
+      "notes": "Config-only cycle: removed the duplicate tsc static check and widened astro-check filePatterns/inputs to cover src/content and src/data. A content edit now runs astro check (~20s), on purpose. That narrows the gap between local checks and …"
     }
   ],
   "syntheses": [

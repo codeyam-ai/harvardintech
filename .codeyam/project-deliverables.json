@@ -72,6 +72,48 @@
       "planSlug": null,
       "note": "Untouched by this cycle and not actionable from inside the repo - it needs a person to find out who holds the registrar login. Still blocks cutover steps S1, S2 and S7. Deferred by the agent purely so the cycle can close; the user has made no decision about it.",
       "decidedBy": "user"
+    },
+    {
+      "id": "plan-1-add-inputs",
+      "text": "1. Add inputs",
+      "status": "delivered",
+      "resolvedAt": "2026-12-02T18:53:54.143994617+00:00",
+      "resolvedInFeature": "perf -- Skip type checks on content-only edits (ne)",
+      "planSlug": null,
+      "note": "astro-check now has complete inputs (src/**, scripts/**, ui/**, astro.config.mjs, vitest.config.ts, tsconfig.json, package.json, package-lock.json) and widened filePatterns incl. src/content/** and src/data/**",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "perf--skip-type-checks-on-content-only-edits-ne"
+      }
+    },
+    {
+      "id": "plan-2-decide-on-tsc",
+      "text": "2. Decide on tsc",
+      "status": "delivered",
+      "resolvedAt": "2026-12-02T18:53:54.170326454+00:00",
+      "resolvedInFeature": "perf -- Skip type checks on content-only edits (ne)",
+      "planSlug": null,
+      "note": "tsc static check removed: astro check type-checks a superset (598 vs ~257 files) and is what the deploy build runs",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "perf--skip-type-checks-on-content-only-edits-ne"
+      }
+    },
+    {
+      "id": "plan-3-verify",
+      "text": "3. Verify",
+      "status": "delivered",
+      "resolvedAt": "2026-12-02T18:53:54.194933673+00:00",
+      "resolvedInFeature": "perf -- Skip type checks on content-only edits (ne)",
+      "planSlug": null,
+      "note": "A probe type error was caught by astro check alone; session-finalize passed all phases",
+      "decidedBy": "agent",
+      "track": "build",
+      "fromPlan": {
+        "slug": "perf--skip-type-checks-on-content-only-edits-ne"
+      }
     }
   ]
 }
