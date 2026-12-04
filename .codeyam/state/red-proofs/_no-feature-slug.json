@@ -1,9 +1,13 @@
 {
-  "provenAt": "2026-11-09T22:50:40Z",
+  "provenAt": "2026-12-03T20:32:26Z",
   "paths": [],
   "runScope": [
     "src/lib/contact.ts",
-    "src/lib/contact.test.ts"
+    "src/lib/contact.test.ts",
+    "src/components/sponsor/SponsorWallInvite.astro",
+    "src/components/sponsor/SponsorWall.test.ts",
+    "src/lib/pageCopyMerge.ts",
+    "src/lib/pageCopyMerge.test.ts"
   ],
   "neuters": [
     {
@@ -15,9 +19,34 @@
       "file": "src/lib/contact.ts",
       "find": "on your phone instead.",
       "replace": "elsewhere."
+    },
+    {
+      "file": "src/components/sponsor/SponsorWallInvite.astro",
+      "find": "href=\"#inquire\"",
+      "replace": "href=\"#levels\""
+    },
+    {
+      "file": "src/lib/pageCopyMerge.ts",
+      "find": "entry.wallEmptyReasons?.length",
+      "replace": "entry.wallEmptyReasons"
     }
   ],
+  "withFixSource": "re-run",
   "tests": {
+    "falls back to the committed empty wall reasons when the entry list is empty": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    },
+    "links its action to the inquiry section": {
+      "withoutFix": "fail",
+      "withFix": "pass",
+      "established": {
+        "kind": "measured"
+      }
+    },
     "promises the whole join takes under 3 minutes": {
       "withoutFix": "fail",
       "withFix": "pass",
@@ -36,8 +65,7 @@
   "proof": {
     "verdict": "proven",
     "flipped": [
-      "promises the whole join takes under 3 minutes",
-      "tells Mac users to open the invite link on their phone"
+      "falls back to the committed empty wall reasons when the entry list is empty"
     ]
   }
 }

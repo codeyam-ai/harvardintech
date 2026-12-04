@@ -1738,11 +1738,52 @@
           "hint": "Heading above the logos."
         },
         {
+          "name": "wallEmptyKicker",
+          "label": "No partners: small label",
+          "type": "text",
+          "optional": true,
+          "hint": "The small red label above the heading while no sponsors are published (replaces \"Thank you\")."
+        },
+        {
+          "name": "wallEmptyTitle",
+          "label": "No partners: heading",
+          "type": "text",
+          "optional": true,
+          "hint": "Replaces the partner wall heading while no sponsors are published \u2014 which is the state today."
+        },
+        {
           "name": "wallEmptyMessage",
           "label": "No partners message",
           "type": "textarea",
           "optional": true,
           "hint": "Shown INSTEAD of the wall when no sponsors are published \u2014 which is the state today."
+        },
+        {
+          "name": "wallEmptyReasons",
+          "label": "No partners: reasons to partner",
+          "type": "list",
+          "optional": true,
+          "hint": "Two to four short reasons, shown side by side under that message. Leave empty to keep the current ones.",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Reason",
+              "type": "text"
+            },
+            {
+              "name": "text",
+              "label": "Detail",
+              "type": "textarea",
+              "optional": true
+            }
+          ]
+        },
+        {
+          "name": "wallEmptyActionLabel",
+          "label": "No partners: button text",
+          "type": "text",
+          "optional": true,
+          "hint": "The button under the reasons. It jumps to the \"Start a conversation\" section."
         },
         {
           "name": "inquiryTitle",

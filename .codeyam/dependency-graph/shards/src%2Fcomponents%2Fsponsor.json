@@ -60,23 +60,55 @@
       ],
       "imports": [
         "src/components/sponsor/SponsorPlaceholderNotice.astro::__file_root__",
-        "src/components/sponsor/SponsorWallItem.astro::__file_root__",
-        "src/components/ui/EmptyState.astro::__file_root__",
+        "src/components/sponsor/SponsorWallGroup.astro::__file_root__",
+        "src/components/sponsor/SponsorWallInvite.astro::__file_root__",
         "src/lib/sponsors.ts::SponsorLike",
         "src/lib/sponsors.ts::groupSponsorsByLevel",
         "src/lib/sponsors.ts::hasPlaceholderSponsors"
       ],
       "name": "__file_root__"
     },
+    "src/components/sponsor/SponsorWallGroup.astro::__file_root__": {
+      "filePath": "src/components/sponsor/SponsorWallGroup.astro",
+      "importedBy": [
+        "src/components/sponsor/SponsorWall.astro::__file_root__",
+        "src/pages/isolated-components/SponsorWallGroup/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/components/sponsor/SponsorWallItem.astro::__file_root__",
+        "src/lib/sponsors.ts::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
+    "src/components/sponsor/SponsorWallInvite.astro::__file_root__": {
+      "filePath": "src/components/sponsor/SponsorWallInvite.astro",
+      "importedBy": [
+        "src/components/sponsor/SponsorWall.astro::__file_root__",
+        "src/pages/isolated-components/SponsorWallInvite/[...state].astro::__file_root__"
+      ],
+      "imports": [
+        "src/components/sponsor/SponsorWallReason.astro::__file_root__"
+      ],
+      "name": "__file_root__"
+    },
     "src/components/sponsor/SponsorWallItem.astro::__file_root__": {
       "filePath": "src/components/sponsor/SponsorWallItem.astro",
       "importedBy": [
-        "src/components/sponsor/SponsorWall.astro::__file_root__"
+        "src/components/sponsor/SponsorWallGroup.astro::__file_root__"
       ],
       "imports": [
         "src/lib/sponsors.ts::__file_root__",
         "src/lib/url.ts::withBase"
       ],
+      "name": "__file_root__"
+    },
+    "src/components/sponsor/SponsorWallReason.astro::__file_root__": {
+      "filePath": "src/components/sponsor/SponsorWallReason.astro",
+      "importedBy": [
+        "src/components/sponsor/SponsorWallInvite.astro::__file_root__",
+        "src/pages/isolated-components/SponsorWallReason/[...state].astro::__file_root__"
+      ],
+      "imports": [],
       "name": "__file_root__"
     }
   },
@@ -130,14 +162,40 @@
       ],
       "imports": [
         "src/components/sponsor/SponsorPlaceholderNotice.astro",
-        "src/components/sponsor/SponsorWallItem.astro",
-        "src/components/ui/EmptyState.astro",
+        "src/components/sponsor/SponsorWallGroup.astro",
+        "src/components/sponsor/SponsorWallInvite.astro",
         "src/lib/sponsors.ts"
+      ]
+    },
+    "src/components/sponsor/SponsorWall.test.ts": {
+      "importedBy": [],
+      "imports": []
+    },
+    "src/components/sponsor/SponsorWallGroup.astro": {
+      "importedBy": [
+        "src/components/sponsor/SponsorWall.astro",
+        "src/pages/isolated-components/SponsorWallGroup/[...state].astro"
+      ],
+      "imports": [
+        "src/components/sponsor/SponsorWallItem.astro",
+        "src/lib/sponsors.ts"
+      ],
+      "typeOnlyImports": [
+        "src/lib/sponsors.ts"
+      ]
+    },
+    "src/components/sponsor/SponsorWallInvite.astro": {
+      "importedBy": [
+        "src/components/sponsor/SponsorWall.astro",
+        "src/pages/isolated-components/SponsorWallInvite/[...state].astro"
+      ],
+      "imports": [
+        "src/components/sponsor/SponsorWallReason.astro"
       ]
     },
     "src/components/sponsor/SponsorWallItem.astro": {
       "importedBy": [
-        "src/components/sponsor/SponsorWall.astro"
+        "src/components/sponsor/SponsorWallGroup.astro"
       ],
       "imports": [
         "src/lib/url.ts",
@@ -146,6 +204,13 @@
       "typeOnlyImports": [
         "src/lib/sponsors.ts"
       ]
+    },
+    "src/components/sponsor/SponsorWallReason.astro": {
+      "importedBy": [
+        "src/components/sponsor/SponsorWallInvite.astro",
+        "src/pages/isolated-components/SponsorWallReason/[...state].astro"
+      ],
+      "imports": []
     }
   }
 }

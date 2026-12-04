@@ -309,6 +309,51 @@ describe('mergeSponsorCopy', () => {
       'https://forms.gle/abc',
     );
   });
+
+  // The empty-wall invitation's text fields behave like every other copy field:
+  // an editor's wording wins, and a blank box keeps the committed wording.
+  it('merges the empty wall invitation text fields per field', () => {
+    const withInvite: SponsorPageCopy = {
+      ...SPONSOR,
+      wallEmptyKicker: 'Founding partners',
+      wallEmptyTitle: 'Be a founding partner',
+      wallEmptyActionLabel: 'Start a conversation',
+    };
+    const merged = mergeSponsorCopy(withInvite, {
+      wallEmptyTitle: 'Join us first',
+      wallEmptyKicker: '   ',
+    });
+
+    expect(merged.wallEmptyTitle).toBe('Join us first');
+    expect(merged.wallEmptyKicker).toBe('Founding partners');
+    expect(merged.wallEmptyActionLabel).toBe('Start a conversation');
+  });
+
+  // An editor's own reasons replace the committed ones wholesale.
+  it('takes the empty wall reasons from the entry when it lists some', () => {
+    const committed = { ...SPONSOR, wallEmptyReasons: [{ title: 'Reach', text: 'Committed.' }] };
+    const reasons = [{ title: 'Edited reason' }];
+    expect(mergeSponsorCopy(committed, { wallEmptyReasons: reasons }).wallEmptyReasons).toEqual(
+      reasons,
+    );
+  });
+
+  // An emptied list falls back like an emptied text box: a CMS entry with no
+  // reasons must not strip the invitation down to a bare button.
+  it('falls back to the committed empty wall reasons when the entry list is empty', () => {
+    const committed = { ...SPONSOR, wallEmptyReasons: [{ title: 'Reach', text: 'Committed.' }] };
+    expect(mergeSponsorCopy(committed, { wallEmptyReasons: [] }).wallEmptyReasons).toEqual(
+      committed.wallEmptyReasons,
+    );
+  });
+
+  // An older entry that predates the field keeps the committed reasons too.
+  it('falls back to the committed empty wall reasons when the entry omits them', () => {
+    const committed = { ...SPONSOR, wallEmptyReasons: [{ title: 'Reach' }] };
+    expect(mergeSponsorCopy(committed, { headline: 'Partner with us' }).wallEmptyReasons).toEqual(
+      committed.wallEmptyReasons,
+    );
+  });
 });
 
 describe('mergeDonateFrame', () => {

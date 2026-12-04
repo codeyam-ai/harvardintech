@@ -1,0 +1,24 @@
+{
+  "surface": "SponsorWallInvite",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "reasons",
+      "value": "empty",
+      "rationale": "source-derived state reasons=empty",
+      "status": "covered"
+    },
+    {
+      "dimension": "reasons",
+      "value": "one",
+      "rationale": "source-derived state reasons=one",
+      "status": "covered"
+    },
+    {
+      "dimension": "reasons",
+      "value": "many",
+      "rationale": "source-derived state reasons=many",
+      "status": "planned"
+    }
+  ]
+}

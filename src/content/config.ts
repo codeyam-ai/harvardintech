@@ -898,7 +898,14 @@ const sponsorPage = defineCollection({
     levelsTitle: z.string().optional(),
     levelsIntro: z.string().optional(),
     wallTitle: z.string().optional(),
+    // The "no partners yet" invitation that replaces the wall while no sponsor
+    // is published. It retitles the whole section, so an empty wall reads as an
+    // offer to be first rather than "Our partners" over nothing.
+    wallEmptyKicker: z.string().optional(),
+    wallEmptyTitle: z.string().optional(),
     wallEmptyMessage: z.string().optional(),
+    wallEmptyReasons: z.array(z.object({ title: z.string(), text: z.string().optional() })).optional(),
+    wallEmptyActionLabel: z.string().optional(),
     inquiryTitle: z.string().optional(),
     inquiryBody: z.string().optional(),
     // Third-party form URL (Google Forms, Typeform). Empty renders EmbedForm's

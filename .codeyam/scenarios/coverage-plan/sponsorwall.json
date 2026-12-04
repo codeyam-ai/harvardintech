@@ -1,0 +1,48 @@
+{
+  "surface": "SponsorWall",
+  "surface_kind": "component",
+  "states": [
+    {
+      "dimension": "groups",
+      "value": "empty",
+      "rationale": "source-derived state groups=empty",
+      "status": "planned"
+    },
+    {
+      "dimension": "groups",
+      "value": "one",
+      "rationale": "source-derived state groups=one",
+      "status": "covered"
+    },
+    {
+      "dimension": "groups",
+      "value": "many",
+      "rationale": "source-derived state groups=many",
+      "status": "planned"
+    },
+    {
+      "dimension": "isEmpty",
+      "value": "true",
+      "rationale": "source-derived state isEmpty=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "isEmpty",
+      "value": "false",
+      "rationale": "source-derived state isEmpty=false",
+      "status": "covered"
+    },
+    {
+      "dimension": "showPlaceholderNotice",
+      "value": "true",
+      "rationale": "source-derived state showPlaceholderNotice=true",
+      "status": "covered"
+    },
+    {
+      "dimension": "showPlaceholderNotice",
+      "value": "false",
+      "rationale": "source-derived state showPlaceholderNotice=false",
+      "status": "covered"
+    }
+  ]
+}

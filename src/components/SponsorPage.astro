@@ -35,7 +35,11 @@ const { copy, sponsors = [], email } = Astro.props as Props;
 
 <SponsorWall
   title={copy.wallTitle}
+  emptyKicker={copy.wallEmptyKicker}
+  emptyTitle={copy.wallEmptyTitle}
   emptyMessage={copy.wallEmptyMessage}
+  emptyReasons={copy.wallEmptyReasons}
+  emptyActionLabel={copy.wallEmptyActionLabel}
   sponsors={sponsors}
   levels={copy.levels ?? []}
 />

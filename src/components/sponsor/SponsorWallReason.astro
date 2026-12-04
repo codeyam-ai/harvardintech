@@ -1,0 +1,37 @@
+---
+// One reason to become a founding partner, in the empty wall's invitation.
+//
+// A red top rule, a short title, and an optional sentence. The sentence is
+// optional so an editor can keep a reason to a single punchy line in the CMS.
+interface Props {
+  title: string;
+  text?: string;
+}
+const { title, text } = Astro.props as Props;
+---
+
+<li class="invite-reason">
+  <p class="invite-reason-h">{title}</p>
+  {text ? <p class="invite-reason-t">{text}</p> : null}
+</li>
+
+<style>
+  .invite-reason {
+    list-style: none;
+    border-top: 2px solid var(--crimson);
+    padding-top: var(--s-3);
+  }
+  .invite-reason-h {
+    margin: 0;
+    font-family: var(--font-title);
+    font-size: var(--t-lg);
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .invite-reason-t {
+    margin: var(--s-2) 0 0;
+    font-size: var(--t-sm);
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+</style>

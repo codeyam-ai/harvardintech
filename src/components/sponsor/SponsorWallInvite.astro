@@ -1,0 +1,67 @@
+---
+// The partner wall's empty state: an invitation to be a founding partner.
+//
+// Its one button leads to the inquiry section on the same page (#inquire) and
+// never to the partnership levels: the levels are not rendered on /sponsor, so a
+// #levels link would go nowhere.
+import SponsorWallReason from './SponsorWallReason.astro';
+
+interface Reason {
+  title: string;
+  text?: string;
+}
+interface Props {
+  message: string;
+  reasons?: Reason[];
+  actionLabel: string;
+}
+const { message, reasons = [], actionLabel } = Astro.props as Props;
+---
+
+<div class="invite">
+  <p class="invite-body">{message}</p>
+  {
+    reasons.length > 0 ? (
+      <ul class="invite-reasons">
+        {reasons.map((reason) => (
+          <SponsorWallReason title={reason.title} text={reason.text} />
+        ))}
+      </ul>
+    ) : null
+  }
+  <p class="invite-actions">
+    <a class="btn btn-solid" href="#inquire">
+      {actionLabel}
+    </a>
+  </p>
+</div>
+
+<style>
+  .invite {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--s-5) var(--s-4);
+  }
+  .invite-body {
+    margin: 0 auto;
+    max-width: var(--text-width);
+    font-size: var(--t-md);
+    line-height: 1.6;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  .invite-reasons {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--s-4);
+    margin: var(--s-5) 0 0;
+    padding: 0;
+  }
+  .invite-actions {
+    display: flex;
+    justify-content: center;
+    margin: var(--s-5) 0 0;
+  }
+</style>

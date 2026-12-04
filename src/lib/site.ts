@@ -142,6 +142,13 @@ export interface SponsorPageCopy {
   /** Shown in place of the wall when no sponsors are published — the production
    *  default, so it is the state most visitors will actually see. */
   wallEmptyMessage?: string;
+  /** The rest of that "no partners yet" invitation: it retitles the section
+   *  (kicker + heading), lists a few reasons to partner, and labels the one
+   *  button, which leads to the inquiry section. */
+  wallEmptyKicker?: string;
+  wallEmptyTitle?: string;
+  wallEmptyReasons?: { title: string; text?: string }[];
+  wallEmptyActionLabel?: string;
   inquiryTitle?: string;
   inquiryBody?: string;
   /** Third-party form URL (Google Forms, Typeform). Empty renders EmbedForm's

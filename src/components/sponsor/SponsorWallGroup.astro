@@ -1,0 +1,35 @@
+---
+// One partnership level on the sponsor wall: the level's name over a row of
+// its sponsors. The wall decides which groups exist and in what order; this
+// file only decides how one group looks.
+import SponsorWallItem from './SponsorWallItem.astro';
+import type { SponsorLike } from '../../lib/sponsors';
+
+interface Props {
+  name: string;
+  sponsors: SponsorLike[];
+}
+const { name, sponsors } = Astro.props as Props;
+---
+
+<div class="wall-group">
+  <span class="kick wall-group-h">{name}</span>
+  <div class="wall-row">
+    {sponsors.map((sponsor) => <SponsorWallItem sponsor={sponsor} />)}
+  </div>
+</div>
+
+<style>
+  .wall-group + .wall-group {
+    margin-top: var(--space-lg);
+  }
+  .wall-group-h {
+    display: block;
+    margin-bottom: 12px;
+  }
+  .wall-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+</style>

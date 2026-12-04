@@ -1,0 +1,19 @@
+{
+  "name": "Sponsor Route - No Partners Yet",
+  "id": "95f075b9-999a-4745-aadb-e7808184767e",
+  "url": "/sponsor",
+  "dimensions": [
+    "Mobile",
+    "Desktop"
+  ],
+  "mocks": {},
+  "clock": {
+    "now": "2026-11-06T00:16:38Z"
+  },
+  "seed": {
+    "sponsors": []
+  },
+  "scenarioType": "application",
+  "pageFilePath": "src/pages/sponsor.astro",
+  "description": "The sponsorship page at launch, before any partner is published: the wall section turns into the founding-partner invitation, and its one button scrolls to the inquiry form further down the same page. Nothing on it links to the partnership levels, which this page does not show."
+}

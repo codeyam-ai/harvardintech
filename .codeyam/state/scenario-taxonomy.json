@@ -782,6 +782,124 @@
         "status": "covered"
       }
     },
+    "SponsorWall": {
+      "empty": {
+        "status": "covered"
+      },
+      "single": {
+        "status": "covered"
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "covered"
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Server-rendered at build time from committed content; there is no fetch, so no pending state exists."
+      },
+      "edge": {
+        "status": "covered"
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Renders static props only; there is no request or validation that could fail on this view."
+      },
+      "key-interaction": {
+        "status": "covered"
+      }
+    },
+    "SponsorWallGroup": {
+      "empty": {
+        "status": "n-a",
+        "reason": "The wall only renders a group that has at least one sponsor; an empty wall shows the invitation instead."
+      },
+      "single": {
+        "status": "n-a",
+        "reason": "Layout of a single entry is the same grid cell as in the populated row; the wall's Example Placements shows one-entry groups."
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "covered"
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Server-rendered at build time from committed content; there is no fetch, so no pending state exists."
+      },
+      "edge": {
+        "status": "covered"
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Renders static props only; there is no request or validation that could fail on this view."
+      },
+      "key-interaction": {
+        "status": "covered"
+      }
+    },
+    "SponsorWallInvite": {
+      "empty": {
+        "status": "covered"
+      },
+      "single": {
+        "status": "covered"
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "covered"
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Server-rendered at build time from committed content; there is no fetch, so no pending state exists."
+      },
+      "edge": {
+        "status": "n-a",
+        "reason": "Every field comes from the committed sponsor copy, edited by the team in the CMS; the reasons fallback covers a CMS list left empty, which the No Reasons scenario shows."
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Renders static props only; there is no request or validation that could fail on this view."
+      },
+      "key-interaction": {
+        "status": "covered"
+      }
+    },
+    "SponsorWallReason": {
+      "empty": {
+        "status": "n-a",
+        "reason": "A reason always has a title (required in the CMS schema); an absent list is handled by the invitation, not by a reason."
+      },
+      "single": {
+        "status": "covered"
+      },
+      "typical": {
+        "status": "covered"
+      },
+      "many": {
+        "status": "n-a",
+        "reason": "One reason renders one item; how several reasons lay out is shown by the invitation's scenarios."
+      },
+      "loading": {
+        "status": "n-a",
+        "reason": "Server-rendered at build time from committed content; there is no fetch, so no pending state exists."
+      },
+      "edge": {
+        "status": "covered"
+      },
+      "error": {
+        "status": "n-a",
+        "reason": "Renders static props only; there is no request or validation that could fail on this view."
+      },
+      "key-interaction": {
+        "status": "n-a",
+        "reason": "A reason is static text with nothing to click."
+      }
+    },
     "VolunteerProjectPage": {
       "empty": {
         "status": "covered"

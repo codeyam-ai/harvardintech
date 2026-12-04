@@ -334,6 +334,42 @@
       "runner": "tests"
     },
     {
+      "description": "The bug this guards: the empty wall used to point at #levels, which has no target on the page.",
+      "file": "src/components/sponsor/SponsorWall.test.ts",
+      "format": "vitest",
+      "key": "SponsorWall › has no link to the partnership levels",
+      "line": 21,
+      "registeredAt": "2026-12-03T20:33:04Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The empty state is the invitation component, not an inline panel or the generic EmptyState that carried the dead link.",
+      "file": "src/components/sponsor/SponsorWall.test.ts",
+      "format": "vitest",
+      "key": "SponsorWall › renders the founding-partner invitation when the wall is empty",
+      "line": 28,
+      "registeredAt": "2026-12-03T20:33:04Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The bug this guards: the empty wall used to point at #levels, which has no target on the page.",
+      "file": "src/components/sponsor/SponsorWall.test.ts",
+      "format": "vitest",
+      "key": "SponsorWallInvite › has no link to the partnership levels",
+      "line": 21,
+      "registeredAt": "2026-12-03T20:33:04Z",
+      "runner": "tests"
+    },
+    {
+      "description": "The one action leads to the inquiry section, which IS on the page.",
+      "file": "src/components/sponsor/SponsorWall.test.ts",
+      "format": "vitest",
+      "key": "SponsorWallInvite › links its action to the inquiry section",
+      "line": 36,
+      "registeredAt": "2026-12-03T20:33:04Z",
+      "runner": "tests"
+    },
+    {
       "description": "Owner, 2026-11-09: both join prompts say the whole process takes under 3 minutes.",
       "file": "src/lib/contact.test.ts",
       "format": "vitest",
@@ -9528,7 +9564,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › clears the hero donation form when the editor empties the box",
-      "line": 566,
+      "line": 611,
       "registeredAt": "2026-11-30T01:53:53Z",
       "runner": "tests"
     },
@@ -9537,7 +9573,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › clears the video when the editor empties the box",
-      "line": 555,
+      "line": 600,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9546,7 +9582,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › falls back to the committed tiers when the entry omits them",
-      "line": 502,
+      "line": 547,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9555,7 +9591,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › falls back to the committed value when a campaign frame box is cleared",
-      "line": 527,
+      "line": 572,
       "registeredAt": "2026-08-19T17:04:46.654731914+00:00",
       "runner": "tests"
     },
@@ -9564,7 +9600,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › keeps both committed headlines when the editor cleared them",
-      "line": 335,
+      "line": 380,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9573,7 +9609,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › leaves the video undefined when the entry carries no heroVideo",
-      "line": 575,
+      "line": 620,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9582,7 +9618,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › never returns a key that a collection loader owns",
-      "line": 405,
+      "line": 450,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9591,7 +9627,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › passes the share message placeholders through untouched",
-      "line": 459,
+      "line": 504,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9600,7 +9636,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › passes the {name} placeholder through untouched",
-      "line": 352,
+      "line": 397,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9609,7 +9645,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › passes tier ids through the merge unchanged",
-      "line": 512,
+      "line": 557,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9618,7 +9654,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › returns nothing to spread when there is no entry",
-      "line": 317,
+      "line": 362,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9627,7 +9663,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › returns only frame keys, never the rest of the campaign copy",
-      "line": 362,
+      "line": 407,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9636,7 +9672,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › still carries the hero image alongside a video",
-      "line": 585,
+      "line": 630,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9645,7 +9681,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the campaign frame fields the editor filled in",
-      "line": 418,
+      "line": 463,
       "registeredAt": "2026-08-19T17:04:46.631225551+00:00",
       "runner": "tests"
     },
@@ -9654,7 +9690,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the closing ask’s second button label the editor typed",
-      "line": 344,
+      "line": 389,
       "registeredAt": "2026-11-30T05:56:43.939820369+00:00",
       "runner": "tests"
     },
@@ -9663,7 +9699,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the donor wall and Momentum Network copy the editor filled in",
-      "line": 436,
+      "line": 481,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9672,7 +9708,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the editor list of headline figures whole, not merged row by row",
-      "line": 472,
+      "line": 517,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9681,7 +9717,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the frame fields the editor filled in",
-      "line": 323,
+      "line": 368,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9690,7 +9726,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the hero donation form id the editor pasted",
-      "line": 561,
+      "line": 606,
       "registeredAt": "2026-11-30T01:53:53Z",
       "runner": "tests"
     },
@@ -9699,7 +9735,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › takes the hero video path the editor pasted",
-      "line": 544,
+      "line": 589,
       "registeredAt": "2026-08-08T02:12:09Z",
       "runner": "tests"
     },
@@ -9708,7 +9744,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeDonateFrame › treats an emptied figures list as a deliberate removal",
-      "line": 490,
+      "line": 535,
       "registeredAt": "2026-08-19T20:31:11.589811377+00:00",
       "runner": "tests"
     },
@@ -9717,7 +9753,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed Givebutter account id when the editor cleared the box",
-      "line": 635,
+      "line": 680,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9726,7 +9762,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed Givebutter account id when there is no entry",
-      "line": 628,
+      "line": 673,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9735,7 +9771,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed analytics id when the editor cleared the box",
-      "line": 611,
+      "line": 656,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9744,7 +9780,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed analytics id when there is no entry",
-      "line": 606,
+      "line": 651,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9753,7 +9789,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed donation form id unless the editor pastes a new one",
-      "line": 657,
+      "line": 702,
       "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
@@ -9762,7 +9798,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › keeps the committed small print under the form unless the editor rewrites it",
-      "line": 670,
+      "line": 715,
       "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
@@ -9771,7 +9807,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves custom HTML falsy when neither side sets it",
-      "line": 700,
+      "line": 745,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9780,7 +9816,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves custom HTML falsy when the settings omit the keys",
-      "line": 709,
+      "line": 754,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9789,7 +9825,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves the Givebutter account id falsy when neither side sets it",
-      "line": 651,
+      "line": 696,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9798,7 +9834,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › leaves the donation form id falsy when neither side sets it",
-      "line": 680,
+      "line": 725,
       "registeredAt": "2026-12-01T03:47:37.267931723+00:00",
       "runner": "tests"
     },
@@ -9807,7 +9843,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes a re-pointed Givebutter account id",
-      "line": 642,
+      "line": 687,
       "registeredAt": "2026-08-17T17:02:18Z",
       "runner": "tests"
     },
@@ -9816,7 +9852,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes a re-pointed analytics id",
-      "line": 618,
+      "line": 663,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9825,7 +9861,7 @@
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
       "key": "mergeIntegrations › takes custom head and body HTML the editor added",
-      "line": 686,
+      "line": 731,
       "registeredAt": "2026-08-04T13:20:43Z",
       "runner": "tests"
     },
@@ -9836,6 +9872,24 @@
       "key": "mergeSponsorCopy › falls back for an inquiry form URL the entry omits",
       "line": 306,
       "registeredAt": "2026-08-04T13:20:43Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An emptied list falls back like an emptied text box: a CMS entry with no reasons must not strip the invitation down to a bare button.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeSponsorCopy › falls back to the committed empty wall reasons when the entry list is empty",
+      "line": 343,
+      "registeredAt": "2026-12-03T20:33:04Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An older entry that predates the field keeps the committed reasons too.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeSponsorCopy › falls back to the committed empty wall reasons when the entry omits them",
+      "line": 351,
+      "registeredAt": "2026-12-03T20:33:04Z",
       "runner": "tests"
     },
     {
@@ -9875,6 +9929,15 @@
       "runner": "tests"
     },
     {
+      "description": "The empty-wall invitation's text fields behave like every other copy field: an editor's wording wins, and a blank box keeps the committed wording.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeSponsorCopy › merges the empty wall invitation text fields per field",
+      "line": 315,
+      "registeredAt": "2026-12-03T20:33:04Z",
+      "runner": "tests"
+    },
+    {
       "description": "Nothing migrated at all — the page must render exactly as it shipped.",
       "file": "src/lib/pageCopyMerge.test.ts",
       "format": "vitest",
@@ -9890,6 +9953,15 @@
       "key": "mergeSponsorCopy › takes a newly set inquiry form URL",
       "line": 298,
       "registeredAt": "2026-08-04T13:20:43Z",
+      "runner": "tests"
+    },
+    {
+      "description": "An editor's own reasons replace the committed ones wholesale.",
+      "file": "src/lib/pageCopyMerge.test.ts",
+      "format": "vitest",
+      "key": "mergeSponsorCopy › takes the empty wall reasons from the entry when it lists some",
+      "line": 333,
+      "registeredAt": "2026-12-03T20:33:04Z",
       "runner": "tests"
     },
     {

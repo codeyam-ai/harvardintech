@@ -159,6 +159,10 @@ export interface SponsorCopyEntry {
   levelsIntro?: string;
   wallTitle?: string;
   wallEmptyMessage?: string;
+  wallEmptyKicker?: string;
+  wallEmptyTitle?: string;
+  wallEmptyReasons?: { title: string; text?: string }[];
+  wallEmptyActionLabel?: string;
   inquiryTitle?: string;
   inquiryBody?: string;
   inquiryFormUrl?: string;
@@ -191,6 +195,14 @@ export function mergeSponsorCopy(
     levelsIntro: preferText(entry.levelsIntro, fallback.levelsIntro),
     wallTitle: preferText(entry.wallTitle, fallback.wallTitle),
     wallEmptyMessage: preferText(entry.wallEmptyMessage, fallback.wallEmptyMessage),
+    wallEmptyKicker: preferText(entry.wallEmptyKicker, fallback.wallEmptyKicker),
+    wallEmptyTitle: preferText(entry.wallEmptyTitle, fallback.wallEmptyTitle),
+    // An emptied list falls back like an emptied text box does: a CMS entry
+    // with no reasons must not strip the invitation down to a bare button.
+    wallEmptyReasons: entry.wallEmptyReasons?.length
+      ? entry.wallEmptyReasons
+      : fallback.wallEmptyReasons,
+    wallEmptyActionLabel: preferText(entry.wallEmptyActionLabel, fallback.wallEmptyActionLabel),
     inquiryTitle: preferText(entry.inquiryTitle, fallback.inquiryTitle),
     inquiryBody: preferText(entry.inquiryBody, fallback.inquiryBody),
     // NOT `preferText`: a blank inquiry form URL is the production state AND a

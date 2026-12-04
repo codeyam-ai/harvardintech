@@ -1012,6 +1012,44 @@
       "sponsorwall-example-placements",
       "sponsorwall-no-partners-yet",
       "sponsorwall-real-partners"
+    ],
+    "testFile": "src/components/sponsor/SponsorWall.test.ts"
+  },
+  {
+    "description": "One partnership level on the sponsor wall: the level name over a grid of its sponsor entries.",
+    "filePath": "src/components/sponsor/SponsorWallGroup.astro",
+    "name": "SponsorWallGroup",
+    "scenarios": [
+      "sponsorwallgroup-real-partners",
+      "sponsorwallgroup-example-placements"
+    ],
+    "tags": [
+      "sponsor"
+    ]
+  },
+  {
+    "description": "The empty partner wall's founding-partner invitation: the message, an optional grid of reasons, and one button to the inquiry section (#inquire), never to the partnership levels.",
+    "filePath": "src/components/sponsor/SponsorWallInvite.astro",
+    "name": "SponsorWallInvite",
+    "scenarios": [
+      "sponsorwallinvite-founding-partner-invitation",
+      "sponsorwallinvite-no-reasons-listed"
+    ],
+    "tags": [
+      "sponsor"
+    ],
+    "testFile": "src/components/sponsor/SponsorWall.test.ts"
+  },
+  {
+    "description": "One reason in the founding-partner invitation: a red top rule, a title, and an optional sentence.",
+    "filePath": "src/components/sponsor/SponsorWallReason.astro",
+    "name": "SponsorWallReason",
+    "scenarios": [
+      "sponsorwallreason-title-and-sentence",
+      "sponsorwallreason-title-only"
+    ],
+    "tags": [
+      "sponsor"
     ]
   },
   {
