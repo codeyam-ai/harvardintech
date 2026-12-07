@@ -1,5 +1,5 @@
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.7  protocol: 1  build: 3c04f028e1c7a16d15df213f41de17e3686934cb  source-sha256: 239908febdef6efaf75552aafe7c1e009ec98de7171c4bc16f2f9f32dad0a3c3
+// codeyam-editor: 0.1.7  protocol: 1  build: 8f1d44aec3cf51f1135f1f1f2906c3a021d9be05  source-sha256: 74b4275997d5874c8f2b05387715eb32c23a199137d0854ddcd67f3fb6aa4d10
 const { createIssue } = require("./scenario-issues");
 
 // Known substrings that mean the app refused to initialize because it was loaded
@@ -56,7 +56,7 @@ const TERMINAL_SOCKET_PATH_SUFFIX = "/ws/terminal";
 // no reconnect spam to silence and stubbing only hides the very state we are
 // trying to capture. The flag is computed by the capture orchestrator from the
 // scenario's `mocks.transcripts` / `mocks.streams` — see
-// `scenarioScriptsLiveSocket` in scenario-check.js.
+// `scenarioScriptsLiveSocket` in scenario-browser-state.js.
 //
 // The interception is SCOPED BY URL and never blanket-replaces the global
 // constructor. A dead global `WebSocket` also kills the framework's HMR socket,
@@ -189,6 +189,22 @@ function handleConsoleMessage(message) {
   if (
     text.includes("Blocked script execution") &&
     text.includes("sandboxed")
+  ) {
+    return null;
+  }
+
+  // Ignore the browser's cross-origin autofocus block. The editor embeds the
+  // app in a cross-origin preview frame, and Chromium refuses `autofocus`
+  // inside a cross-origin subframe, logging "Blocked autofocusing on a <button>
+  // element in a cross-origin subframe." at error level. The same page loaded
+  // top-level never logs it, so it is harness noise, not an app error. Match
+  // narrowly on BOTH phrases so an app-authored error that merely mentions
+  // autofocus still surfaces. (The proxy's error_capture.js shim needs no
+  // mirror: it wraps `console.error`, and this browser-generated message never
+  // passes through that call.)
+  if (
+    text.includes("Blocked autofocusing on a") &&
+    text.includes("cross-origin subframe")
   ) {
     return null;
   }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.7  protocol: 1  build: c7552564583c8fa2294aa69a8c2ffeecfc8cf69a  source-sha256: aa68ced4c7fc15256702151a72b570ee22cff39ec89a869151b20dc2e5335336
+// codeyam-editor: 0.1.7  protocol: 1  build: 8f1d44aec3cf51f1135f1f1f2906c3a021d9be05  source-sha256: 571a1949927453ff5d9dde4b66a1bec79cf5908d10a6521fb68fb2abb1f1b42d
 
 // Render environment (colorScheme, deviceScaleFactor, userAgent, locale,
 // timezoneId, reduceMotion, forcedColors) is read from config when present
@@ -15,6 +15,7 @@ const fs = require("fs");
 const path = require("path");
 const {
   launchChromiumWithSelfHeal,
+  launchScaleOf,
   createWarmContext,
   pageScopedCaptureTarget,
 } = require("./scenario-launch");
@@ -40,6 +41,7 @@ const {
   wasmCompileTimingInit,
   readWasmLoadTimings,
 } = require("./scenario-check-run");
+const { applyBrowserState, scenarioScriptsLiveSocket } = require("./scenario-browser-state");
 const {
   resolveCaptureClock,
   installCaptureClock,
@@ -79,11 +81,11 @@ const { resolveRenderHubFiles } = require("./scenario-check-hub-functions");
 const {
   resolveRenderedSourcesAttribution,
   armRenderedSourcesAttribution,
-  retryUnarmedOnReadyTimeout,
   renderedSourcesRecordPath,
   recordRenderedSources,
   renderedSourcesFromOutcome,
 } = require("./scenario-check-attribution");
+const { runArmedWithDeadline } = require("./scenario-check-attribution-retry");
 
 const {
   assertAppPortReachable,
@@ -91,6 +93,9 @@ const {
   loadScenarioInIframe,
   loadScenarioTopLevel,
   resolveHarnessOrigin,
+} = require("./scenario-navigation");
+const { logCaptureTiming } = require("./scenario-capture-timing");
+const {
   waitForStablePage,
   waitForReadySignal,
   watchNavigationAfterReady,
@@ -105,10 +110,9 @@ const {
   samePixels,
   waitForPixelStable,
   waitForPredicate,
-  performInteractionSequence,
   assertIsolatedComponentResolved,
-  logCaptureTiming,
 } = require("./scenario-playwright");
+const { replayPersistedInteractions } = require("./scenario-interaction-sequence");
 const { devicePixelRatioOf } = require("./scenario-targeting");
 
 // Name of the cookie the editor's control-API accepts the session token in —
@@ -456,31 +460,6 @@ function readySignalTimeoutIssue(readiness, url) {
   );
 }
 
-// True when the scenario being captured scripts a `/ws/terminal` transcript or
-// a WebSocket stream. Such captures need the REAL `WebSocket` so the server can
-// replay the scripted agent state into the frame — `getInitScript` keeps its
-// reconnect-silencing stub OFF for them (see the comment there). Read from the
-// scenario file by slug (`config.scenarioId`), the same cwd-relative path
-// `readStackLoadingMarkers` uses. Defaults to `false` (stub stays on, today's
-// behavior) for the scenario-less CLI preview path or any unreadable/parse
-// failure, so a missing file never accidentally un-stubs a live terminal.
-function scenarioScriptsLiveSocket(config) {
-  const slug = config && config.scenarioId;
-  if (!slug) return false;
-  try {
-    const raw = fs.readFileSync(
-      path.join(".codeyam", "scenarios", `${slug}.json`),
-      "utf8",
-    );
-    const mocks = (JSON.parse(raw) || {}).mocks || {};
-    const transcripts = mocks.transcripts || {};
-    const streams = mocks.streams || {};
-    return Object.keys(transcripts).length > 0 || Object.keys(streams).length > 0;
-  } catch (_) {
-    return false;
-  }
-}
-
 // The canvas form of a flow `waitFor` (`{"canvas": true}`): hold until two
 // consecutive screenshots match. The shot is clipped to the page's canvas when
 // one resolves, as the other canvas settles are, so an unrelated spinner
@@ -650,171 +629,6 @@ async function pushUnhandledRejectionIssues(page, frame, url, issues) {
       createIssue("unhandledrejection", message, {
         url: page.url() || url,
       }),
-    );
-  }
-}
-
-// Return a copy of `headers` with every name in `markerNames` removed.
-// Names are matched case-insensitively against the (lowercased) header keys
-// Playwright reports. Pure — never mutates its input — so unrelated headers
-// (Accept, User-Agent, a scenario's own requestHeaders) survive untouched.
-function stripMarkerHeaders(headers, markerNames) {
-  const out = { ...headers };
-  for (const name of markerNames) {
-    delete out[name.toLowerCase()];
-  }
-  return out;
-}
-
-// Apply the scenario's merged `browserState` to a Playwright context and
-// stamp the codeyam capture markers on every request the context makes.
-//
-// Cookies need a concrete URL to bind to (Playwright requires either
-// `url` or `domain`+`path`); we derive domain/path from the requested
-// capture URL when the scenario didn't pin them. Request headers go
-// through `setExtraHTTPHeaders` so every navigation and resource
-// request in the context carries them.
-//
-// Every capture-originated request carries `X-Codeyam-Capture: 1` (and
-// `X-Codeyam-Scenario: <slug>` when a scenario is active) so a dev-server
-// log can tell the headless capture apart from the operator's own browser
-// hitting the same route — they are otherwise indistinguishable. These are
-// defaults: a scenario's own `requestHeaders` are merged on top and win,
-// so a user can override or clear them.
-async function applyBrowserState(context, config) {
-  const state = (config && config.browserState) || {};
-  const cookies = state.cookies || {};
-  const cookieEntries = Object.entries(cookies);
-  if (cookieEntries.length > 0) {
-    let host = "127.0.0.1";
-    try {
-      host = new URL(config.url).hostname || host;
-    } catch (_) {
-      /* fall back to localhost if config.url is malformed */
-    }
-    const playwrightCookies = cookieEntries.map(([name, raw]) => {
-      const descriptor =
-        raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
-      const value = typeof raw === "string" ? raw : descriptor.value || "";
-      return {
-        name,
-        value,
-        domain: descriptor.domain || host,
-        path: descriptor.path || "/",
-        sameSite: descriptor.sameSite || "Lax",
-        httpOnly: descriptor.httpOnly === true,
-        secure: descriptor.secure === true,
-      };
-    });
-    await context.addCookies(playwrightCookies);
-  }
-  const codeyamHeaders = {
-    "X-Codeyam-Capture": "1",
-    ...(config && config.scenarioId
-      ? { "X-Codeyam-Scenario": config.scenarioId }
-      : {}),
-  };
-  // Scenario `requestHeaders` are merged last so a user value overrides
-  // the codeyam default (e.g. setting `X-Codeyam-Capture: "0"` as an
-  // escape hatch). `codeyamHeaders` always has at least the capture marker,
-  // so this fires on every capture — including ones with no browserState.
-  const headers = { ...codeyamHeaders, ...(state.requestHeaders || {}) };
-  if (Object.keys(headers).length > 0) {
-    await context.setExtraHTTPHeaders(headers);
-  }
-
-  // Tell the page it is under capture, before any app script runs. Browsers do
-  // not let page JS set headers on a WebSocket handshake, so the
-  // `X-Codeyam-Capture` header above cannot reach `/ws/terminal` — this flag is
-  // how a chat surface learns to render a placeholder instead of opening a
-  // socket, and how it knows to mark the socket it does open. Landing first
-  // also means app code cannot spoof it.
-  //
-  // `liveSocket` mirrors `scenarioScriptsLiveSocket`: the page's WebSocket is
-  // only left un-stubbed when the scenario scripts a transcript or a stream.
-  // The page needs BOTH bits, because the right behavior differs:
-  //
-  //   liveSocket true  — connect. The server replays the scripted transcript
-  //                      (a real conversation in the screenshot), or refuses
-  //                      the spawn if none matched. These are the scenarios
-  //                      that could reach a real agent, so they are the ones
-  //                      the server-side refusal actually guards.
-  //   liveSocket false — the harness stubs the socket, so a connect can never
-  //                      reach the server and never gets refused; it just
-  //                      retries and bakes a varying "Reconnecting… (attempt N
-  //                      of 15)" counter into the screenshot. Don't connect.
-  //
-  // Registered UNCONDITIONALLY, not inside the storage branch below: every
-  // capture needs it, for the same reason `codeyamHeaders` is always present.
-  await context.addInitScript(
-    (liveSocket) => {
-      try {
-        window.__codeyamCapture = true;
-        window.__codeyamCaptureLiveSocket = liveSocket;
-      } catch (_) {
-        // Never fail a capture over the marker; the server-side refusal is the
-        // load-bearing half and does not depend on this.
-      }
-    },
-    scenarioScriptsLiveSocket(config),
-  );
-
-  // Strip the codeyam capture markers (and any scenario request headers) from
-  // CROSS-ORIGIN requests. setExtraHTTPHeaders applies context-wide, so the
-  // custom `X-Codeyam-*` headers ride along on third-party subresource
-  // requests (Google Fonts, CDNs, external APIs) too — and a non-safelisted
-  // request header forces a CORS preflight those hosts reject
-  // (`Request header field x-codeyam-capture is not allowed`), which fails the
-  // whole capture. The markers are only meaningful to the app's OWN dev server
-  // (same-origin), so re-send cross-origin requests without them. Same-origin
-  // requests are never matched here, so dev-module/HMR loading is untouched.
-  let appOrigin = null;
-  try {
-    appOrigin = new URL(config.url).origin;
-  } catch (_) {
-    /* malformed capture URL — skip the cross-origin guard entirely */
-  }
-  if (appOrigin && typeof context.route === "function") {
-    // Only the codeyam markers are stripped — a scenario's own requestHeaders
-    // are the author's deliberate choice and left intact.
-    const markerNames = Object.keys(codeyamHeaders);
-    await context.route(
-      (url) => isCrossOriginRequest(url, appOrigin),
-      async (route) => {
-        const reqHeaders = stripMarkerHeaders(route.request().headers(), markerNames);
-        await route.continue({ headers: reqHeaders });
-      },
-    );
-  }
-
-  // Seed the scenario's `browserState.localStorage` / `.sessionStorage` into
-  // the page before any app JS runs. Storage-gated UI (first-run banners,
-  // dismissed-prompt flags, persisted view state) is otherwise
-  // uncontrollable at capture time. Playwright serializes the function and
-  // its arg into the page context, so the function body must not close over
-  // outer variables. Only registered when the scenario actually carries
-  // storage, preserving the pre-storage capture context for everyone else.
-  const localStorageSeed = state.localStorage || {};
-  const sessionStorageSeed = state.sessionStorage || {};
-  if (
-    Object.keys(localStorageSeed).length > 0 ||
-    Object.keys(sessionStorageSeed).length > 0
-  ) {
-    await context.addInitScript(
-      (storage) => {
-        try {
-          for (const [key, value] of Object.entries(storage.local)) {
-            window.localStorage.setItem(key, value);
-          }
-          for (const [key, value] of Object.entries(storage.session)) {
-            window.sessionStorage.setItem(key, value);
-          }
-        } catch (_) {
-          // Storage unavailable (sandboxed/opaque origin) — the seed is
-          // best-effort; never fail the capture over it.
-        }
-      },
-      { local: localStorageSeed, session: sessionStorageSeed },
     );
   }
 }
@@ -1621,16 +1435,59 @@ async function runFlowSteps(page, initialFrame, steps, ctx) {
   return frame;
 }
 
-// One capture, retried once if a dev server's live reload interrupted it (see
-// `retryOnLiveReload`).
-// A capture that missed its ready signal with rendered-source attribution armed
-// is retried once unarmed (see `retryUnarmedOnReadyTimeout`).
+// The capture's declared interactive state, driven after hydration and before
+// the screenshot. `ctx` is `runFlowSteps`' context. Returns the frame the state
+// ended on, the single interaction's verdict (null fields when none ran), and
+// `declared`: whether the scenario declared any interactive state at all.
+async function driveDeclaredInteractions(page, frame, config, ctx) {
+  const hasSteps = Array.isArray(config.steps) && config.steps.length > 0;
+  const hasReplay = Array.isArray(config.interactions) && config.interactions.length > 0;
+  let single = { interactionEffect: null, interactionRetried: false, interactionSignal: null };
+  // Scripted multi-step flow (`editor preview-flow`): drive an ordered
+  // sequence of steps in THIS one browser session — so a behavioral
+  // round-trip (click → observe → click) is captured as the real flow, not N
+  // independent fresh-load snapshots. Each `capture` step writes a numbered
+  // filmstrip frame; the others advance the same page. Mutually exclusive
+  // with the single `interaction` path below. `frame` is reassigned so a
+  // `navigate` step's new content frame backs the rest of the flow and the
+  // final result URL.
+  if (hasSteps) {
+    frame = await runFlowSteps(page, frame, config.steps, ctx);
+  } else if (config.interaction) {
+    single = await driveSingleInteraction(page, frame, config.interaction, {
+      loadingMarkers: ctx.loadingMarkers,
+      warnings: ctx.warnings,
+      hydrated: ctx.hydrated,
+    });
+  }
+
+  // The persisted `interactions` sequence; a step that matches nothing throws
+  // and is caught below as a failed capture. `clockHeldFrames` is non-zero when
+  // the clock was held after the last step, so the shot is taken where it
+  // stands.
+  const clockHeldFrames = await replayPersistedInteractions(page, frame, config, {
+    loadingMarkers: ctx.loadingMarkers,
+    warnings: ctx.warnings,
+  });
+  return {
+    frame,
+    ...single,
+    clockHeldFrames,
+    declared: hasSteps || hasReplay || !!config.interaction,
+  };
+}
+
+// One capture, retried once on a dev server's live reload (`retryOnLiveReload`),
+// and unarmed when attribution cost it ready (`runArmedWithDeadline`).
 async function runScenarioCheck(config, options = {}) {
-  const attempt = (cfg) =>
-    retryOnLiveReload(() => runScenarioCheckOnce(cfg, options), {
+  const attempt = (cfg, extra) =>
+    retryOnLiveReload(() => runScenarioCheckOnce(cfg, { ...options, ...extra }), {
       onRetry: (firstError) => logCaptureTiming("live-reload-retry", { firstError }),
     });
-  return retryUnarmedOnReadyTimeout(await attempt(config), config, attempt);
+  return runArmedWithDeadline(attempt, config, {
+    graceMs: options.armedGraceMs,
+    readyTimeoutMs: resolveCaptureReadiness(config).timeoutMs,
+  });
 }
 
 // Ready a fresh capture context before its first navigation: authenticate it
@@ -1741,6 +1598,7 @@ async function writeCaptureScreenshot(
     issues,
     warnings,
     attribution = null,
+    clockHeldFrames = 0,
   },
 ) {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -1752,8 +1610,10 @@ async function writeCaptureScreenshot(
   timings.settleMs = screenshotStartedAt - settleStartedAt;
   // Stop time on its grid instant, then shoot. A shot that still moves with
   // the clock stopped is noise: the committed frame stays, and the record
-  // beside it tells the editor not to count it as a visual change.
-  const frozenFrames = await freezeCaptureClock(page);
+  // beside it tells the editor not to count it as a visual change. A clock
+  // already held after the last interaction is shot where it stands: running
+  // it on to the grid would let a short-lived post-interaction state expire.
+  const frozenFrames = clockHeldFrames > 0 ? clockHeldFrames : await freezeCaptureClock(page);
   timings.clockFreezeMs = Date.now() - screenshotStartedAt;
   const chosen = await chooseCapturedFrame({
     shoot: () => page.screenshot({ fullPage: false }),
@@ -1847,6 +1707,8 @@ async function runScenarioCheckOnce(
     harnessOrigin,
     browser: sharedBrowser,
     warmContext = null,
+    armedDeadline = null,
+    attributionSeams = {},
   } = {},
 ) {
   const { url, outputPath, height, httpMocks = {} } = config;
@@ -1899,7 +1761,10 @@ async function runScenarioCheckOnce(
     /* malformed capture URL — the guard no-ops and failures stay fatal */
   }
   const warm = config.contextReuse === "persistent" && warmContext ? warmContext : null;
-  const browser = warm ? null : sharedBrowser || (await launchChromiumWithSelfHeal());
+  const browser = warm
+    ? null
+    : sharedBrowser ||
+      (await launchChromiumWithSelfHeal({ deviceScaleFactor: config.deviceScaleFactor }));
   // Per-phase wall-clock, reported on the result so a run can say where its
   // capture time went instead of leaving it to be estimated.
   const timings = { browserStartMs: Date.now() - captureStartedAt };
@@ -1923,7 +1788,7 @@ async function runScenarioCheckOnce(
     context,
     page,
     attributionChoice.strategy,
-    { warnings: interactionWarnings, hubs: resolveRenderHubFiles(config) },
+    { warnings: interactionWarnings, hubs: resolveRenderHubFiles(config), armedDeadline, ...attributionSeams },
   );
   // Attach the network tracker BEFORE navigation so every request (the document
   // and every client-side data fetch) is counted. Used after DOM stability to
@@ -1934,7 +1799,12 @@ async function runScenarioCheckOnce(
   // every request the page made, grouped by origin. `appOrigin` lets it split
   // same-origin from cross-origin — a third-party host the scenario has no
   // opinion about becomes visible rather than inferred.
-  const mockObserver = await attachHttpMocks(page, httpMocks, { appOrigin });
+  // The harness page on the editor's control port is the capture's own
+  // infrastructure, not app traffic, so it is excluded from the inventory.
+  const mockObserver = await attachHttpMocks(page, httpMocks, {
+    appOrigin,
+    internalOrigins: [resolvedHarnessOrigin],
+  });
   attachCaptureCollectors(page, {
     issues,
     unmockedRoutes,
@@ -2009,6 +1879,7 @@ async function runScenarioCheckOnce(
       readiness.signal,
       readiness.timeoutMs,
     );
+    if (armedDeadline) armedDeadline.passed();
     // A sub-phase of settle: how long the app took to say its first frame is
     // down, which on a wasm app is where the module's compile shows up.
     timings.readyMs = Date.now() - settleStartedAt;
@@ -2134,63 +2005,38 @@ async function runScenarioCheckOnce(
       pushIssue(issues, seedNotLandedIssue);
     }
 
-    // Scripted multi-step flow (`editor preview-flow`): drive an ordered
-    // sequence of steps in THIS one browser session — so a behavioral
-    // round-trip (click → observe → click) is captured as the real flow, not N
-    // independent fresh-load snapshots. Each `capture` step writes a numbered
-    // filmstrip frame; the others advance the same page. Mutually exclusive
-    // with the single `interaction` path below. `frame` is reassigned so a
-    // `navigate` step's new content frame backs the rest of the flow and the
-    // final result URL.
-    if (Array.isArray(config.steps) && config.steps.length > 0) {
-      frame = await runFlowSteps(page, frame, config.steps, {
-        url,
-        loadingMarkers,
-        navigation: config.navigation,
-        iframeBackground: config.iframeBackground,
-        preflight,
-        harnessOrigin: resolvedHarnessOrigin,
-        warnings: interactionWarnings,
-        hydrationTimeoutMs,
-        settleMs: config.settleMs,
-        probeCounterpart,
-        hydrated: hydration.hydrated,
-        stepEffects: flowStepEffects,
-        downloads: flowDownloads,
-        downloadDir: flowDownloadDir,
-      });
-    } else if (config.interaction) {
-      ({ interactionEffect, interactionRetried, interactionSignal } =
-        await driveSingleInteraction(page, frame, config.interaction, {
-          loadingMarkers,
-          warnings: interactionWarnings,
-          hydrated: hydration.hydrated,
-        }));
-    }
-
-    // Replay the scenario's PERSISTED interaction sequence (if any) in order,
-    // settling between steps, so a declared interactive state — an expanded
-    // section, a revealed hover bar, an open modal — is reproduced on every
-    // capture and recapture, not just in a one-off `preview-interact`. A step
-    // that matches nothing throws and is caught below as a failed capture, so a
-    // sequence that didn't fully run never persists a resting-state screenshot.
-    if (Array.isArray(config.interactions) && config.interactions.length > 0) {
-      await performInteractionSequence(page, frame, config.interactions, {
-        settleMs: 5000,
-        loadingMarkers,
-        warnings: interactionWarnings,
-      });
-    }
+    // Drive the declared interactive state, if any. `frame` is reassigned so a
+    // flow's `navigate` step backs the screenshot and the final result URL.
+    let hasDeclaredInteractiveState;
+    let clockHeldFrames;
+    ({
+      frame,
+      interactionEffect,
+      interactionRetried,
+      interactionSignal,
+      clockHeldFrames,
+      declared: hasDeclaredInteractiveState,
+    } = await driveDeclaredInteractions(page, frame, config, {
+      url,
+      loadingMarkers,
+      navigation: config.navigation,
+      iframeBackground: config.iframeBackground,
+      preflight,
+      harnessOrigin: resolvedHarnessOrigin,
+      warnings: interactionWarnings,
+      hydrationTimeoutMs,
+      settleMs: config.settleMs,
+      probeCounterpart,
+      hydrated: hydration.hydrated,
+      stepEffects: flowStepEffects,
+      downloads: flowDownloads,
+      downloadDir: flowDownloadDir,
+    }));
 
     // Snap any remaining mid-flight CSS entrance animation to its final frame
     // for the static shot — but only when the scenario has NOT declared an
-    // interactive state (a single `interaction`, a persisted `interactions`
-    // sequence, or a multi-step `steps` flow), so an intentionally
-    // animated/collapsed interactive frame is never clobbered by the force.
-    const hasDeclaredInteractiveState =
-      !!config.interaction ||
-      (Array.isArray(config.interactions) && config.interactions.length > 0) ||
-      (Array.isArray(config.steps) && config.steps.length > 0);
+    // interactive state, so an intentionally animated/collapsed interactive
+    // frame is never clobbered by the force.
     if (reloadWatch.navigated() && !hasDeclaredInteractiveState) {
       throw new Error(RELOADED_AFTER_READY);
     }
@@ -2206,7 +2052,13 @@ async function runScenarioCheckOnce(
     // and moving the wrapper does not clobber its contents the way
     // animation-forcing does — so a replayed interaction sequence stays valid.
     if (outputPath && loaded) {
-      await centerCaptureWrapper(frame).catch(() => {});
+      const centering = await centerCaptureWrapper(frame).catch(() => null);
+      if (centering && centering.reason === "centering-resized-wrapper") {
+        const w = (b) => (b ? Math.round(b.width) : "?");
+        interactionWarnings.push(
+          `capture centering skipped: centering grew #codeyam-capture from ${w(centering.before)}px to ${w(centering.after)}px wide, so the frame is left uncentered`,
+        );
+      }
     }
 
     // A placeholder capture writes NOTHING. The false `success: true` was the
@@ -2229,6 +2081,7 @@ async function runScenarioCheckOnce(
         issues,
         warnings: interactionWarnings,
         attribution,
+        clockHeldFrames,
       });
     }
 
@@ -2343,23 +2196,39 @@ async function releaseCaptureScope({ warm, sharedBrowser, browser, context, page
   }
 }
 
+// Whether the worker's shared browser cannot serve a capture launched at
+// `scale` (a `launchScaleOf` value): it disconnected, it kept a context a
+// previous capture could not close, or it was launched at another device scale
+// factor. A missing `shared.scale` reads as the default 1× browser. False when
+// there is no browser — that is a launch, not a replacement.
+function sharedBrowserUnusable(shared, scale) {
+  if (!shared.browser) return false;
+  return (
+    !shared.browser.isConnected() ||
+    shared.browser.contexts().length > 0 ||
+    (shared.scale ?? null) !== scale
+  );
+}
+
 // One fresh-context capture on the worker's shared browser, `shared.browser`:
 // replace a browser that disconnected or kept a context a previous capture
 // could not close, launch one when there is none, and charge that launch to
 // this capture. `shared` is mutated rather than returned so a capture that
 // throws still leaves the browser it launched on record for the next one.
+//
+// A browser is launched at one device scale factor (`deviceScaleFactorArg`), so
+// a capture at a different factor than the shared browser's relaunches it.
 async function captureOnSharedBrowser(shared, config, { launch, capture }) {
-  if (
-    shared.browser &&
-    (!shared.browser.isConnected() || shared.browser.contexts().length > 0)
-  ) {
+  const scale = launchScaleOf(config.deviceScaleFactor);
+  if (sharedBrowserUnusable(shared, scale)) {
     await closeBrowserBounded(shared.browser);
     shared.browser = null;
   }
   let launchMs = 0;
   if (!shared.browser) {
     const launchStartedAt = Date.now();
-    shared.browser = await launch();
+    shared.browser = await launch(scale);
+    shared.scale = scale;
     launchMs = Date.now() - launchStartedAt;
   }
   const result = await capture(config, { browser: shared.browser });
@@ -2394,14 +2263,14 @@ const WORKER_REPLY_PREFIX = "CODEYAM_CAPTURE_REPLY ";
 async function runCaptureWorker({
   input = process.stdin,
   output = process.stdout,
-  launch = () => launchChromiumWithSelfHeal(),
+  launch = (deviceScaleFactor) => launchChromiumWithSelfHeal({ deviceScaleFactor }),
   capture = runScenarioCheck,
   maxCaptures = WORKER_MAX_CAPTURES,
   makeWarmContext = () => createWarmContext(),
 } = {}) {
   const readline = require("readline");
   const lines = readline.createInterface({ input, crlfDelay: Infinity });
-  const shared = { browser: null };
+  const shared = { browser: null, scale: null };
   let warmContext = null;
   let served = 0;
   const reply = (body) => output.write(`${WORKER_REPLY_PREFIX}${JSON.stringify(body)}\n`);
@@ -2473,6 +2342,7 @@ module.exports = {
   openCaptureContext,
   releaseCaptureScope,
   captureOnSharedBrowser,
+  sharedBrowserUnusable,
   WORKER_REPLY_PREFIX,
   revealSettleNeeded,
   revealScrollGatedContent,
@@ -2501,8 +2371,6 @@ module.exports = {
   surfaceCarries,
   describeProbeShape,
   readStackLoadingMarkers,
-  scenarioScriptsLiveSocket,
-  applyBrowserState,
   buildSessionTokenCookies,
   readSessionToken,
   subpathHydrationReportTarget,
@@ -2515,7 +2383,6 @@ module.exports = {
   isCaptureFatalRequestFailure,
   isDevServerPlaceholderResponse,
   DEV_SERVER_DOWN_HEADER,
-  stripMarkerHeaders,
   main,
   DEFAULT_READY_TIMEOUT_MS,
   resolveReadySignal,

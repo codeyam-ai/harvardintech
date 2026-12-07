@@ -1,10 +1,10 @@
 // codeyam-generated — DO NOT EDIT.
-// codeyam-editor: 0.1.7  protocol: 1  build: 63ecb77c177b5b23bd4e8c3d38bb999cfbd1a2f1  source-sha256: bf9558653497e68ffd0cc9c3239297f4728f182ffae531ac03a80e48dc7a721b
+// codeyam-editor: 0.1.7  protocol: 1  build: 8f1d44aec3cf51f1135f1f1f2906c3a021d9be05  source-sha256: 0745f46575d8f03c6677d6f52cb0603b0787ff1c4bdce06654f82eaecd710442
 // npm/scenario-visual-state.js — the pre-shot passes that put a frame into its
 // final visual state: tripping scroll-gated reveals, snapping entrance
 // animations to their end, and centering an isolated component's wrapper.
-// Split out of scenario-playwright.js, which owns page loading, settling and
-// interactions and re-exports these names.
+// Split out of scenario-playwright.js, which owns settling and interactions
+// and re-exports these names (page loading lives in scenario-navigation.js).
 
 // Trip scroll-gated entrance animations before capture. Many web/visual
 // stacks reveal sections with an IntersectionObserver that flips an
@@ -335,6 +335,49 @@ async function centerCaptureWrapper(target) {
       return { applied: false, reason: "no-dom" };
     }
     head.appendChild(style);
+
+    // Centering may move and SHRINK the wrapper, never GROW it. Shrinking is how
+    // the pass works: a block-level wrapper spans the viewport, and becoming a
+    // flex item shrinks it to its content so it can be centered. But a wrapper
+    // whose content is parent-relative (`max-width: 100%`) is clamped by those
+    // ancestors; as a shrink-to-fit flex item that clamp is gone, so a 390px
+    // wrapper can grow to its content's intrinsic 1172px and
+    // `justify-content: center` then pushes the component off the left edge —
+    // a blank frame reported as a success. Re-measure, and undo a pass that
+    // grew the wrapper or pushed it out of the viewport on an axis it centered.
+    const after = wrapper.getBoundingClientRect();
+    const resized =
+      after.width - rect.width > TOLERANCE_PX ||
+      after.height - rect.height > TOLERANCE_PX;
+    const overflowsCenteredAxis =
+      (horizontal === "center" &&
+        (after.left < -TOLERANCE_PX ||
+          after.right > viewportWidth + TOLERANCE_PX)) ||
+      (vertical === "center" &&
+        (after.top < -TOLERANCE_PX ||
+          after.bottom > viewportHeight + TOLERANCE_PX));
+    if (resized || overflowsCenteredAxis) {
+      if (typeof style.remove === "function") style.remove();
+      let stamped = wrapper.parentElement;
+      while (stamped && stamped !== document.body) {
+        if (stamped.classList && typeof stamped.classList.remove === "function") {
+          stamped.classList.remove(ANCESTOR_CLASS);
+        }
+        stamped = stamped.parentElement;
+      }
+      const box = (r) => ({
+        left: r.left,
+        top: r.top,
+        width: r.width,
+        height: r.height,
+      });
+      return {
+        applied: false,
+        reason: "centering-resized-wrapper",
+        before: box(rect),
+        after: box(after),
+      };
+    }
     return { applied: true, horizontal, vertical };
   });
 }
