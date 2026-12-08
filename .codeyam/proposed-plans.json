@@ -1879,6 +1879,7 @@
       "mode": "backend",
       "body": "## Root cause\nThe content-collection seed adapter writes the scenario's files into the content sandbox, but the running Astro dev server does not always re-read them (its content-layer cache keeps serving the previous or committed content). The capture then proceeds because nothing checks that the seed actually reached the rendered page.\n\n## Evidence\nfnd-b79f5b5a1dda and fnd-489d51ed84e3 (2026-11-09: community-route-investors-join-steps rendered committed content, passed on retry). 2026-11-10: chapter-gallery-photo-enlarged rendered London's committed photos while .codeyam/tmp/content-sandbox/content/chapters/london.md held the seed; only the distinct-capture collision check noticed. Producer: the seed adapter's refresh path in .codeyam/seed-adapter.ts (`[codeyam-seed] content refreshed via :4321`); not verified against codeyam-editor source from this repo.\n\n## Smallest fix\nAfter seeding and before capturing, assert one seeded value (for example a seeded title or caption) appears in the fetched HTML; on a miss, restart the dev server once and retry, then fail loudly instead of capturing.\n\n## Cost of leaving it\nWrong screenshots are committed as green, and a full-corpus recapture (over an hour here) is the only recovery once it is noticed.",
       "reason": "Bulk recaptures report success while recording frames that ignore the seed, so wrong screenshots get committed.",
+      "severity": 5,
       "source": "codeyam-improvement",
       "status": "pending",
       "proposedAt": "2026-11-10T17:07:08.625205929+00:00",
@@ -1892,7 +1893,7 @@
       "ideaRank": 4,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 162,
+        "score": 124,
         "notVerified": true
       }
     },
@@ -1902,6 +1903,7 @@
       "mode": "backend",
       "body": "## Root cause\nThe content-sandbox pollution guard treats any untracked file under src/content as a seed write, without distinguishing files the user or an importer created on purpose.\n\n## Evidence\nfnd-2d7e1fd4e89f, fnd-cfcf884fba2b: src/content/events/2026-11-18-harvard-alumni-in-tech-goodbye-fall-rooftop-mixer.md (a requested Luma import) made recapture-stale refuse to run. Producer: recapture-stale's sandbox-pollution pre-flight in codeyam-editor; not verified from this repo.\n\n## Smallest fix\nCompare against the files the seed adapter itself wrote this run (it already knows them) rather than all untracked content files.\n\n## Cost of leaving it\nEvery content import mid-cycle blocks screenshot refresh and forces a manual move-aside workaround.",
       "reason": "A real imported event file was mistaken for seed pollution and blocked recapture until it was moved aside by hand.",
+      "severity": 5,
       "source": "codeyam-improvement",
       "status": "pending",
       "proposedAt": "2026-11-10T17:07:08.625205929+00:00",
@@ -1915,7 +1917,7 @@
       "ideaRank": 5,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 130,
+        "score": 99,
         "notVerified": true
       }
     },
@@ -1925,6 +1927,7 @@
       "mode": "backend",
       "body": "## Root cause\n.codeyam/manual-test-candidates.jsonl is written by feature-complete but is missing from the standard editor-managed .gitignore entries and the allowlist, so the guard blocks the state commit.\n\n## Evidence\nfnd-2e060d54d39b (2026-11-09). Later commit 7baf180f 'chore: ignore generated manual-test candidates' added it to this project's .gitignore by hand. Producer: the editor's standard gitignore entry list; not verified from this repo.\n\n## Smallest fix\nAdd the file to the editor-managed .gitignore block written for every project.\n\n## Cost of leaving it\nEvery project hits a blocked completion modal the first time approval deviations exist.",
       "reason": "feature-complete wrote a state file that its own tracked-paths guard then refused to commit.",
+      "severity": 5,
       "source": "codeyam-improvement",
       "status": "pending",
       "proposedAt": "2026-11-10T17:07:08.625205929+00:00",
@@ -1940,7 +1943,7 @@
       "ideaRank": 2,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 375,
+        "score": 287,
         "notVerified": true
       }
     },
@@ -1950,6 +1953,7 @@
       "mode": "backend",
       "body": "## Root cause\nThe build phase of session-finalize decides to skip itself using an input fingerprint that missed changes to source files. And the configured verify-build checks (tsc and astro check) are not the project's real `npm run build`, and they don't cover JS that runs in CI under scripts/. So a change can pass every check and still break or warn in the real build.\n\n## Evidence\nfnd-89cb1671ebca and fnd-10306959aec3 (wrong-result): finalize printed 'Phase 4/5: skipped (inputs unchanged since 94284e86)' after src/content/config.ts and seven other files changed, and only a manual `npm run build` showed the new glob-loader warning. This session also found that no verify-build check covers scripts/notify-site-alert.mjs. Producer code path not checked: codeyam-editor source is not in this repo, hence notVerified.\n\n## Smallest fix\nKey the Phase 4 skip on the same source digest that Phase 1 uses. Add the stack's production build command as a verify-build check.\n\n## Cost of leaving it\nA green finalize can certify a change that then fails, or warns, in the deploy workflow on main. That's the exact failure this cycle's alerting now reports.",
       "reason": "Finalize skipped its build phase on a stale fingerprint, and verify-build never runs the production build or type-checks scripts/.",
+      "severity": 5,
       "source": "codeyam-improvement",
       "status": "pending",
       "proposedAt": "2026-11-11T03:18:20.410751217+00:00",
@@ -1963,7 +1967,7 @@
       "ideaRank": 3,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 170,
+        "score": 130,
         "notVerified": true
       }
     },
@@ -1974,6 +1978,7 @@
       "body": "## Root cause\nEvery seed writes a full copy of the seeded content to `.codeyam/tmp/content-sandbox-active`, and nothing deletes it. On every dev-server start, `initContentSandbox` prefers that snapshot over `src/content` whenever it exists, so after any scenario has ever been seeded, edits made directly to committed content never reach the default preview.\n\n## Evidence\nfnd-66a2e6ffd3a1. Producer on HEAD ae283e2b: `astro.config.mjs:90` (`const hasSnapshot = fs.existsSync(snapshotContent);` then copies the snapshot instead of `prodContent`), and `.codeyam/seed-adapter.ts:180` writes the snapshot on every seed without a matching clear.\n\n## Smallest fix\nIn `.codeyam/seed-adapter.ts`, delete `.codeyam/tmp/content-sandbox-active` when the seed being applied is the default/empty seed (returning the preview to committed content). In `astro.config.mjs`, have `initContentSandbox` ignore a snapshot older than the newest file under `src/content` / `src/data`.\n\n## Cost of leaving it\nThe Live Preview silently shows stale content after a direct edit, so the user approves copy that is not what is on disk and has to restart or reseed to see their change.",
       "reason": "fnd-66a2e6ffd3a1 (wrong-result): after editing src/content directly, the Live Preview kept showing old copy because the dev server restores the last seed's snapshot on restart.",
       "outcome": "the preview stops showing old wording after you edit a page's content",
+      "severity": 5,
       "source": "codeyam-improvement",
       "status": "pending",
       "proposedAt": "2026-12-02T16:02:14.200738675+00:00",
@@ -1986,7 +1991,7 @@
       "ideaRank": 1,
       "theme": {
         "lane": "codeyam-improvement",
-        "score": 474,
+        "score": 363,
         "verifiedAt": "ae283e2b"
       }
     },
@@ -2029,14 +2034,6 @@
     }
   ],
   "rounds": [
-    {
-      "at": "2026-10-13T20:46:12.382387035+00:00",
-      "feature": "A local pitch on every chapter's sign-up band",
-      "proposedIds": [
-        "seed-check-rejects-a-capture-when-the-seeded-value-matches-committed-content",
-        "editing-the-shared-isolation-route-re-stales-every-component-and-drags-unrelated-views-into-the-taxonomy-gate"
-      ]
-    },
     {
       "at": "2026-10-13T21:20:09.271540424+00:00",
       "feature": "An Investors community for alumni in tech investing",
@@ -3190,6 +3187,11 @@
         "2-reconcile-the-owner-s-wip-doc-into-the-sheet",
         "finish-reconcile-the-owner-doc"
       ]
+    },
+    {
+      "at": "2026-12-08T01:41:52.698910018+00:00",
+      "feature": "A real invitation on the empty partner wall",
+      "notes": "Shipped the empty-partner-wall invitation on /sponsor (commit ebe99658, pushed with follow-up chore commits). Most of the wall-clock went to screenshot recapture: once for ~330 pre-existing stale frames, then again for 382 frames after a m…"
     }
   ],
   "syntheses": [
@@ -3522,6 +3524,47 @@
       ],
       "notes": "One unread finding (stale snapshot) admitted as a new wrong-result theme, verified on HEAD. This session's revalidate-during-reload finding sits next to the seeded-screenshots theme but is a distinct mechanism (transient connection failure, not wrong content).",
       "cycle": "Public /donate relaunch with a live goal meter"
+    },
+    {
+      "at": "2026-12-08T01:41:52.698910018+00:00",
+      "lane": "app",
+      "consumedIds": [
+        "fnd-7e11807b490d",
+        "fnd-316bd190bf37",
+        "fnd-c78beb8af5ca",
+        "fnd-9dfd365e9983",
+        "fnd-c354a22e2929"
+      ],
+      "notes": "App batch reviewed: fnd-9dfd365e9983 (dead #levels link on the empty wall) is fixed by this cycle. fnd-7e11807b490d and fnd-c354a22e2929 are capture-pipeline friction (revalidate flake, Givebutter iframe console warning), not app debt. fnd-316bd190bf37 / fnd-c78beb8af5ca concern the editor repo, not this project. No new app themes.",
+      "cycle": "A real invitation on the empty partner wall"
+    },
+    {
+      "at": "2026-12-08T01:41:52.698910018+00:00",
+      "lane": "codeyam-improvement",
+      "consumedIds": [
+        "fnd-909598154117",
+        "fnd-906c89e66fdc",
+        "fnd-17fa817e49d2",
+        "fnd-d250b8271c7c",
+        "fnd-575af54f79cd",
+        "fnd-5c798f11a5b0",
+        "fnd-5817c687b2f8",
+        "fnd-9d32be59cefb",
+        "fnd-4df2f3978dbb",
+        "fnd-ad9e0c059b30",
+        "fnd-1d8eb098b856",
+        "fnd-840ec63578a7"
+      ],
+      "keptIds": [
+        "direct-content-edits-are-hidden-in-the-preview-by-a-leftover-scenario-snapshot",
+        "finishing-a-change-can-be-blocked-by-a-file-the-editor-itself-just-wrote",
+        "a-finished-change-can-pass-every-editor-check-while-the-real-production-build-has-new-problems",
+        "seeded-screenshots-can-silently-show-the-real-content-instead-of-the-scenario-s-data",
+        "screenshot-refresh-refuses-to-run-when-the-user-has-legitimately-added-new-content"
+      ],
+      "refused": 1,
+      "notes": "The revalidate-POST flake (fnd-7e11807b490d in the app lane plus this session's finding) and the third-party iframe console warning (fnd-5c798f11a5b0) are recurring, but their fixes live in codeyam-editor source, outside this repo, so they are left as findings rather than themes here. The remaining findings (managed-gitignore version notice, journal title match, selected plan must be archived, targeted refresh running nothing, fragmented hand-off) are single-session or cosmetic and stay as evidence for a later pass.",
+      "cycle": "A real invitation on the empty partner wall"
     }
   ]
 }
