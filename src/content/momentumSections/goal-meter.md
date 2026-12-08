@@ -4,9 +4,9 @@ kicker: Live now · The Momentum Fund
 title: 'Our 2026 goal: raise $25,000'
 linkLabel: View the campaign
 linkUrl: ''
-raised: '$2,472'
+raised: '$2,572'
 goal: '$25,000'
-percent: 9.8
+percent: 10.2
 ctaLabel: Donate
 order: 6
 ---
